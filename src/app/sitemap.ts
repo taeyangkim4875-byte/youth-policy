@@ -64,15 +64,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }
     }
   } catch {
-    // Supabase 미연결 시 샘플 페이지만
-    policyPages = [
-      'sample-1', 'sample-2', 'sample-3', 'sample-4', 'sample-5',
-    ].map((id) => ({
-      url: `${base}/policy/${id}`,
-      lastModified: now,
-      changeFrequency: 'weekly' as const,
-      priority: 0.7,
-    }));
+    // Supabase 미연결·오류 시에는 정책 URL 을 넣지 않습니다.
+    // 실제로 열리지 않는 주소를 사이트맵에 넣으면 검토·색인에 불리합니다.
+    policyPages = [];
   }
 
   return [...staticPages, ...policyPages];
