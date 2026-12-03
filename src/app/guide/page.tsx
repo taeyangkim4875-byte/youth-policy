@@ -157,6 +157,30 @@ export default function GuidePage() {
         상황에 맞는 가이드를 찾아보세요
       </p>
 
+      <Card className="mb-4">
+        <p className="text-[12.5px] text-text leading-relaxed mb-2.5">
+          청년 지원금은 주거·금융·취업·지역 사업이 서로 다른 기관에서 운영되기 때문에, 한 곳만
+          보면 받을 수 있는 제도를 절반도 못 찾는 경우가 많습니다. 이 가이드는 처음 신청하시는
+          분이 어디서부터 확인해야 하는지를 기준으로 18편을 나눠 정리했습니다.
+        </p>
+        <p className="text-[12px] text-muted leading-relaxed mb-3">
+          처음이라면 <strong className="text-text">기초 지식 → 주거 → 금융·자산 → 신청 실전</strong>{' '}
+          순서로 읽으시면 자격 판단부터 서류 준비까지 한 번에 정리됩니다. 이미 받을 제도를 정하셨다면
+          카테고리에서 해당 가이드만 보셔도 됩니다.
+        </p>
+        <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px]">
+          <Link href="/guide/terms" className="text-primary font-semibold no-underline hover:underline">
+            용어부터 보기 →
+          </Link>
+          <Link href="/guide/income-check" className="text-primary font-semibold no-underline hover:underline">
+            내 소득 확인 →
+          </Link>
+          <Link href="/guide/timeline" className="text-primary font-semibold no-underline hover:underline">
+            신청 일정 보기 →
+          </Link>
+        </div>
+      </Card>
+
       <GuideExplorer categories={categories} />
 
       <Card className="text-center mt-8">
