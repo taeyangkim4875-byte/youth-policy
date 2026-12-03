@@ -86,9 +86,19 @@ export default async function DeadlinePage() {
       )}
 
       {urgent.length === 0 && (
-        <div className="text-center py-12">
+        <div className="text-center py-10">
           <p className="text-[14px] font-semibold text-text mb-1">30일 내 마감 정책이 없습니다</p>
-          <p className="text-[12px] text-muted">정책이 새로 등록되면 여기에 표시됩니다.</p>
+          <p className="text-[12px] text-muted mb-4">
+            {policies.length === 0
+              ? '정책 데이터가 연결되면 여기에 표시됩니다. 그동안은 가이드에서 확인하실 수 있어요.'
+              : '정책이 새로 등록되면 여기에 표시됩니다.'}
+          </p>
+          <Link
+            href="/guide"
+            className="inline-block px-4 py-2.5 bg-primary text-white text-[12.5px] font-bold rounded-lg no-underline hover:bg-primary-d transition-colors"
+          >
+            가이드 18편 보기 →
+          </Link>
         </div>
       )}
     </>

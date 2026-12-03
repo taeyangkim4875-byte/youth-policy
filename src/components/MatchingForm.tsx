@@ -129,6 +129,7 @@ export default function MatchingForm({ policies }: { policies: Policy[] }) {
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [showCompare, setShowCompare] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const [hasSaved, setHasSaved] = useState(false);
 
   // localStorage에서 조건 불러오기
   useEffect(() => {
@@ -143,6 +144,7 @@ export default function MatchingForm({ policies }: { policies: Policy[] }) {
       setMarried(saved.married);
       setHomeless(saved.homeless);
       setInterests(saved.interests || []);
+      setHasSaved(true);
     }
     setLoaded(true);
   }, []);
@@ -176,6 +178,30 @@ export default function MatchingForm({ policies }: { policies: Policy[] }) {
     setSubmitted(false);
     setListCat('전체');
     setListPage(1);
+  };
+
+  /** 입력한 조건과 저장된 조건을 모두 지웁니다. 퀵매치(지역·상황)에도 알립니다. */
+  const resetAll = () => {
+    clearCondition();
+    setBirthYear(2000);
+    setSido('');
+    setSigungu('');
+    setEmployment('');
+    setIncomePct(0);
+    setEducation('');
+    setMarried(undefined);
+    setHomeless(undefined);
+    setInterests([]);
+    setSubmitted(false);
+    setListCat('전체');
+    setListPage(1);
+    setCompareIds([]);
+    setShowCompare(false);
+    setHasSaved(false);
+    try {
+      window.dispatchEvent(new Event('youth-policy:reset'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch {}
   };
 
   return (
@@ -338,6 +364,7 @@ export default function MatchingForm({ policies }: { policies: Policy[] }) {
                 birthYear, sido, sigungu, employment, incomePct, education,
                 married, homeless, interests, savedAt: new Date().toISOString(),
               });
+              setHasSaved(true);
             }
           }}
           disabled={!canSubmit}
@@ -348,23 +375,19 @@ export default function MatchingForm({ policies }: { policies: Policy[] }) {
           내 정책 찾기
         </button>
 
-        <div className="flex items-center justify-center gap-3 mt-2">
-          <p className="text-[11px] text-muted">
-            조건은 브라우저에 저장되어 다음 방문 시 자동 입력됩니다
+        <div className="mt-2.5 flex items-center justify-between gap-3">
+          <p className="text-[11px] text-muted leading-relaxed">
+            {loaded && hasSaved
+              ? '지난번에 입력한 조건을 불러왔습니다. 브라우저에만 저장됩니다.'
+              : '조건은 브라우저에만 저장되어 다음 방문 시 자동 입력됩니다.'}
           </p>
-          {loaded && loadCondition() && (
-            <button
-              onClick={() => {
-                clearCondition();
-                setBirthYear(2000); setSido(''); setSigungu(''); setEmployment('');
-                setIncomePct(0); setEducation(''); setMarried(undefined);
-                setHomeless(undefined); setInterests([]); setSubmitted(false);
-              }}
-              className="text-[11px] text-muted hover:text-primary transition-colors shrink-0"
-            >
-              초기화
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={resetAll}
+            className="shrink-0 text-[12px] font-bold px-3 py-1.5 rounded-lg border border-line text-muted hover:text-primary hover:border-primary transition-colors"
+          >
+            조건 초기화
+          </button>
         </div>
       </Card>
 

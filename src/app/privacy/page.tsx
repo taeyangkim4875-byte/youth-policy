@@ -35,7 +35,9 @@ export default function PrivacyPage() {
         <ul className="text-sm text-text leading-relaxed space-y-2 list-disc pl-4 mb-3">
           <li>
             <strong>Google 애드센스(AdSense)</strong>: 맞춤 광고 제공을 위해
-            DoubleClick 쿠키 등 제3자 쿠키를 사용합니다. 사용자는{' '}
+            DoubleClick 쿠키 등 제3자 쿠키를 사용합니다. Google을 포함한
+            제3자 광고 사업자는 쿠키를 사용하여 이용자가 이 사이트나 다른
+            사이트를 방문한 기록을 바탕으로 광고를 게재할 수 있습니다. 사용자는{' '}
             <a
               href="https://adssettings.google.com"
               target="_blank"
@@ -44,7 +46,16 @@ export default function PrivacyPage() {
             >
               Google 광고 설정
             </a>
-            에서 맞춤 광고를 해제할 수 있습니다.
+            에서 맞춤 광고를 해제할 수 있고, 자세한 내용은{' '}
+            <a
+              href="https://policies.google.com/technologies/partner-sites"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary no-underline hover:underline"
+            >
+              Google의 파트너 사이트 정보 수집 안내
+            </a>
+            에서 확인할 수 있습니다.
           </li>
           <li>
             <strong>Google 애널리틱스(GA4)</strong>: 방문자 통계 분석을 위해

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Card from '@/components/Card';
+import GuideExplorer from '@/components/GuideExplorer';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
@@ -14,16 +15,7 @@ export const metadata: Metadata = {
   },
 };
 
-interface GuideItem {
-  href: string;
-  title: string;
-  desc: string;
-}
-
-interface GuideCategory {
-  name: string;
-  items: GuideItem[];
-}
+import type { GuideCategory } from '@/components/GuideExplorer';
 
 const categories: GuideCategory[] = [
   {
@@ -159,33 +151,13 @@ export default function GuidePage() {
       </Link>
 
       <h1 className="text-[16px] font-extrabold mb-1 text-text">
-        청년정책 가이드
+        청년정책 가이드 <span className="text-primary">{categories.reduce((n, c) => n + c.items.length, 0)}편</span>
       </h1>
-      <p className="text-[12px] text-muted mb-6">
+      <p className="text-[12px] text-muted mb-4">
         상황에 맞는 가이드를 찾아보세요
       </p>
 
-      {categories.map((cat) => (
-        <section key={cat.name} className="mb-6">
-          <h2 className="text-[13px] font-extrabold text-text mb-3">
-            {cat.name}
-          </h2>
-          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {cat.items.map((item) => (
-              <Link key={item.href} href={item.href} className="block">
-                <Card className="hover:border-primary transition-colors cursor-pointer">
-                  <h3 className="text-[13px] font-bold text-text mb-1">
-                    {item.title}
-                  </h3>
-                  <p className="text-[11px] text-muted leading-relaxed">
-                    {item.desc}
-                  </p>
-                </Card>
-              </Link>
-            ))}
-          </div>
-        </section>
-      ))}
+      <GuideExplorer categories={categories} />
 
       <Card className="text-center mt-8">
         <p className="text-[12px] text-muted mb-2">

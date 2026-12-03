@@ -48,9 +48,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           gtag('js',new Date());
           gtag('config','G-NX4JK10SS6');
         `}</Script>
-        <Script
+        {/* 애드센스는 초기 HTML 의 <head> 에 정적 <script> 로 들어가야 심사 크롤러가 찾습니다.
+            next/script(afterInteractive)로는 초기 HTML 에 태그가 없어 반려될 수 있습니다. */}
+        <script
+          async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3741035032582828"
-          strategy="afterInteractive"
           crossOrigin="anonymous"
         />
       </head>

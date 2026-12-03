@@ -129,7 +129,7 @@ export default function QuickMatch({ policies }: { policies: Policy[] }) {
   const [selected, setSelected] = useState<string | null>(null);
   const [matched, setMatched] = useState<Policy[]>([]);
 
-  // localStorage에서 저장된 지역 불러오기
+  // localStorage에서 저장된 지역 불러오기 + 조건 초기화 이벤트 수신
   useEffect(() => {
     try {
       const raw = localStorage.getItem('youth-policy-condition');
@@ -138,6 +138,14 @@ export default function QuickMatch({ policies }: { policies: Policy[] }) {
         if (saved.sido) setSido(saved.sido);
       }
     } catch {}
+
+    const onReset = () => {
+      setSido('');
+      setSelected(null);
+      setMatched([]);
+    };
+    window.addEventListener('youth-policy:reset', onReset);
+    return () => window.removeEventListener('youth-policy:reset', onReset);
   }, []);
 
   const handleSelect = (sit: Situation) => {
