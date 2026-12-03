@@ -1,7 +1,7 @@
 import MatchingForm from '@/components/MatchingForm';
 import QuickMatch from '@/components/QuickMatch';
 import DeadlineBanner from '@/components/DeadlineBanner';
-import { WebAppJsonLd, FaqJsonLd } from '@/components/JsonLd';
+import { WebSiteJsonLd, WebAppJsonLd, FaqJsonLd } from '@/components/JsonLd';
 import { fetchAllPolicies } from '@/lib/supabase';
 import type { Policy } from '@/lib/types';
 import Link from 'next/link';
@@ -170,6 +170,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <WebSiteJsonLd />
       <WebAppJsonLd />
       <FaqJsonLd
         items={[

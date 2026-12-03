@@ -1,3 +1,25 @@
+export function WebSiteJsonLd() {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: '모든 지원금',
+    alternateName: '청년 지원금·정책 매칭',
+    url: 'https://youth.moduncalc.com',
+    inLanguage: 'ko-KR',
+    publisher: {
+      '@type': 'Organization',
+      name: '모든 지원금',
+      url: 'https://youth.moduncalc.com',
+    },
+  };
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
+}
+
 export function WebAppJsonLd() {
   const data = {
     '@context': 'https://schema.org',
