@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     '주민등록등본, 소득증명서, 통장 사본 등 청년 정책 신청에 필요한 공통 서류와 정책별 추가 서류를 정리했습니다. 주민센터 3번 다녀온 경험을 바탕으로 한 번에 준비하는 실전 체크리스트.',
   openGraph: {
-    title: '청년 정책 신청 전 체크리스트 | 청년정책 매칭',
+    title: '청년 정책 신청 전 체크리스트',
     description: '주민센터 3번 다녀온 경험에서 정리한, 청년 정책 서류 한 번에 준비하는 방법',
     url: 'https://youth.moduncalc.com/guide/checklist',
   },

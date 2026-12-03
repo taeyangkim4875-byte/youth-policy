@@ -4,11 +4,11 @@ import { FaqJsonLd } from '@/components/JsonLd';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: '청년 전세대출 비교 — 버팀목 vs 카카오뱅크 vs 중기청 | 청년정책 매칭',
+  title: '청년 전세대출 비교 — 버팀목 vs 카카오뱅크 vs 중기청',
   description:
     '청년 전세대출 3가지를 비교 정리했습니다. 버팀목 전세대출(1.8~2.7%), 중소기업 청년 전세대출(1.0%), 카카오뱅크 전세대출 — 각 장단점과 나에게 맞는 선택 기준을 알려드립니다.',
   openGraph: {
-    title: '청년 전세대출 비교 — 버팀목 vs 카카오뱅크 vs 중기청 | 청년정책 매칭',
+    title: '청년 전세대출 비교 — 버팀목 vs 카카오뱅크 vs 중기청',
     description:
       '버팀목 1.8%, 중기청 1.0%, 카카오뱅크 시중금리 — 내 상황에 맞는 전세대출은 어떤 건지 비교해보세요.',
     url: 'https://youth.moduncalc.com/guide/housing-loan',

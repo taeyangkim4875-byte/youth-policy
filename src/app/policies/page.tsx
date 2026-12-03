@@ -4,6 +4,9 @@ import { fetchAllPolicies } from '@/lib/supabase';
 import type { Policy } from '@/lib/types';
 import PolicyList from './PolicyList';
 
+// 배치가 하루 한 번 갱신되므로 1시간마다 ISR로 다시 만든다.
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: '전체 정책 목록',
   description:

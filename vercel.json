@@ -1,8 +1,8 @@
 {
   "crons": [
     {
-      "path": "/api/batch?secret=${BATCH_SECRET}",
-      "schedule": "0 3 * * *"
+      "path": "/api/batch",
+      "schedule": "0 18 * * *"
     }
   ]
 }

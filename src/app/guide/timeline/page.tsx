@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     '2026년 하반기(7월~12월) 청년 정책 신청 일정을 월별로 정리했습니다. 청년도약계좌, 서울시 월세 지원, 경기도 청년 기본소득, LH 행복주택 등 놓치면 아까운 정책 캘린더입니다.',
   openGraph: {
-    title: '2026 하반기 청년 정책 캘린더 | 청년정책 매칭',
+    title: '2026 하반기 청년 정책 캘린더',
     description:
       '7월~12월 월별 청년 정책 신청 일정 총정리. 마감 임박 정책과 상시 신청 가능 정책까지 한눈에.',
     url: 'https://youth.moduncalc.com/guide/timeline',

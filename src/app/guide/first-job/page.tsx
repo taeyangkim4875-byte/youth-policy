@@ -4,11 +4,11 @@ import { FaqJsonLd } from '@/components/JsonLd';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: '첫 취업 후 바로 신청해야 할 정책 5가지 | 청년정책 매칭',
+  title: '첫 취업 후 바로 신청해야 할 정책 5가지',
   description:
     '첫 월급 받고 뭐부터 해야 할지 모르겠다면? 청년미래적금, 청년내일채움공제, 소득세 감면, 주거지원, K-패스까지 입사 첫 달에 신청할 정책 5가지를 정리했습니다.',
   openGraph: {
-    title: '첫 취업 후 바로 신청해야 할 정책 5가지 | 청년정책 매칭',
+    title: '첫 취업 후 바로 신청해야 할 정책 5가지',
     description:
       '첫 월급 받고 챙겨야 할 청년 정책 5가지 — 청년미래적금, 내일채움공제, 소득세 감면, 주거지원, K-패스 신청 타임라인',
     url: 'https://youth.moduncalc.com/guide/first-job',

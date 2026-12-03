@@ -2,10 +2,11 @@ export function WebAppJsonLd() {
   const data = {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
-    name: '청년정책 매칭',
+    name: '모든 지원금',
+    alternateName: '청년 지원금·정책 매칭',
     url: 'https://youth.moduncalc.com',
     description:
-      '출생연도, 거주 지역, 취업 상태를 입력하면 신청 가능한 청년 정책을 매칭해드립니다.',
+      '출생연도, 거주 지역, 취업 상태를 입력하면 신청 가능한 청년 지원금과 청년 정책을 매칭해드립니다.',
     applicationCategory: 'GovernmentApplication',
     operatingSystem: 'All',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' },
@@ -61,7 +62,7 @@ export function ArticleJsonLd({
     author: { '@type': 'Person', name: '김태양' },
     publisher: {
       '@type': 'Organization',
-      name: '청년정책 매칭',
+      name: '모든 지원금',
       url: 'https://youth.moduncalc.com',
     },
   };

@@ -54,8 +54,8 @@ export default function Sidebar() {
           onClick={() => setOpen(false)}
           className="flex items-center gap-2 px-4 h-12 border-b border-line text-sm font-extrabold text-text no-underline"
         >
-          <span className="w-6 h-6 rounded-lg bg-primary flex items-center justify-center text-white text-xs font-black">Y</span>
-          청년정책 매칭
+          <span className="w-6 h-6 rounded-lg bg-primary flex items-center justify-center text-white text-xs font-black">모</span>
+          모든 지원금
         </Link>
 
         <nav className="flex-1 py-2 overflow-y-auto">

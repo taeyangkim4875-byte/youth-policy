@@ -131,7 +131,7 @@ export async function generateMetadata({
     title: p.name,
     description: p.summary,
     openGraph: {
-      title: `${p.name} | 청년정책 매칭`,
+      title: `${p.name}`,
       description: p.summary,
       url: `https://youth.moduncalc.com/policy/${id}`,
     },

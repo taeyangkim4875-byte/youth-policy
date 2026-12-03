@@ -6,6 +6,9 @@ import { fetchAllPolicies } from '@/lib/supabase';
 import type { Policy } from '@/lib/types';
 import Link from 'next/link';
 
+// 배치가 하루 한 번 갱신되므로 1시간마다 ISR로 다시 만든다.
+export const revalidate = 3600;
+
 async function getPolicies(): Promise<Policy[]> {
   const policies = await fetchAllPolicies();
   if (policies.length > 0) return policies;
@@ -171,7 +174,7 @@ export default async function HomePage() {
       <FaqJsonLd
         items={[
           {
-            q: '청년정책 매칭은 무료인가요?',
+            q: '모든 지원금은 무료인가요?',
             a: '네, 완전히 무료입니다. 회원가입 없이 조건만 입력하면 바로 결과를 확인할 수 있습니다.',
           },
           {

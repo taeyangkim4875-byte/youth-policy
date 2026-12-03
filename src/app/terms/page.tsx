@@ -3,7 +3,7 @@ import Card from '@/components/Card';
 
 export const metadata: Metadata = {
   title: '이용약관',
-  description: '청년정책 매칭 서비스 이용약관입니다.',
+  description: '모든 지원금 서비스 이용약관입니다.',
 };
 
 export default function TermsPage() {
@@ -15,8 +15,8 @@ export default function TermsPage() {
       <Card>
         <h2 className="text-lg font-bold mb-3">제1조 (목적)</h2>
         <p className="text-sm text-text leading-relaxed">
-          이 약관은 김태양(이하 &ldquo;운영자&rdquo;)이 제공하는 청년정책
-          매칭 서비스(이하 &ldquo;서비스&rdquo;)의 이용 조건 및 절차에 관한
+          이 약관은 김태양(이하 &ldquo;운영자&rdquo;)이 제공하는 모든 지원금
+          서비스(이하 &ldquo;서비스&rdquo;)의 이용 조건 및 절차에 관한
           사항을 규정함을 목적으로 합니다.
         </p>
       </Card>

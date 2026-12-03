@@ -3,7 +3,7 @@ import Card from '@/components/Card';
 
 export const metadata: Metadata = {
   title: '문의',
-  description: '청년정책 매칭 서비스에 대한 문의, 피드백, 오류 제보 안내입니다.',
+  description: '모든 지원금 서비스에 대한 문의, 피드백, 오류 제보 안내입니다.',
 };
 
 export default function ContactPage() {

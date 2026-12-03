@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     '청년 정책을 신청했는데 탈락했다면? 소득 기준 초과, 거주지 요건, 서류 유효기간 만료 등 실제로 많은 청년이 탈락하는 이유 5가지와 각각의 대처법을 정리했습니다.',
   openGraph: {
-    title: '청년 정책 탈락 사유 TOP 5와 대처법 | 청년정책 매칭',
+    title: '청년 정책 탈락 사유 TOP 5와 대처법',
     description:
       '소득 기준 착각, 전입신고 누락, 만 나이 혼동, 서류 유효기간 만료, 중복 수혜 제한. 탈락 이유와 다음엔 통과하는 법.',
     url: 'https://youth.moduncalc.com/guide/rejection-reasons',

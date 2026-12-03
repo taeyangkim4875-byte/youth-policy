@@ -1,6 +1,9 @@
 import type { MetadataRoute } from 'next';
 import { createClient } from '@supabase/supabase-js';
 
+// 정책 URL 목록도 배치 갱신을 따라가도록 1시간마다 다시 만든다.
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = 'https://youth.moduncalc.com';
   const now = new Date().toISOString();

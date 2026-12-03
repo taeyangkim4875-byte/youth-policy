@@ -4,11 +4,11 @@ import { FaqJsonLd } from '@/components/JsonLd';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: '청년 정책 신청 시 가장 많이 하는 실수 7가지 | 청년정책 매칭',
+  title: '청년 정책 신청 시 가장 많이 하는 실수 7가지',
   description:
     '직장인은 안 된다는 착각, 서류 하나 빠뜨려서 주민센터 두 번 방문, 선착순 이사비 첫날 받은 비결까지. 청년 정책 신청할 때 진짜 많이 하는 실수 7가지와 해결 팁을 정리했습니다.',
   openGraph: {
-    title: '청년 정책 신청 시 가장 많이 하는 실수 7가지 | 청년정책 매칭',
+    title: '청년 정책 신청 시 가장 많이 하는 실수 7가지',
     description:
       '직장인 안 된다는 착각, 서류 빠뜨림, 선착순 놓침... 나도 겪은 실수들, 미리 알고 피하세요.',
     url: 'https://youth.moduncalc.com/guide/common-mistakes',

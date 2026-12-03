@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     '신혼부부 전세대출, 특별공급, LH 전세임대, 신혼희망타운, 출산 축하금까지. 결혼 전에 신청해야 할 것과 결혼 후에 신청해야 할 것을 단계별로 정리했습니다. 2026년 기준 2인 가구 중위소득 포함.',
   openGraph: {
-    title: '신혼부부 청년 정책 조합 가이드 | 청년정책 매칭',
+    title: '신혼부부 청년 정책 조합 가이드',
     description:
       '버팀목 신혼부부 전세대출, LH 전세임대, 신혼희망타운, 출산 축하금까지 — 결혼 준비 중이라면 이 정책들 꼭 확인하세요.',
     url: 'https://youth.moduncalc.com/guide/newlywed',

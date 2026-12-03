@@ -502,7 +502,7 @@ export default function ApplyExperiencePage() {
               href="/"
               className="block text-[12px] text-primary hover:underline"
             >
-              → 청년정책 매칭 서비스 사용해보기
+              → 모든 지원금에서 내 정책 찾아보기
             </Link>
           </div>
         </section>

@@ -1,4 +1,4 @@
--- 청년정책 매칭 서비스 DB 스키마
+-- 모든 지원금(youth.moduncalc.com) DB 스키마
 -- Supabase SQL Editor에서 실행
 
 CREATE TABLE IF NOT EXISTS policies (

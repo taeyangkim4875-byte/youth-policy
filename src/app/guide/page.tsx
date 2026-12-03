@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     '주거, 금융, 지역별, 상황별 청년정책 가이드를 한곳에서 찾아보세요. 신청 팁, 서류 준비, 정책 비교까지 실전 정보를 정리했습니다.',
   openGraph: {
-    title: '청년정책 가이드 모음 | 청년정책 매칭',
+    title: '청년정책 가이드 모음',
     description:
       '주거, 금융, 지역별, 상황별 청년정책 가이드를 한곳에서 찾아보세요.',
     url: 'https://youth.moduncalc.com/guide',

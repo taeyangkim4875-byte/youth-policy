@@ -53,9 +53,9 @@ export default function Header() {
           className="flex items-center gap-2 text-sm font-extrabold text-text no-underline"
         >
           <span className="w-6 h-6 rounded-lg bg-primary flex items-center justify-center text-white text-xs font-black">
-            Y
+            모
           </span>
-          청년정책 매칭
+          모든 지원금
         </Link>
 
         {/* 데스크톱 네비 */}

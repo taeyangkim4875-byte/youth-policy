@@ -3,8 +3,11 @@ import { fetchAllPolicies } from '@/lib/supabase';
 import PolicyCard from '@/components/PolicyCard';
 import Link from 'next/link';
 
+// 배치가 하루 한 번 갱신되므로 1시간마다 ISR로 다시 만든다.
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
-  title: '마감 임박 정책 | 청년정책 매칭',
+  title: '마감 임박 정책',
   description: '곧 마감되는 청년 정책을 확인하세요. 놓치면 다음 모집까지 기다려야 합니다.',
 };
 

@@ -3,7 +3,7 @@ import Card from '@/components/Card';
 
 export const metadata: Metadata = {
   title: '개인정보처리방침',
-  description: '청년정책 매칭 서비스의 개인정보 수집·이용·보관 및 쿠키 정책 안내입니다.',
+  description: '모든 지원금 서비스의 개인정보 수집·이용·보관 및 쿠키 정책 안내입니다.',
 };
 
 export default function PrivacyPage() {
@@ -15,7 +15,7 @@ export default function PrivacyPage() {
       <Card>
         <h2 className="text-lg font-bold mb-3">1. 개인정보 수집 항목 및 이용 목적</h2>
         <p className="text-sm text-text leading-relaxed mb-3">
-          청년정책 매칭(이하 &ldquo;서비스&rdquo;)은 사용자가 입력한 조건(출생연도, 거주
+          모든 지원금(이하 &ldquo;서비스&rdquo;)은 사용자가 입력한 조건(출생연도, 거주
           지역, 취업 상태, 소득 구간 등)을 <strong>정책 매칭 목적으로만</strong>{' '}
           사용하며, 서버에 저장하지 않습니다. 모든 매칭은 클라이언트(브라우저)
           에서 처리됩니다.

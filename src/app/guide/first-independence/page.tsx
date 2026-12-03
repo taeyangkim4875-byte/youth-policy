@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     '전입신고부터 월세 지원, 이사비, K-패스, 청년 전세대출까지. 자취 첫날 바로 써먹을 수 있는 청년정책 신청 순서와 실제 경험을 정리했습니다.',
   openGraph: {
-    title: '자취 처음 시작하는 청년을 위한 정책 총정리 | 청년정책 매칭',
+    title: '자취 처음 시작하는 청년을 위한 정책 총정리',
     description:
       '전입신고 후 2주 안에 해야 할 것, 월세 지원 200만 원 받은 방법, 이사비 20만 원까지. 자취 초보를 위한 정책 신청 가이드.',
     url: 'https://youth.moduncalc.com/guide/first-independence',

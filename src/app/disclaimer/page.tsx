@@ -3,7 +3,7 @@ import Card from '@/components/Card';
 
 export const metadata: Metadata = {
   title: '면책조항',
-  description: '청년정책 매칭 서비스의 정보 정확성 및 책임 한계에 관한 안내입니다.',
+  description: '모든 지원금 서비스의 정보 정확성 및 책임 한계에 관한 안내입니다.',
 };
 
 export default function DisclaimerPage() {
@@ -15,7 +15,7 @@ export default function DisclaimerPage() {
       <Card>
         <h2 className="text-lg font-bold mb-3">정보의 정확성</h2>
         <p className="text-sm text-text leading-relaxed">
-          본 서비스에서 제공하는 청년 정책 매칭 결과 및 정책 상세 정보는{' '}
+          본 서비스(모든 지원금)에서 제공하는 청년 정책 매칭 결과 및 정책 상세 정보는{' '}
           <strong>참고 목적</strong>으로만 제공됩니다. 정책 데이터는
           한국고용정보원 온통청년 Open API를 기반으로 수집·가공되며, 수집
           시점과 실제 정책 사이에 차이가 있을 수 있습니다.

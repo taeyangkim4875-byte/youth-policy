@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     '서울시 월세 지원 200만 원, 이사비 20만 원을 직접 수령한 경험담과 신청 팁을 공유합니다. 청년 전세임대, 행복주택, 월세지원 자격요건과 신청 방법을 정리했습니다.',
   openGraph: {
-    title: '청년 주거정책, 직접 받아본 후기와 신청 팁 | 청년정책 매칭',
+    title: '청년 주거정책, 직접 받아본 후기와 신청 팁',
     description: '월세 지원 200만 원, 이사비 20만 원 실제 수령 경험담',
     url: 'https://youth.moduncalc.com/guide/housing',
   },
