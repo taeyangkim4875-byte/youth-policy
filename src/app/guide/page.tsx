@@ -170,7 +170,7 @@ export default function GuidePage() {
           <h2 className="text-[13px] font-extrabold text-text mb-3">
             {cat.name}
           </h2>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {cat.items.map((item) => (
               <Link key={item.href} href={item.href} className="block">
                 <Card className="hover:border-primary transition-colors cursor-pointer">
