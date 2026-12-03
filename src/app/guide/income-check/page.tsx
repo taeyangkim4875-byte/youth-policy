@@ -24,8 +24,8 @@ const FAQ_ITEMS = [
   },
 ];
 
-// 2026년 기준 중위소득 (단위: 만 원/월)
-const BASE = { 1: 239, 2: 393, 3: 497, 4: 597, 5: 690, 6: 776 };
+// 2026년 기준 중위소득 (단위: 만 원/월, 보건복지부 고시 제2025-135호)
+const BASE = { 1: 256, 2: 420, 3: 536, 4: 649, 5: 756, 6: 856 };
 const RATIOS = [50, 100, 150, 200] as const;
 
 function calcIncome(base: number, ratio: number) {
@@ -128,7 +128,7 @@ export default function IncomeCheckGuidePage() {
           </table>
         </div>
         <p className="text-[10px] text-muted mt-2">
-          * 2026년 보건복지부 고시 기준. 100% 기준값: 1인 239만·2인 393만·3인 497만·4인 597만·5인 690만·6인 776만 원.
+          * 2026년 보건복지부 고시 제2025-135호 기준. 100% 기준값: 1인 256만·2인 420만·3인 536만·4인 649만·5인 756만·6인 856만 원 (반올림).
         </p>
       </Card>
 
@@ -313,10 +313,10 @@ export default function IncomeCheckGuidePage() {
               예시 1. 월급 200만 원 직장인, 1인 가구
             </p>
             <div className="font-mono text-[11px] bg-primary-bg text-primary rounded p-2 mb-2">
-              200만 ÷ 239만 × 100 = 약 84%
+              200만 ÷ 256만 × 100 = 약 78%
             </div>
             <p className="text-[11px] text-text leading-relaxed">
-              중위소득 84%로, <strong>100% 이하</strong> 기준 정책에 해당됩니다.
+              중위소득 78%로, <strong>100% 이하</strong> 기준 정책에 해당됩니다.
               청년 월세 지원, 취업 지원 프로그램 등 신청 가능. 150% 이하 정책도 당연히 됩니다.
             </p>
           </div>
@@ -327,10 +327,10 @@ export default function IncomeCheckGuidePage() {
               예시 2. 월급 280만 원 직장인, 1인 가구
             </p>
             <div className="font-mono text-[11px] bg-primary-bg text-primary rounded p-2 mb-2">
-              280만 ÷ 239만 × 100 = 약 117%
+              280만 ÷ 256만 × 100 = 약 109%
             </div>
             <p className="text-[11px] text-text leading-relaxed">
-              중위소득 117%로, <strong>100% 이하 정책은 해당 안 됩니다.</strong>{' '}
+              중위소득 109%로, <strong>100% 이하 정책은 해당 안 됩니다.</strong>{' '}
               하지만 <strong>150% 이하</strong> 정책은 여전히 가능합니다.
               청년도약계좌(중위소득 180% 이하), 청년 전세자금 대출 등 신청 가능.
             </p>
@@ -342,10 +342,10 @@ export default function IncomeCheckGuidePage() {
               예시 3. 맞벌이 부부 합산 월 500만 원, 2인 가구
             </p>
             <div className="font-mono text-[11px] bg-primary-bg text-primary rounded p-2 mb-2">
-              500만 ÷ 393만 × 100 = 약 127%
+              500만 ÷ 420만 × 100 = 약 119%
             </div>
             <p className="text-[11px] text-text leading-relaxed">
-              중위소득 127%로, 부부 합산이지만 2인 가구 기준 중위소득도 올라가기 때문에
+              중위소득 119%로, 부부 합산이지만 2인 가구 기준 중위소득도 올라가기 때문에
               <strong> 150% 이하 정책은 신청 가능</strong>합니다.
               신혼부부 전세 대출, 행복주택 등이 여기에 해당합니다.
             </p>

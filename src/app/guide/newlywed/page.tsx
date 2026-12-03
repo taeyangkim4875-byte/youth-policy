@@ -30,7 +30,7 @@ export default function NewlywedGuidePage() {
           },
           {
             q: '맞벌이와 외벌이 중 어느 쪽이 소득 기준을 맞추기 쉬운가요?',
-            a: '신혼부부 정책은 보통 2인 가구 중위소득을 기준으로 합니다. 2026년 기준 2인 가구 중위소득 100%는 월 약 390만 원입니다. 맞벌이는 부부 합산 소득으로 판단하므로, 외벌이인 경우 기준 충족이 더 수월합니다.',
+            a: '신혼부부 정책은 보통 2인 가구 중위소득을 기준으로 합니다. 2026년 기준 2인 가구 중위소득 100%는 월 약 420만 원입니다. 맞벌이는 부부 합산 소득으로 판단하므로, 외벌이인 경우 기준 충족이 더 수월합니다.',
           },
         ]}
       />
@@ -312,34 +312,34 @@ export default function NewlywedGuidePage() {
             <tbody className="text-text">
               <tr className="border-b border-line2">
                 <td className="py-2.5 px-2 text-muted">중위소득 50%</td>
-                <td className="py-2.5 px-2 text-right">약 195만 원</td>
-                <td className="py-2.5 px-2 text-right">약 2,340만 원</td>
+                <td className="py-2.5 px-2 text-right">약 210만 원</td>
+                <td className="py-2.5 px-2 text-right">약 2,519만 원</td>
               </tr>
               <tr className="border-b border-line2">
                 <td className="py-2.5 px-2 text-muted">중위소득 60%</td>
-                <td className="py-2.5 px-2 text-right">약 234만 원</td>
-                <td className="py-2.5 px-2 text-right">약 2,808만 원</td>
+                <td className="py-2.5 px-2 text-right">약 252만 원</td>
+                <td className="py-2.5 px-2 text-right">약 3,024만 원</td>
               </tr>
               <tr className="border-b border-line2">
                 <td className="py-2.5 px-2 text-muted font-semibold">중위소득 100%</td>
-                <td className="py-2.5 px-2 text-right font-bold text-primary">약 390만 원</td>
-                <td className="py-2.5 px-2 text-right font-bold text-primary">약 4,680만 원</td>
+                <td className="py-2.5 px-2 text-right font-bold text-primary">약 420만 원</td>
+                <td className="py-2.5 px-2 text-right font-bold text-primary">약 5,039만 원</td>
               </tr>
               <tr className="border-b border-line2">
                 <td className="py-2.5 px-2 text-muted">중위소득 120%</td>
-                <td className="py-2.5 px-2 text-right">약 468만 원</td>
-                <td className="py-2.5 px-2 text-right">약 5,616만 원</td>
+                <td className="py-2.5 px-2 text-right">약 504만 원</td>
+                <td className="py-2.5 px-2 text-right">약 6,047만 원</td>
               </tr>
               <tr>
                 <td className="py-2.5 px-2 text-muted">중위소득 150%</td>
-                <td className="py-2.5 px-2 text-right">약 585만 원</td>
-                <td className="py-2.5 px-2 text-right">약 7,020만 원</td>
+                <td className="py-2.5 px-2 text-right">약 630만 원</td>
+                <td className="py-2.5 px-2 text-right">약 7,559만 원</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p className="text-[11px] text-muted mt-2">
-          * 2026년 기준 추정치로, 정확한 수치는 보건복지부 공시 자료를 확인하세요.
+          * 2026년 보건복지부 고시 제2025-135호 기준(2인 가구 4,199,292원). 소득은 세전 기준이며, 실제 심사는 건강보험료 납부액 기준으로 이뤄지는 경우가 많습니다.
         </p>
       </Card>
 

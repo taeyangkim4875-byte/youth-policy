@@ -20,13 +20,19 @@ const SERIES = [
     tagline: '청년 지원금·정책 매칭',
     href: 'https://youth.moduncalc.com',
   },
+  {
+    key: 'form',
+    name: '모든 서식',
+    tagline: '행정 서식·문서 양식',
+    href: 'https://form.moduncalc.com',
+  },
 ] as const;
 
 function SeriesNav() {
   return (
     <nav aria-label="모든 시리즈" className="text-left mb-5">
       <p className="m-0 mb-2 text-[11px] font-bold tracking-wide text-muted">모든 시리즈</p>
-      <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-4">
         {SERIES.map((s) => {
           const current = s.key === 'youth';
           const inner = (

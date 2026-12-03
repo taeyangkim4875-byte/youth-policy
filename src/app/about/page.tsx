@@ -29,6 +29,38 @@ export default function AboutPage() {
       </Card>
 
       <Card>
+        <h2 className="text-lg font-bold mb-3">정보를 어떻게 만들고 확인하나요?</h2>
+        <p className="text-sm text-text leading-relaxed mb-3">
+          가이드는 온통청년 Open API와 각 기관의 공식 공고(서울주거포털,
+          서민금융진흥원, 복지로 등)를 확인한 뒤, 실제로 신청해 본 경험과 함께
+          정리합니다. 숫자와 자격 기준은 공식 자료를 우선하고, 해마다 바뀌는
+          기준(기준 중위소득, 납입 한도, 금리 등)은 새 고시가 나오면 바로
+          수정합니다.
+        </p>
+        <ul className="text-sm text-text leading-relaxed space-y-2 list-disc pl-4 mb-3">
+          <li>
+            <strong>편집 원칙</strong> — 확인하지 못한 금액은 추정치로 밝혀 적고,
+            &ldquo;공식 사이트에서 확인하세요&rdquo;라는 안내를 함께 넣습니다.
+          </li>
+          <li>
+            <strong>검수</strong> — 정책 요건·기간·서류는 공고문과 대조해 확인하고,
+            오류 제보를 받으면 사실 확인 후 해당 페이지를 수정합니다.
+          </li>
+          <li>
+            <strong>갱신</strong> — 정책 목록은 매일 자동 갱신되며, 가이드는 제도
+            변경이 있을 때마다 날짜를 표시해 업데이트합니다.
+          </li>
+        </ul>
+        <p className="text-sm text-muted leading-relaxed">
+          정보 오류를 발견하시면{' '}
+          <a href="mailto:zxcv0888@naver.com" className="text-primary no-underline hover:underline">
+            이메일
+          </a>
+          로 알려주세요. 정책명과 잘못된 부분을 함께 적어주시면 빠르게 확인하겠습니다.
+        </p>
+      </Card>
+
+      <Card>
         <h2 className="text-lg font-bold mb-3">운영자</h2>
         <p className="text-sm text-text leading-relaxed mb-2">
           <strong>김태양</strong>
@@ -60,10 +92,20 @@ export default function AboutPage() {
           </a>
           의 Open API를 통해 수집하며, 매일 자동 갱신됩니다.
         </p>
-        <p className="text-sm text-muted leading-relaxed">
+        <p className="text-sm text-muted leading-relaxed mb-4">
           본 서비스는 정부·공공기관의 공식 서비스가 아닌{' '}
           <strong className="text-text">비공식 민간 서비스</strong>입니다.
           최종 자격 확인과 신청은 반드시 각 정책의 공식 사이트에서 해주세요.
+        </p>
+        <p className="text-sm text-muted leading-relaxed">
+          본 사이트는 Google 애드센스 광고를 게재하며, 광고 수익은 서비스 운영비로
+          사용됩니다. 광고 내용은 Google의 정책에 따라 자동으로 선택되며, 운영자가
+          특정 제도를 추천하거나 대가를 받고 소개하는 내용은 없습니다. 쿠키 사용
+          범위는{' '}
+          <a href="/privacy" className="text-primary no-underline hover:underline">
+            개인정보처리방침
+          </a>
+          에서 확인하실 수 있습니다.
         </p>
       </Card>
 
@@ -94,6 +136,17 @@ export default function AboutPage() {
               모든 체크(check.moduncalc.com)
             </a>
             : 신청 전에 확인할 것들을 한 번에 점검
+          </li>
+          <li>
+            <a
+              href="https://form.moduncalc.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary no-underline hover:underline"
+            >
+              모든 서식(form.moduncalc.com)
+            </a>
+            : 행정 서식·문서 양식을 무료로 내려받기
           </li>
         </ul>
       </Card>

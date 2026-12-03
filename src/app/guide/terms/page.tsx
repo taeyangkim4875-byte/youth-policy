@@ -14,8 +14,8 @@ const TERMS = [
     term: '기준 중위소득',
     simple: '전 국민을 소득 순으로 줄 세웠을 때 정확히 가운데 사람의 소득',
     detail:
-      '2026년 기준 1인 가구 중위소득은 월 약 239만 원입니다. 정책마다 "중위소득 100%", "150%" 등으로 자격을 정하는데, 이 금액에 해당 비율을 곱하면 됩니다.',
-    example: '1인 가구 기준: 중위소득 100% = 월 239만 원, 150% = 월 359만 원',
+      '2026년 기준 1인 가구 중위소득은 월 2,564,238원입니다. 정책마다 "중위소득 100%", "150%" 등으로 자격을 정하는데, 이 금액에 해당 비율을 곱하면 됩니다.',
+    example: '1인 가구 기준: 중위소득 100% = 월 약 256만 원, 150% = 월 약 385만 원',
   },
   {
     term: '무주택자',
@@ -100,7 +100,7 @@ export default function TermsGuidePage() {
       <Card>
         <h2 className="text-base font-bold mb-3">2026년 기준 중위소득표 (1인 가구)</h2>
         <p className="text-[11px] text-primary-d bg-primary-bg rounded-lg p-2.5 mb-3">
-          아래 금액은 보건복지부 고시 기준입니다. 매년 변경되므로 최신 금액은 복지로(bokjiro.go.kr)에서 확인하세요.
+          아래 금액은 2026년 보건복지부 고시 제2025-135호 기준입니다(1인 가구 2,564,238원, 2025년 대비 7.2% 인상). 매년 8월에 다음 해 금액이 고시되므로 최신 금액은 복지로(bokjiro.go.kr)에서 확인하세요.
         </p>
         <div className="overflow-x-auto">
           <table className="w-full text-[12px]">
@@ -114,33 +114,33 @@ export default function TermsGuidePage() {
             <tbody className="text-text">
               <tr className="border-b border-line2">
                 <td className="py-2">50%</td>
-                <td className="text-right py-2">약 120만 원</td>
-                <td className="text-right py-2">약 1,434만 원</td>
+                <td className="text-right py-2">약 128만 원</td>
+                <td className="text-right py-2">약 1,539만 원</td>
               </tr>
               <tr className="border-b border-line2">
                 <td className="py-2">60%</td>
-                <td className="text-right py-2">약 143만 원</td>
-                <td className="text-right py-2">약 1,721만 원</td>
+                <td className="text-right py-2">약 154만 원</td>
+                <td className="text-right py-2">약 1,846만 원</td>
               </tr>
               <tr className="border-b border-line2">
                 <td className="py-2 font-semibold">100%</td>
-                <td className="text-right py-2 font-semibold">약 239만 원</td>
-                <td className="text-right py-2 font-semibold">약 2,868만 원</td>
+                <td className="text-right py-2 font-semibold">약 256만 원</td>
+                <td className="text-right py-2 font-semibold">약 3,077만 원</td>
               </tr>
               <tr className="border-b border-line2">
                 <td className="py-2">120%</td>
-                <td className="text-right py-2">약 287만 원</td>
-                <td className="text-right py-2">약 3,442만 원</td>
+                <td className="text-right py-2">약 308만 원</td>
+                <td className="text-right py-2">약 3,693만 원</td>
               </tr>
               <tr className="border-b border-line2">
                 <td className="py-2 font-semibold text-primary">150%</td>
-                <td className="text-right py-2 font-semibold text-primary">약 359만 원</td>
-                <td className="text-right py-2 font-semibold text-primary">약 4,302만 원</td>
+                <td className="text-right py-2 font-semibold text-primary">약 385만 원</td>
+                <td className="text-right py-2 font-semibold text-primary">약 4,616만 원</td>
               </tr>
               <tr>
                 <td className="py-2">200%</td>
-                <td className="text-right py-2">약 478만 원</td>
-                <td className="text-right py-2">약 5,736만 원</td>
+                <td className="text-right py-2">약 513만 원</td>
+                <td className="text-right py-2">약 6,154만 원</td>
               </tr>
             </tbody>
           </table>
@@ -167,6 +167,47 @@ export default function TermsGuidePage() {
           )}
         </Card>
       ))}
+
+      {/* 2026년 기준 정리 */}
+      <Card>
+        <h2 className="text-base font-bold mb-3">2026년 기준, 이것만은 알고 신청하세요</h2>
+        <div className="space-y-3 text-[12px] text-text leading-relaxed">
+          <div>
+            <p className="text-[12.5px] font-bold text-text mb-1">1. 중위소득이 오르면 자격선도 올라갑니다</p>
+            <p className="text-muted">
+              2026년 기준 중위소득은 2025년보다 6.5%(4인 가구 기준) 올랐고, 1인 가구는 7.2%
+              올랐습니다. 같은 월급을 받더라도 &ldquo;중위소득 대비 비율&rdquo;이 작아지므로, 작년에
+              탈락했던 분이 올해는 자격을 충족하는 경우가 생깁니다. 탈락 경험이 있다고 해서
+              아예 포기하지 마세요.
+            </p>
+          </div>
+          <div>
+            <p className="text-[12.5px] font-bold text-text mb-1">2. 서류는 종류보다 &lsquo;시점&rsquo;이 중요합니다</p>
+            <p className="text-muted">
+              주민등록등본·소득금액증명·건강보험료 납부확인서는 대부분 신청일 기준 30일 이내
+              발급분을 요구합니다. 미리 떼어 두면 유효기간이 지나 재발급해야 하므로, 접수일을
+              정한 뒤 발급하시는 편이 좋습니다. 모두 정부24와 홈택스에서 무료로 받을 수 있습니다.
+            </p>
+          </div>
+          <div>
+            <p className="text-[12.5px] font-bold text-text mb-1">3. &lsquo;세대&rsquo;와 &lsquo;가구&rsquo;는 같은 말 아닙니다</p>
+            <p className="text-muted">
+              주민등록등본에 함께 올라 있는 사람이 같은 세대입니다. 부모님과 주소가 같으면
+              부모님 소득까지 합산되고, 전임신고로 주소를 옮기면 별도 가구로 심사됩니다.
+              다만 실제 거주하지 않은 주소로 옮기면 부정수급이 될 수 있으니, 실제로 거주하는
+              곳으로만 전임신고하세요.
+            </p>
+          </div>
+          <div>
+            <p className="text-[12.5px] font-bold text-text mb-1">4. 2026년에 달라진 제도</p>
+            <p className="text-muted">
+              청년도약계좌에서 청년미래적금으로 갈아타는 특례는 2026년 8월 6일부로
+              종료되었습니다. 지금은 두 상품 중 하나를 새로 고르는 상황이므로,
+              납입 한도와 정부기여금을 비교해 결정하시면 됩니다.
+            </p>
+          </div>
+        </div>
+      </Card>
 
       <div className="mt-3 space-y-2">
         <Link

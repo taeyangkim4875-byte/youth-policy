@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
+import Link from 'next/link';
 import { fetchAllPolicies } from '@/lib/supabase';
 import PolicyList from './PolicyList';
 import PolicyNotice from '@/components/PolicyNotice';
@@ -12,6 +13,16 @@ export const metadata: Metadata = {
   description:
     '주거, 취업, 금융, 교육, 복지 등 분야별 청년 지원정책을 한눈에 확인하세요.',
 };
+
+/** 실시간 목록이 비어 있을 때 보여 줄 대표 가이드. 빈 목록 화면을 그대로 두지 않는다. */
+const FALLBACK_LINKS = [
+  { href: '/guide/housing', label: '청년 월세·이사비 지원' },
+  { href: '/guide/finance', label: '청년도약계좌 vs 청년미래적금' },
+  { href: '/guide/job-seeker', label: '취준생이 받을 수 있는 지원금' },
+  { href: '/guide/housing-loan', label: '청년 전세대출 3종 비교' },
+  { href: '/guide/seoul', label: '서울 청년 정책 조합' },
+  { href: '/guide/newlywed', label: '신혼부부 정책 조합' },
+];
 
 export default async function PoliciesPage() {
   const policies = await fetchAllPolicies();
@@ -32,7 +43,36 @@ export default async function PoliciesPage() {
           <PolicyList policies={policies} />
         </Suspense>
       ) : (
-        <PolicyNotice context="list" />
+        <>
+          <PolicyNotice context="list" />
+
+          <section className="mt-6">
+            <h2 className="text-[15px] font-extrabold text-text mb-2">
+              목록을 기다리는 동안, 많이 찾는 제도부터
+            </h2>
+            <p className="text-[12px] text-muted leading-relaxed mb-3">
+              실시간 정책 목록은 매일 새벽에 갱신됩니다. 그동안 자격 요건과 신청 방법을
+              정리해 둔 가이드에서 먼저 확인하실 수 있습니다.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {FALLBACK_LINKS.map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className="block bg-surface border border-line rounded-[var(--radius)] p-3 no-underline hover:border-primary/50 transition-colors"
+                >
+                  <span className="text-[12.5px] font-bold text-text">{l.label}</span>
+                </Link>
+              ))}
+            </div>
+            <Link
+              href="/guide"
+              className="inline-block mt-3 text-[12px] text-primary font-semibold no-underline hover:underline"
+            >
+              가이드 18편 전체 보기 →
+            </Link>
+          </section>
+        </>
       )}
     </>
   );

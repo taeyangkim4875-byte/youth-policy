@@ -143,6 +143,108 @@ export default function HousingGuidePage() {
       </Card>
 
       <Card>
+        <h2 className="text-lg font-bold mb-3">2026년 기준 자격 요건과 필요 서류</h2>
+        <p className="text-sm text-text leading-relaxed mb-3">
+          제가 신청할 때와 지금은 금액과 기준이 조금 달라졌습니다. 아래 표는 2026년 공고를
+          기준으로 정리한 것이고, 실제 심사에서는 신청일 기준 만 나이와 주민등록상 주소를
+          봅니다.
+        </p>
+        <div className="overflow-x-auto mb-3">
+          <table className="w-full text-[12px]">
+            <thead>
+              <tr className="border-b border-line">
+                <th className="text-left py-2 pr-2 text-muted font-bold">구분</th>
+                <th className="text-left py-2 pl-2 font-bold text-text">내용</th>
+              </tr>
+            </thead>
+            <tbody className="text-text">
+              <tr className="border-b border-line2">
+                <td className="py-2 pr-2 text-muted">나이</td>
+                <td className="py-2 pl-2">만 19~34세 (서울시 사업은 만 39세까지인 경우가 있음)</td>
+              </tr>
+              <tr className="border-b border-line2">
+                <td className="py-2 pr-2 text-muted">주택</td>
+                <td className="py-2 pl-2">본인과 세대원 모두 무주택</td>
+              </tr>
+              <tr className="border-b border-line2">
+                <td className="py-2 pr-2 text-muted">소득</td>
+                <td className="py-2 pl-2">가구 기준 중위소득 150% 이하 (2026년 1인 가구 약 385만 원)</td>
+              </tr>
+              <tr>
+                <td className="py-2 pr-2 text-muted">거주</td>
+                <td className="py-2 pl-2">신청일 기준 해당 지자체에 주민등록이 되어 있을 것</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm font-bold mb-2">준비 서류</p>
+        <ul className="text-sm text-text leading-relaxed space-y-1.5 list-disc pl-4 mb-3">
+          <li>주민등록등본 — 정부24에서 무료 발급, 신청일 기준 30일 이내 발급분</li>
+          <li>건강보험료 납부확인서 또는 소득금액증명 — 가구 소득 확인용</li>
+          <li>임대차계약서 사본과 확정일자 — 월세·이사비 지원 모두 필요</li>
+          <li>월세 이체 내역(최근 3~6개월) — 실제 거주와 납부 확인</li>
+          <li>본인 명의 통장 사본 — 지원금 입금 계좌</li>
+        </ul>
+        <div className="bg-amber-bg rounded-lg p-3 text-[12px] text-amber leading-relaxed">
+          <strong>떨어지는 가장 흔한 이유:</strong> 전입신고 지연, 확정일자 미비, 가구원 소득
+          누락입니다. 특히 부모님과 같은 등본에 있으면 부모님 소득까지 합산되므로,
+          신청 전에 등본을 떼어 가구 구성을 먼저 확인하세요.
+        </div>
+      </Card>
+
+      <Card>
+        <h2 className="text-lg font-bold mb-3">월세 지원과 전세임대, 어느 쪽이 유리할까요?</h2>
+        <p className="text-sm text-text leading-relaxed mb-3">
+          둘 다 주거비를 낮춰 주지만 방식이 다릅니다. 월세 지원은 매달 현금을 받아 임대료에
+          쓰는 방식이고, 전세임대는 LH가 집주인과 계약한 뒤 보증금 일부를 지원하는 방식입니다.
+          앞으로 얼마나 오래 살지에 따라 유리한 쪽이 갈립니다.
+        </p>
+        <div className="overflow-x-auto mb-3">
+          <table className="w-full text-[12px]">
+            <thead>
+              <tr className="border-b border-line">
+                <th className="text-left py-2 pr-2 text-muted font-bold">구분</th>
+                <th className="text-left py-2 px-1.5 font-bold text-text">월세 지원</th>
+                <th className="text-left py-2 pl-1.5 font-bold text-text">전세임대·행복주택</th>
+              </tr>
+            </thead>
+            <tbody className="text-text">
+              <tr className="border-b border-line2">
+                <td className="py-2 pr-2 text-muted">지원 방식</td>
+                <td className="py-2 px-1.5">매월 현금 지급</td>
+                <td className="py-2 pl-1.5">보증금 지원·임대료 인하</td>
+              </tr>
+              <tr className="border-b border-line2">
+                <td className="py-2 pr-2 text-muted">기간</td>
+                <td className="py-2 px-1.5">최대 12개월</td>
+                <td className="py-2 pl-1.5">2년 이상 거주 가능</td>
+              </tr>
+              <tr className="border-b border-line2">
+                <td className="py-2 pr-2 text-muted">경쟁</td>
+                <td className="py-2 px-1.5">선착순·예산 소진 시 마감</td>
+                <td className="py-2 pl-1.5">공고별 경쟁·대기 발생</td>
+              </tr>
+              <tr>
+                <td className="py-2 pr-2 text-muted">잘 맞는 경우</td>
+                <td className="py-2 px-1.5">이미 사는 집의 월세를 줄이고 싶을 때</td>
+                <td className="py-2 pl-1.5">2년 이상 살 집을 새로 구할 때</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-[12px] text-text leading-relaxed mb-2">
+          전세임대와 행복주택은 LH 청약센터와 마이홈포털(myhome.go.kr)에서 공고를 확인하고
+          신청합니다. 거주 지역과 소득 기준에 따라 신청 가능한 유형이 달라지고, 모집 공고가
+          특정 기간에만 나오므로 알림을 받아 두시면 놓칠 위험이 줄어듭니다.
+        </p>
+        <div className="bg-primary-bg rounded-lg p-3 text-[11.5px] text-primary-d leading-relaxed">
+          <strong>참고:</strong> 전세임대는 집주인이 임대차에 동의해야 진행되므로, 계약 전에
+          미리 대상 주택인지 확인하셔야 합니다. 월세 지원과 전세임대를 같은 기간에 함께
+          받는 것은 대부분 제한됩니다.
+        </div>
+      </Card>
+
+      <Card>
         <h2 className="text-lg font-bold mb-3">
           제가 느낀 신청 팁 5가지
         </h2>

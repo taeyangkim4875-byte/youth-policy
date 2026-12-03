@@ -194,6 +194,102 @@ export default function FinanceGuidePage() {
         </div>
       </Card>
 
+      {/* 2026년 달라진 점 */}
+      <Card>
+        <h2 className="text-base font-bold mb-3">2026년에 달라진 점과 주의사항</h2>
+        <div className="space-y-3 text-[12px] text-text leading-relaxed">
+          <div>
+            <p className="text-[12.5px] font-bold mb-1">갈아타기 특례는 이미 끝났습니다</p>
+            <p className="text-muted">
+              도약계좌 잔액을 미래적금으로 옴기는 특례는 2026년 8월 6일로 종료되었습니다.
+              지금 새로 시작하신다면 두 상품 중 하나를 골라 가입해야 하고, 이미 도약계좌를
+              보유 중이라면 만기까지 유지할지, 해지하고 미래적금으로 새로 넣을지 따져야 합니다.
+            </p>
+          </div>
+          <div>
+            <p className="text-[12.5px] font-bold mb-1">중도해지하면 기여금을 돌려줘야 할 수 있습니다</p>
+            <p className="text-muted">
+              두 상품 모두 정부기여금과 비과세 혜택에 유지 요건이 붙습니다. 만기를 채우지 않고
+              중도해지하면 그동안 받은 기여금을 반환하거나 혜택이 취소될 수 있으므로, 5년 동안
+              무리 없이 넣을 수 있는 금액부터 시작하시길 권합니다. 매달 넣지 못한 달은 그 달의
+              기여금이 지급되지 않습니다.
+            </p>
+          </div>
+          <div>
+            <p className="text-[12.5px] font-bold mb-1">은행별 금리와 우대조건을 꼭 비교하세요</p>
+            <p className="text-muted">
+              기본금리는 상품 공통이지만 우대금리는 은행마다 다릅니다. 급여이체, 자동이체,
+              첫 거래 같은 조건을 채우면 금리가 올라가는 구조이므로, 이미 주거래 은행이 있다면
+              우대조건을 채우기 쉬운 쪽을 고르는 게 유리합니다.
+            </p>
+          </div>
+          <div>
+            <p className="text-[12.5px] font-bold mb-1">1년에 한 번은 납입 한도를 다시 보세요</p>
+            <p className="text-muted">
+              소득이 늘거나 줄면 받을 수 있는 기여금 구간도 바뀝니다. 다음 해 소득이 확정된
+              뒤에는 가입 은행 앱에서 내 기여금 구간을 다시 확인하시고, 한도를 넘겨 넣은 금액은
+              기여금이 붙지 않는다는 점도 기억해 두세요.
+            </p>
+          </div>
+        </div>
+      </Card>
+
+      {/* 가입 자격·서류 */}
+      <Card>
+        <h2 className="text-base font-bold mb-3">가입 자격과 준비 서류 (2026년 기준)</h2>
+        <p className="text-[12px] text-muted leading-relaxed mb-3">
+          두 상품 모두 만 19~34세 청년이 대상이고, 개인소득 7,500만 원 이하·가구소득
+          중위 180% 이하가 기본 요건입니다. 아래는 가입 심사에서 흔히 확인하는 항목과
+          서류입니다.
+        </p>
+        <div className="overflow-x-auto mb-3">
+          <table className="w-full text-[11.5px]">
+            <thead>
+              <tr className="border-b border-line">
+                <th className="text-left py-2 pr-2 text-muted font-bold">확인 항목</th>
+                <th className="text-left py-2 pl-2 font-bold text-text">내용</th>
+              </tr>
+            </thead>
+            <tbody className="text-text">
+              <tr className="border-b border-line2">
+                <td className="py-2 pr-2 text-muted">나이</td>
+                <td className="py-2 pl-2">만 19~34세 (병역 이행자는 최대 6년 차감 인정)</td>
+              </tr>
+              <tr className="border-b border-line2">
+                <td className="py-2 pr-2 text-muted">개인소득</td>
+                <td className="py-2 pl-2">직전 과세기간 총급여 7,500만 원 이하</td>
+              </tr>
+              <tr className="border-b border-line2">
+                <td className="py-2 pr-2 text-muted">가구소득</td>
+                <td className="py-2 pl-2">가구 기준 중위소득 180% 이하</td>
+              </tr>
+              <tr>
+                <td className="py-2 pr-2 text-muted">기타</td>
+                <td className="py-2 pl-2">금융소득 종합과세 대상자는 제외, 사업자등록을 한 경우 제한될 수 있음</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-[12px] font-bold text-text mb-1.5">준비물</p>
+        <ul className="text-[12px] text-text leading-relaxed space-y-1 list-disc pl-4">
+          <li>신분증(주민등록증·운전면허증·여권 중 하나)과 본인 휴대폰</li>
+          <li>
+            소득 확인은 은행이 건강보험 자격득실확인서·소득금액증명을 전자적으로 조회하므로
+            별도 서류를 미리 떼어 갈 필요가 없습니다. 다만 조회에 동의하지 않으면 가입이
+            진행되지 않습니다.
+          </li>
+          <li>
+            가구소득 확인을 위해 가족관계증명서나 건강보험 피부양자 확인이 필요한 경우가
+            있으니, 부모님과 세대가 분리되어 있다면 미리 확인해 두시면 좋습니다.
+          </li>
+        </ul>
+        <div className="mt-3 bg-amber-bg rounded-lg p-3 text-[11px] text-amber leading-relaxed">
+          <strong>주의:</strong> 가입 후 매월 납입하지 않으면 정부기여금이 그 달만큼 줄어듭니다.
+          만기까지 유지하지 않고 중도해지하면 기여금이 회수될 수 있으므로, 5년 동안 넣을 수
+          있는 금액으로 시작하시는 편이 안전합니다.
+        </div>
+      </Card>
+
       {/* 신청 방법 */}
       <Card>
         <h2 className="text-base font-bold mb-3">신청 방법</h2>

@@ -128,6 +128,127 @@ export default function SeoulGuidePage() {
         </div>
       </Card>
 
+      {/* 자격 요건 표 */}
+      <Card>
+        <h2 className="text-base font-bold mb-3">2026년 기준 자격 요건 한눈에 보기</h2>
+        <p className="text-[12px] text-muted leading-relaxed mb-3">
+          아래 조건은 2026년 공고 기준의 대표적인 예시입니다. 같은 사업이라도 회차마다
+          소득 기준과 모집 인원이 조정될 수 있으므로, 신청 전에 서울주거포털 공고문의
+          &ldquo;신청 자격&rdquo; 항목을 다시 확인하시길 권합니다.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-[11.5px]">
+            <thead>
+              <tr className="border-b border-line">
+                <th className="text-left py-2 pr-2 text-muted font-bold">사업</th>
+                <th className="text-left py-2 px-1.5 font-bold text-text">나이</th>
+                <th className="text-left py-2 px-1.5 font-bold text-text">소득·주택</th>
+                <th className="text-left py-2 pl-1.5 font-bold text-text">지원 내용</th>
+              </tr>
+            </thead>
+            <tbody className="text-text">
+              <tr className="border-b border-line2">
+                <td className="py-2 pr-2">청년월세 특별지원</td>
+                <td className="py-2 px-1.5">만 19~39세</td>
+                <td className="py-2 px-1.5">중위 150% 이하<br />무주택</td>
+                <td className="py-2 pl-1.5 font-semibold">월 20만 원<br />최대 12개월</td>
+              </tr>
+              <tr className="border-b border-line2">
+                <td className="py-2 pr-2">이사비 지원</td>
+                <td className="py-2 px-1.5">만 19~39세</td>
+                <td className="py-2 px-1.5">중위 150% 이하<br />무주택</td>
+                <td className="py-2 pl-1.5 font-semibold">1회 20~40만 원</td>
+              </tr>
+              <tr className="border-b border-line2">
+                <td className="py-2 pr-2">청년미래적금</td>
+                <td className="py-2 px-1.5">만 19~34세</td>
+                <td className="py-2 px-1.5">개인소득 7,500만 원 이하<br />가구 중위 180% 이하</td>
+                <td className="py-2 pl-1.5 font-semibold">정부기여금<br />이자 비과세</td>
+              </tr>
+              <tr>
+                <td className="py-2 pr-2">K-패스</td>
+                <td className="py-2 px-1.5">만 19세 이상</td>
+                <td className="py-2 px-1.5">월 이용 실적 기준<br />(청년 구간 별도)</td>
+                <td className="py-2 pl-1.5 font-semibold">대중교통비<br />일부 환급</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-[10.5px] text-muted mt-2 leading-relaxed">
+          * K-패스 환급률은 이용 횟수와 연령 구간에 따라 달라집니다. 정확한 비율은
+          K-패스 공식 사이트에서 확인하세요.
+        </p>
+      </Card>
+
+      {/* 필요 서류 */}
+      <Card>
+        <h2 className="text-base font-bold mb-3">신청할 때 준비할 서류</h2>
+        <p className="text-[12px] text-muted leading-relaxed mb-3">
+          주거 관련 사업은 서류가 많아 보이지만, 실제로는 아래 다섯 가지로 대부분
+          해결됩니다. 정부24와 서울주거포털에서 온라인으로 발급받을 수 있고,
+          등본과 소득 서류는 유효기간이 있으므로 접수일 기준 30일 이내 발급본을
+          준비하시는 편이 안전합니다.
+        </p>
+        <ul className="text-[12px] text-text leading-relaxed space-y-1.5 list-disc pl-4">
+          <li>
+            <strong>주민등록등본</strong> — 거주지와 세대 구성 확인(정부24 무료 발급)
+          </li>
+          <li>
+            <strong>건강보험료 납부확인서 또는 소득금액증명</strong> — 가구 소득 확인
+          </li>
+          <li>
+            <strong>임대차계약서 사본</strong> — 월세·이사비 지원 시 필수
+          </li>
+          <li>
+            <strong>월세 이체 내역</strong> — 최근 3~6개월분, 실제 거주·납부 확인용
+          </li>
+          <li>
+            <strong>본인 명의 통장 사본</strong> — 지원금 입금 계좌
+          </li>
+        </ul>
+        <div className="mt-3 bg-amber-bg rounded-lg p-3 text-[11px] text-amber leading-relaxed">
+          <strong>자주 걸리는 부분:</strong> 이사비 지원은 이사 후 전입신고가 완료된 등본을
+          요구하는 경우가 많습니다. 이사한 날로부터 14일 안에 전입신고를 마치지 않으면
+          신청 자체가 어려워지니, 이사 일정과 신청 기간을 함께 달력에 표시해 두세요.
+        </div>
+      </Card>
+
+      {/* 신청 절차 */}
+      <Card>
+        <h2 className="text-base font-bold mb-3">신청 절차와 탈락했을 때 대처</h2>
+        <p className="text-[12px] text-muted leading-relaxed mb-3">
+          서울시 주거 사업은 대부분 서울주거포털에서 온라인으로 접수하고, 주민센터 방문도
+          가능합니다. 접수 순서와 무관하게 심사하는 사업도 있지만, 이사비처럼 선착순으로
+          마감되는 사업은 접수 시작 시각에 맞춰 대기하셔야 합니다.
+        </p>
+        <ol className="space-y-2 text-[12px] text-text leading-relaxed list-decimal pl-4 mb-3">
+          <li>서울주거포털 공고문에서 모집 기간·인원·자격 요건을 확인합니다.</li>
+          <li>온라인 신청서를 작성하고 준비한 서류를 첨부합니다.</li>
+          <li>소득·재산·주택 소유 여부를 심사합니다(보통 2~4주).</li>
+          <li>선정 결과를 문자로 안내받고, 지급 계좌를 등록합니다.</li>
+          <li>월세 지원은 매월, 이사비는 일시금으로 입금됩니다.</li>
+        </ol>
+        <div className="space-y-2">
+          <div className="bg-[#f7f8fa] rounded-lg p-3">
+            <p className="text-[12px] font-bold text-text mb-1">탈락 통보를 받았다면</p>
+            <p className="text-[11.5px] text-muted leading-relaxed">
+              먼저 탈락 사유를 확인하세요. 소득 초과인지, 서류 미비인지, 다른 주거 지원과
+              중복인지에 따라 대응이 달라집니다. 서류 미비나 단순 착오라면 공고문에 적힌
+              이의신청 기간 안에 소명하면 됩니다. 소득 초과로 탈락했다면 다음 회차나
+              기준이 더 넓은 다른 사업을 함께 살펴보세요.
+            </p>
+          </div>
+          <div className="bg-amber-bg rounded-lg p-3">
+            <p className="text-[12px] font-bold text-amber mb-1">중복 수혜는 공고문에서 확인</p>
+            <p className="text-[11.5px] text-amber leading-relaxed">
+              월세 지원과 이사비 지원처럼 사업이 다르면 함께 받을 수 있지만, 같은 사업에서
+              이미 지원받은 기간은 제외되거나, 다른 주거비 지원과 중복되면 감액되는 경우가
+              있습니다. 신청 전에 공고문의 &ldquo;중복 수혜 제한&rdquo; 항목을 읽어보세요.
+            </p>
+          </div>
+        </div>
+      </Card>
+
       {/* 합산 시뮬레이션 */}
       <Card>
         <h2 className="text-base font-bold mb-3">연간 합산 시뮬레이션</h2>
