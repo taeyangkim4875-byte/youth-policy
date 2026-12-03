@@ -188,11 +188,11 @@ export default function PolicyList({ policies }: { policies: Policy[] }) {
       {filtered.length === 0 ? (
         <div className="text-center py-12">
           <p className="text-[14px] font-semibold text-text mb-1">조건에 맞는 정책이 없습니다</p>
-          <p className="text-[12px] text-muted">다른 카테고리나 지역을 선택해보세요.</p>
+          <p className="text-[12px] text-muted">다른 카테고리나 지역을 선택해 보세요.</p>
         </div>
       ) : (
         <>
-          <div className="space-y-2">
+          <div className="grid gap-2 sm:grid-cols-2">
             {paged.map((p) => (
               <PolicyCard key={p.id} policy={p} />
             ))}

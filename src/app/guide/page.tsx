@@ -170,7 +170,7 @@ export default function GuidePage() {
           <h2 className="text-[13px] font-extrabold text-text mb-3">
             {cat.name}
           </h2>
-          <div className="flex flex-col gap-2">
+          <div className="grid gap-2 sm:grid-cols-2">
             {cat.items.map((item) => (
               <Link key={item.href} href={item.href} className="block">
                 <Card className="hover:border-primary transition-colors cursor-pointer">
@@ -189,7 +189,7 @@ export default function GuidePage() {
 
       <Card className="text-center mt-8">
         <p className="text-[12px] text-muted mb-2">
-          조건을 입력하면 나에게 맞는 정책을 바로 확인할 수 있어요
+          조건을 입력하시면 나에게 맞는 정책을 바로 확인할 수 있습니다
         </p>
         <Link
           href="/"

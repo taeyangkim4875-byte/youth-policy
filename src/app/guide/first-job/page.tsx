@@ -52,7 +52,7 @@ export default function FirstJobGuidePage() {
 
       {/* 히어로 박스 */}
       <div className="bg-primary text-white rounded-[var(--radius)] p-4 mb-3">
-        <p className="text-[13px] font-bold mb-2">첫 월급 받고 뭐부터 해야 해?</p>
+        <p className="text-[13px] font-bold mb-2">첫 월급 받고 무엇부터 해야 할까요?</p>
         <p className="text-[15px] font-extrabold leading-snug">
           입사 첫 달에 이 5가지만 챙겨도 5년 후 수천만 원이 달라집니다.
         </p>

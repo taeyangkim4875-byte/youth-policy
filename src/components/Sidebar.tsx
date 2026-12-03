@@ -54,7 +54,7 @@ export default function Sidebar() {
           onClick={() => setOpen(false)}
           className="flex items-center gap-2 px-4 h-12 border-b border-line text-sm font-extrabold text-text no-underline"
         >
-          <span className="w-6 h-6 rounded-lg bg-primary flex items-center justify-center text-white text-xs font-black">모</span>
+          <span className="flex-none w-7 h-7 rounded-lg bg-primary text-white grid place-items-center text-[13px] font-black">₩</span>
           모든 지원금
         </Link>
 
@@ -104,10 +104,13 @@ export default function Sidebar() {
         </nav>
 
         <div className="px-4 py-3 border-t border-line text-[11px] text-muted leading-relaxed">
-          <a href="https://moduncalc.com" className="text-primary no-underline hover:underline" target="_blank">
-            moduncalc.com
+          <a href="https://moduncalc.com" className="text-primary no-underline hover:underline" target="_blank" rel="noopener noreferrer">
+            모든 계산기
           </a>
-          {' '}계산기 모음
+          {' · '}
+          <a href="https://check.moduncalc.com" className="text-primary no-underline hover:underline" target="_blank" rel="noopener noreferrer">
+            모든 체크
+          </a>
           <br />비공식 민간 서비스
         </div>
       </aside>

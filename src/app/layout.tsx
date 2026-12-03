@@ -57,7 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <Header />
         <main className="flex-1">
-          <div className="max-w-[680px] mx-auto px-5 py-5">
+          <div className="max-w-[680px] lg:max-w-[820px] mx-auto px-5 py-5">
             {children}
           </div>
         </main>

@@ -350,7 +350,7 @@ export default function MatchingForm({ policies }: { policies: Policy[] }) {
 
         <div className="flex items-center justify-center gap-3 mt-2">
           <p className="text-[11px] text-muted">
-            조건은 브라우저에 저장되어 다음 방문 시 자동 입력돼요
+            조건은 브라우저에 저장되어 다음 방문 시 자동 입력됩니다
           </p>
           {loaded && loadCondition() && (
             <button
@@ -378,7 +378,7 @@ export default function MatchingForm({ policies }: { policies: Policy[] }) {
                 {sido} · 만 {age}세 기준
               </p>
               <p className="text-[28px] font-extrabold leading-tight mt-1">
-                {matchResults.length}건의 정책을 찾았어요
+                {matchResults.length}건의 정책을 찾았습니다
               </p>
 
               {summary.topCats.length > 0 && (
@@ -396,7 +396,7 @@ export default function MatchingForm({ policies }: { policies: Policy[] }) {
                   <p className="text-[12px] font-bold">
                     30일 내 마감 {summary.deadlineSoonCount}건
                   </p>
-                  <p className="text-[11px] opacity-80 mt-0.5">놓치면 다음 모집까지 기다려야 해요</p>
+                  <p className="text-[11px] opacity-80 mt-0.5">놓치면 다음 모집까지 기다려야 합니다</p>
                 </div>
               )}
             </div>

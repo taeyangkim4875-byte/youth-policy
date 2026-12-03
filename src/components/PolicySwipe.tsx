@@ -64,12 +64,12 @@ export default function PolicySwipe({ policies }: { policies: Policy[] }) {
     return (
       <div className="bg-surface border border-line rounded-2xl p-5 text-center">
         <p className="text-[15px] font-extrabold text-text mb-1">
-          다 봤어요!
+          모두 확인했습니다!
         </p>
         <p className="text-[12px] text-muted mb-3">
           {saved.length > 0
-            ? `${saved.length}건의 정책을 저장했어요`
-            : '저장한 정책이 없어요'}
+            ? `${saved.length}건의 정책을 저장했습니다`
+            : '저장한 정책이 없습니다'}
         </p>
 
         {saved.length > 0 && (

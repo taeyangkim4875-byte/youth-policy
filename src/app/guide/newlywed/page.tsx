@@ -410,7 +410,7 @@ export default function NewlywedGuidePage() {
 
       {/* 주의사항 */}
       <Card>
-        <h2 className="text-base font-bold mb-3">꼭 알아둬야 할 주의사항</h2>
+        <h2 className="text-base font-bold mb-3">꼭 알아두어야 할 주의사항</h2>
         <div className="space-y-3">
           <div className="p-3 bg-[#F7F8FA] rounded-xl">
             <p className="text-[12px] font-bold text-text mb-1">혼인신고 시점이 기준점</p>

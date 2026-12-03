@@ -40,7 +40,7 @@ export default function TimelineGuidePage() {
         </Link>
         <p className="text-[12px] text-primary font-semibold mb-1">정책 캘린더</p>
         <h1 className="text-[22px] font-extrabold leading-tight mb-2">
-          이번 달에 뭐 신청해야 해?<br />
+          이번 달에는 무엇을 신청해야 할까요?<br />
           2026 하반기 청년 정책 캘린더
         </h1>
         <p className="text-[13px] text-muted">

@@ -42,7 +42,7 @@ export default function ChecklistGuidePage() {
       </Link>
 
       <h1 className="text-[22px] font-extrabold leading-tight mb-1">
-        신청하려는데 서류가 뭐가 필요하지?
+        신청할 때 필요한 서류, 한 번에 정리했습니다
       </h1>
       <p className="text-[13px] text-muted mb-5">
         한 번에 준비하는 체크리스트 · 작성: 김태양 · 2026년 8월 기준

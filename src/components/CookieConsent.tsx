@@ -21,7 +21,7 @@ export default function CookieConsent() {
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-[300] bg-surface border-t border-line lg:ml-[var(--sb-w)]">
-      <div className="max-w-[680px] mx-auto px-5 py-3 flex items-center justify-between gap-3">
+      <div className="max-w-[680px] lg:max-w-[820px] mx-auto px-5 py-3 flex items-center justify-between gap-3">
         <p className="text-[11px] text-muted flex-1">
           이 사이트는 Google 애드센스 등 제3자 쿠키를 사용합니다.{' '}
           <Link href="/privacy" className="text-primary no-underline hover:underline">

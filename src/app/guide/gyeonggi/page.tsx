@@ -34,7 +34,7 @@ export default function GyeonggiGuidePage() {
       </Link>
 
       <h1 className="text-[22px] font-extrabold leading-tight mb-1">
-        경기도 청년이면 이것도 받을 수 있어
+        경기도 청년이면 이것도 받을 수 있습니다
       </h1>
       <p className="text-[13px] text-muted mb-5">
         동시에 받을 수 있는 정책 조합 · 경기도 거주 청년을 위해 공식 자료 기반으로 정리

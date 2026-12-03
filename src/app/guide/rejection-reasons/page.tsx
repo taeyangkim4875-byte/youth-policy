@@ -50,7 +50,7 @@ export default function RejectionReasonsPage() {
 
       {/* 들어가며 */}
       <Card>
-        <h2 className="text-[13px] font-extrabold mb-3">&ldquo;왜 탈락했지?&rdquo; — 신청했는데 떨어지는 진짜 이유들</h2>
+        <h2 className="text-[13px] font-extrabold mb-3">&ldquo;왜 탈락했을까?&rdquo; — 신청했는데 떨어지는 진짜 이유들</h2>
         <p className="text-[12px] text-text leading-relaxed mb-3">
           저는 서울시 청년 월세 지원과 이사비를 직접 받은 경험이 있습니다. 운이 좋았던 게 아니라,
           신청 전에 조건을 꼼꼼히 따진 덕분이었습니다. 그 과정에서 주변 친구들이 탈락했다는

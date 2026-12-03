@@ -191,10 +191,10 @@ export default async function HomePage() {
 
       <div className="mb-5">
         <h1 className="text-[22px] font-extrabold leading-tight">
-          네가 놓치고 있는 <span className="text-primary">정책</span>,<br />찾아줄게
+          내가 놓치고 있는 <span className="text-primary">지원금</span>,<br />바로 찾아드립니다
         </h1>
         <p className="text-[13px] text-muted mt-1.5">
-          조건만 입력하면 받을 수 있는 청년 정책을 바로 알려드려요.
+          출생연도와 지역, 취업 상태만 입력하시면 받을 수 있는 청년 지원금을 바로 알려드립니다.
         </p>
       </div>
 
@@ -227,7 +227,7 @@ export default async function HomePage() {
             className="block bg-surface border border-line rounded-[var(--radius)] p-3.5 hover:border-primary/40 transition-colors no-underline"
           >
             <span className="text-[13px] font-bold text-text">
-              서울 청년이면 이거 다 받아 — 동시 수혜 가능 정책 조합
+              서울 청년이면 이것까지 받을 수 있습니다 — 동시 수혜 가능 정책 조합
             </span>
             <p className="text-[11px] text-muted mt-0.5">
               월세·이사비·적금·교통비 중복 수령 가이드

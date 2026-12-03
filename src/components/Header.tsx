@@ -46,16 +46,19 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 bg-surface/80 backdrop-blur-md border-b border-line">
-      <div className="max-w-[680px] mx-auto px-5 h-12 flex items-center justify-between">
+      <div className="max-w-[680px] lg:max-w-[820px] mx-auto px-5 h-14 flex items-center justify-between gap-3">
         {/* 로고 */}
         <Link
           href="/"
           className="flex items-center gap-2 text-sm font-extrabold text-text no-underline"
         >
-          <span className="w-6 h-6 rounded-lg bg-primary flex items-center justify-center text-white text-xs font-black">
-            모
+          <span className="flex-none w-7 h-7 rounded-lg bg-primary text-white grid place-items-center text-[13px] font-black">
+            ₩
           </span>
-          모든 지원금
+          <span className="font-extrabold tracking-tight">모든 지원금</span>
+          <span className="hidden sm:inline text-[11px] font-semibold text-muted mt-0.5">
+            youth.moduncalc.com
+          </span>
         </Link>
 
         {/* 데스크톱 네비 */}
@@ -115,6 +118,15 @@ export default function Header() {
               </div>
             )}
           </div>
+          <span className="hidden md:inline text-line" aria-hidden="true">
+            |
+          </span>
+          <a
+            href="https://moduncalc.com"
+            className="hidden md:inline text-primary hover:opacity-80 no-underline"
+          >
+            계산기 ↗
+          </a>
         </nav>
 
         {/* 모바일 햄버거 */}
@@ -174,6 +186,28 @@ export default function Header() {
               {g.label}
             </Link>
           ))}
+
+          <div className="mt-2 mb-1 px-3 border-t border-line pt-2">
+            <span className="text-[11px] font-bold text-muted">모든 시리즈</span>
+          </div>
+          <a
+            href="https://moduncalc.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMobileOpen(false)}
+            className="block px-3 py-2 rounded-lg text-[12px] font-semibold text-primary no-underline hover:bg-[#f3f5f9]"
+          >
+            모든 계산기 ↗
+          </a>
+          <a
+            href="https://check.moduncalc.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMobileOpen(false)}
+            className="block px-3 py-2 rounded-lg text-[12px] font-semibold text-primary no-underline hover:bg-[#f3f5f9]"
+          >
+            모든 체크 ↗
+          </a>
         </nav>
       )}
     </header>

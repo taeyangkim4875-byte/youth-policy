@@ -2,15 +2,15 @@
 @import "pretendard/dist/web/static/pretendard.css";
 
 :root {
-  --bg: #f6f8fc;
+  --bg: #f2f4f6;
   --surface: #ffffff;
-  --line: #e7ebf3;
-  --line2: #eef1f7;
-  --text: #151b2b;
-  --muted: #6a768c;
-  --primary: #4f46e5;
-  --primary-d: #4338ca;
-  --primary-bg: #eef2ff;
+  --line: #e5e8eb;
+  --line2: #eef1f4;
+  --text: #191f28;
+  --muted: #6b7684;
+  --primary: #3182f6;
+  --primary-d: #2272eb;
+  --primary-bg: #e8f1fe;
   --green: #12a150;
   --green-bg: #e7f7ee;
   --amber: #ef7c22;

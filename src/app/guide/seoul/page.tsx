@@ -4,7 +4,7 @@ import { FaqJsonLd } from '@/components/JsonLd';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: '서울 청년이면 이거 다 받아 — 동시에 받을 수 있는 정책 조합 정리',
+  title: '서울 청년이면 이것까지 받을 수 있습니다 — 동시에 받을 수 있는 정책 조합 정리',
   description:
     '서울 거주 청년이 동시에 받을 수 있는 정책 조합을 정리했습니다. 월세 지원, 이사비, 교통비, 적금 기여금까지 실제 수령 경험 기반.',
 };
@@ -30,7 +30,7 @@ export default function SeoulGuidePage() {
       </Link>
 
       <h1 className="text-[22px] font-extrabold leading-tight mb-1">
-        서울 청년이면 이거 다 받아
+        서울 청년이면 이것까지 받을 수 있습니다
       </h1>
       <p className="text-[13px] text-muted mb-5">
         동시에 받을 수 있는 정책 조합 · 실제 수령 경험 기반
