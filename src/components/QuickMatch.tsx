@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useSyncExternalStore } from 'react';
 import { SIDO } from '@/lib/regions';
 import type { Policy } from '@/lib/types';
 import PolicySwipe from '@/components/PolicySwipe';
@@ -124,28 +124,50 @@ function filterBySituation(policies: Policy[], sit: Situation, sido: string): Po
     .map((x) => x.policy);
 }
 
+const CONDITION_KEY = 'youth-policy-condition';
+const CONDITION_EVENT = 'youth-policy:reset';
+
+function subscribeCondition(onChange: () => void) {
+  window.addEventListener('storage', onChange);
+  window.addEventListener(CONDITION_EVENT, onChange);
+  return () => {
+    window.removeEventListener('storage', onChange);
+    window.removeEventListener(CONDITION_EVENT, onChange);
+  };
+}
+
+function readSavedSido(): string {
+  try {
+    const raw = localStorage.getItem(CONDITION_KEY);
+    if (!raw) return '';
+    const saved = JSON.parse(raw);
+    return typeof saved?.sido === 'string' ? saved.sido : '';
+  } catch {
+    return '';
+  }
+}
+
 export default function QuickMatch({ policies }: { policies: Policy[] }) {
-  const [sido, setSido] = useState('');
+  // 저장된 지역은 effect 로 state 를 덮지 않고 외부 저장소에서 바로 읽는다.
+  const savedSido = useSyncExternalStore(
+    subscribeCondition,
+    () => readSavedSido(),
+    () => ''
+  );
+  const [sidoState, setSido] = useState<string | null>(null);
+  const sido = sidoState ?? savedSido;
   const [selected, setSelected] = useState<string | null>(null);
   const [matched, setMatched] = useState<Policy[]>([]);
 
-  // localStorage에서 저장된 지역 불러오기 + 조건 초기화 이벤트 수신
+  // 조건 초기화 이벤트 수신
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem('youth-policy-condition');
-      if (raw) {
-        const saved = JSON.parse(raw);
-        if (saved.sido) setSido(saved.sido);
-      }
-    } catch {}
-
     const onReset = () => {
       setSido('');
       setSelected(null);
       setMatched([]);
     };
-    window.addEventListener('youth-policy:reset', onReset);
-    return () => window.removeEventListener('youth-policy:reset', onReset);
+    window.addEventListener(CONDITION_EVENT, onReset);
+    return () => window.removeEventListener(CONDITION_EVENT, onReset);
   }, []);
 
   const handleSelect = (sit: Situation) => {

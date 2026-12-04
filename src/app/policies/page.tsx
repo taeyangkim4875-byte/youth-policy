@@ -4,14 +4,16 @@ import Link from 'next/link';
 import { fetchAllPolicies } from '@/lib/supabase';
 import PolicyList from './PolicyList';
 import PolicyNotice from '@/components/PolicyNotice';
+import Card from '@/components/Card';
 
 // 배치가 하루 한 번 갱신되므로 1시간마다 ISR로 다시 만든다.
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: '전체 정책 목록',
+  title: '전체 정책 목록 — 청년 지원금 한눈에 보기',
   description:
-    '주거, 취업, 금융, 교육, 복지 등 분야별 청년 지원정책을 한눈에 확인하세요.',
+    '주거, 취업, 금융, 교육, 복지 등 분야별 청년 지원정책을 한눈에 확인하세요. 온통청년 공공데이터를 매일 새벽에 갱신해 보여 드립니다.',
+  alternates: { canonical: '/policies' },
 };
 
 /** 실시간 목록이 비어 있을 때 보여 줄 대표 가이드. 빈 목록 화면을 그대로 두지 않는다. */
@@ -36,7 +38,34 @@ export default async function PoliciesPage() {
         <p className="text-[13px] text-muted mt-1.5">
           분야별로 현재 신청 가능한 청년 정책을 확인하세요.
         </p>
+        {policies.length > 0 && (
+          <p className="text-[11.5px] text-muted mt-1">
+            현재 {policies.length.toLocaleString('ko-KR')}건 · 한국고용정보원 온통청년 공공데이터를
+            매일 새벽에 갱신합니다.
+          </p>
+        )}
       </div>
+
+      {policies.length > 0 && (
+        <Card className="mb-4">
+          <p className="text-[12.5px] text-text leading-relaxed mb-2">
+            목록에는 중앙정부 사업과 지자체 사업이 함께 들어 있습니다. 같은 이름의 사업이 여러
+            지역에 흩어져 있는 경우가 많아서, 카드에 표시된 지역을 먼저 보시는 편이 빠릅니다.
+          </p>
+          <p className="text-[11.5px] text-muted leading-relaxed">
+            각 정책을 누르면 자격 요약, 신청 전 주의사항, 준비 서류와 절차, 비슷한 다른 지원금까지
+            함께 정리되어 있습니다. 마감이 급한 사업만 보려면{' '}
+            <Link href="/deadline" className="text-primary font-semibold no-underline hover:underline">
+              마감 임박 목록
+            </Link>
+            을, 같은 목적의 사업 중복 여부는{' '}
+            <Link href="/guide/overlap" className="text-primary font-semibold no-underline hover:underline">
+              중복 수혜 기준표
+            </Link>
+            를 확인하세요.
+          </p>
+        </Card>
+      )}
 
       {policies.length > 0 ? (
         <Suspense fallback={<div className="text-sm text-muted">불러오는 중...</div>}>
@@ -69,7 +98,7 @@ export default async function PoliciesPage() {
               href="/guide"
               className="inline-block mt-3 text-[12px] text-primary font-semibold no-underline hover:underline"
             >
-              가이드 18편 전체 보기 →
+              가이드 19편 전체 보기 →
             </Link>
           </section>
         </>

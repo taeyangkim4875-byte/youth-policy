@@ -1,15 +1,18 @@
 import type { Metadata } from 'next';
-import Card from '@/components/Card';
-import { FaqJsonLd } from '@/components/JsonLd';
-import { getSupabase } from '@/lib/supabase';
-import type { Policy } from '@/lib/types';
-import { generateChecklist } from '@/lib/checklist';
-import { policyNextSteps } from '@/lib/nextSteps';
-import SeriesNextSteps from '@/components/SeriesNextSteps';
+import { cache } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { BreadcrumbJsonLd, FaqJsonLd } from '@/components/JsonLd';
+import Card from '@/components/Card';
+import PolicyEditorial from '@/components/PolicyEditorial';
+import SeriesNextSteps from '@/components/SeriesNextSteps';
+import { fetchSimilarPolicies, getSupabase } from '@/lib/supabase';
+import type { Policy } from '@/lib/types';
+import { policyNextSteps } from '@/lib/nextSteps';
+import { faq, policyQuality, serverNow } from '@/lib/editorial';
 
-async function getPolicy(id: string): Promise<Policy | null> {
+/** generateMetadata 와 본문이 같은 정책을 두 번 조회하지 않도록 요청 단위로 캐시한다. */
+const getPolicy = cache(async (id: string): Promise<Policy | null> => {
   const supabase = getSupabase();
   if (!supabase) return null;
 
@@ -21,7 +24,7 @@ async function getPolicy(id: string): Promise<Policy | null> {
 
   if (error || !data) return null;
   return data as Policy;
-}
+});
 
 export async function generateMetadata({
   params,
@@ -30,14 +33,26 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
   const p = await getPolicy(id);
-  if (!p) return { title: '정책을 찾을 수 없습니다' };
+  if (!p) return { title: '정책을 찾을 수 없습니다', robots: { index: false, follow: true } };
+
+  const quality = policyQuality(p);
+  const summary = (p.summary ?? '').trim();
+  const description =
+    summary.length >= 60
+      ? summary
+      : `${p.name}의 지원 대상·지원 내용·신청 방법을 2026년 기준으로 정리했습니다. ${summary}`.trim();
 
   return {
     title: p.name,
-    description: p.summary,
+    description,
+    alternates: { canonical: `/policy/${id}` },
+    // 원문이 지나치게 빈약한 페이지는 색인하지 않고 링크만 따라가게 한다.
+    robots: quality.thin
+      ? { index: false, follow: true, googleBot: { index: false, follow: true } }
+      : { index: true, follow: true },
     openGraph: {
-      title: `${p.name}`,
-      description: p.summary,
+      title: p.name,
+      description,
       url: `https://youth.moduncalc.com/policy/${id}`,
     },
   };
@@ -60,30 +75,50 @@ export default async function PolicyDetailPage({
   const p = await getPolicy(id);
   if (!p) notFound();
 
+  const now = serverNow();
   const colorClass = CATEGORY_COLORS[p.category] || 'bg-primary-bg text-primary';
   const nextSteps = policyNextSteps(p.category);
-  const checklist = generateChecklist(p);
+  const similar = await fetchSimilarPolicies(p);
+  const questions = faq(p, now);
+
+  const endTs = p.apply_end ? new Date(`${p.apply_end.slice(0, 10)}T23:59:59+09:00`).getTime() : null;
+  const left = endTs == null || Number.isNaN(endTs) ? null : Math.ceil((endTs - now) / 86_400_000);
+
+  const pageUrl = `https://youth.moduncalc.com/policy/${id}`;
 
   return (
     <>
-      <FaqJsonLd
+      <FaqJsonLd items={questions} />
+      <BreadcrumbJsonLd
         items={[
-          { q: `${p.name}의 지원 대상은?`, a: p.raw_eligibility || p.summary },
-          { q: `${p.name}의 지원 내용은?`, a: p.benefit },
-          { q: `${p.name}은 어떻게 신청하나요?`, a: p.how_to_apply || '공식 사이트에서 확인하세요.' },
+          { name: '모든 지원금', url: 'https://youth.moduncalc.com' },
+          { name: '정책 목록', url: 'https://youth.moduncalc.com/policies' },
+          { name: p.name, url: pageUrl },
         ]}
       />
 
-      <Link href="/" className="text-sm text-primary no-underline hover:underline mb-4 inline-block">
-        ← 매칭으로 돌아가기
-      </Link>
+      <nav aria-label="위치" className="mb-3 text-[11.5px] text-muted">
+        <Link href="/" className="text-muted no-underline hover:text-primary">홈</Link>
+        <span className="mx-1">/</span>
+        <Link href="/policies" className="text-muted no-underline hover:text-primary">정책 목록</Link>
+        <span className="mx-1">/</span>
+        <span className="text-text">{p.category}</span>
+      </nav>
 
       <div className="mb-4">
         <span className={`inline-block px-2.5 py-1 rounded-lg text-xs font-semibold mb-2 ${colorClass}`}>
-          {p.category}{p.subcategory ? ` · ${p.subcategory}` : ''}
+          {p.category}{p.subcategory ? ` · ${p.subcategory.split(',')[0]}` : ''}
         </span>
         <h1 className="text-2xl font-extrabold leading-tight">{p.name}</h1>
         {p.org_name && <p className="text-sm text-muted mt-1">{p.org_name}</p>}
+        {(p.min_age != null || p.max_age != null || (p.regions ?? []).length > 0) && (
+          <p className="text-[12px] text-muted mt-1.5">
+            {p.min_age != null || p.max_age != null
+              ? `${p.min_age != null ? `만 ${p.min_age}세` : ''}${p.min_age != null && p.max_age != null ? '~' : ''}${p.max_age != null ? `만 ${p.max_age}세` : ''}`
+              : '연령 기준 미표시'}
+            {(p.regions ?? []).length > 0 && ` · ${(p.regions ?? []).join('·')}`}
+          </p>
+        )}
       </div>
 
       <Card>
@@ -93,132 +128,77 @@ export default async function PolicyDetailPage({
 
       <Card>
         <h2 className="text-base font-bold mb-3">지원 내용</h2>
-        <div className="bg-primary-bg rounded-xl p-4 mb-3">
-          <p className="text-sm font-semibold text-primary-d">{p.benefit}</p>
-        </div>
-      </Card>
-
-      <Card>
-        <h2 className="text-base font-bold mb-3">지원 대상</h2>
-        <div className="space-y-2 text-sm">
-          {p.min_age != null && p.max_age != null && (
-            <div className="flex gap-2">
-              <span className="text-muted shrink-0 w-16">연령</span>
-              <span className="text-text">만 {p.min_age}세 ~ {p.max_age}세</span>
-            </div>
-          )}
-          {p.regions && p.regions.length > 0 && (
-            <div className="flex gap-2">
-              <span className="text-muted shrink-0 w-16">지역</span>
-              <span className="text-text">{p.regions.join(', ')}</span>
-            </div>
-          )}
-          {p.income_pct != null && (
-            <div className="flex gap-2">
-              <span className="text-muted shrink-0 w-16">소득</span>
-              <span className="text-text">중위소득 {p.income_pct}% 이하</span>
-            </div>
-          )}
-          {p.employment && p.employment.length > 0 && (
-            <div className="flex gap-2">
-              <span className="text-muted shrink-0 w-16">취업상태</span>
-              <span className="text-text">{p.employment.join(', ')}</span>
-            </div>
-          )}
-          {p.housing_req && (
-            <div className="flex gap-2">
-              <span className="text-muted shrink-0 w-16">주거</span>
-              <span className="text-text">{p.housing_req}</span>
-            </div>
-          )}
+        <div className="bg-primary-bg rounded-xl p-4">
+          <p className="text-sm font-semibold text-primary-d whitespace-pre-line">{p.benefit}</p>
         </div>
         {p.raw_eligibility && (
-          <div className="mt-3 p-3 bg-[#F7F8FA] rounded-lg text-xs text-muted">
-            원문: {p.raw_eligibility}
+          <div className="mt-3 p-3 bg-[#F7F8FA] rounded-lg">
+            <p className="text-[11px] font-bold text-text mb-1">공고 원문 — 자격 요건</p>
+            <p className="text-[11.5px] text-muted leading-relaxed whitespace-pre-line">{p.raw_eligibility}</p>
           </div>
         )}
       </Card>
 
       <Card>
-        <h2 className="text-base font-bold mb-3">신청 방법</h2>
-        {p.apply_end && (() => {
-          const diff = Math.ceil((new Date(p.apply_end).getTime() - Date.now()) / 86400000);
-          if (diff < 0) return (
-            <div className="bg-[#f3f5f9] rounded-lg p-3 mb-3 text-sm text-muted font-semibold">
-              신청 마감됨
-            </div>
-          );
-          return (
-            <div className={`rounded-lg p-3 mb-3 text-sm font-semibold ${
-              diff <= 7 ? 'bg-amber-bg text-amber' : diff <= 30 ? 'bg-primary-bg text-primary' : 'bg-green-bg text-green'
-            }`}>
-              {diff === 0 ? '오늘 마감!' : `마감까지 D-${diff}`}
-              <span className="font-normal ml-2">
-                ({p.apply_end.replace(/-/g, '.')}까지)
-              </span>
-            </div>
-          );
-        })()}
-        {p.how_to_apply && (
-          <p className="text-sm text-text mb-3 whitespace-pre-line">{p.how_to_apply}</p>
+        <h2 className="text-base font-bold mb-3">신청 기간과 접수처</h2>
+        {left != null && (
+          <div
+            className={`rounded-lg p-3 mb-3 text-sm font-semibold ${
+              left < 0
+                ? 'bg-[#f3f5f9] text-muted'
+                : left <= 7
+                  ? 'bg-amber-bg text-amber'
+                  : left <= 30
+                    ? 'bg-primary-bg text-primary'
+                    : 'bg-green-bg text-green'
+            }`}
+          >
+            {left < 0 ? '이번 회차 접수 마감' : left === 0 ? '오늘 마감!' : `마감까지 D-${left}`}
+            <span className="font-normal ml-2">({p.apply_end!.replace(/-/g, '.')}까지)</span>
+          </div>
         )}
-        {(p.apply_start || p.apply_end) && !p.apply_end && (
-          <p className="text-sm text-muted mb-3">
-            신청 기간: {p.apply_start?.replace(/-/g, '.') || '미정'} ~ 미정
-          </p>
-        )}
-        {p.apply_url && (
+        <dl className="text-[12.5px] space-y-1.5 mb-3">
+          <div className="flex gap-2">
+            <dt className="w-16 shrink-0 text-muted">접수 기간</dt>
+            <dd className="text-text">
+              {(p.apply_start ?? '미정').replace(/-/g, '.')} ~ {(p.apply_end ?? '공고 확인').replace(/-/g, '.')}
+            </dd>
+          </div>
+          {p.org_name && (
+            <div className="flex gap-2">
+              <dt className="w-16 shrink-0 text-muted">운영 기관</dt>
+              <dd className="text-text">{p.org_name}</dd>
+            </div>
+          )}
+        </dl>
+        <div className="flex flex-wrap gap-2">
+          {p.apply_url && (
+            <a
+              href={p.apply_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-4 py-2.5 bg-primary text-white rounded-xl text-sm font-semibold hover:bg-primary-d transition-colors no-underline"
+            >
+              공식 사이트에서 확인 →
+            </a>
+          )}
           <a
-            href={p.apply_url}
+            href="https://www.youthcenter.go.kr"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 px-4 py-2.5 bg-primary text-white rounded-xl text-sm font-semibold hover:bg-primary-d transition-colors no-underline"
+            className="inline-flex items-center gap-1 px-4 py-2.5 bg-surface border border-line text-text rounded-xl text-sm font-semibold hover:border-primary/50 transition-colors no-underline"
           >
-            공식 사이트에서 신청 →
+            온통청년에서 원문 보기
           </a>
-        )}
+        </div>
       </Card>
+
+      <PolicyEditorial policy={p} now={now} similar={similar} />
 
       <SeriesNextSteps
         steps={nextSteps}
         note="이 정책을 신청하기 전후로 필요한 계산·점검·서류 작성을 같은 운영자의 사이트에서 바로 할 수 있습니다."
       />
-
-      <Card>
-        <h2 className="text-base font-bold mb-4">신청 체크리스트</h2>
-
-        <h3 className="text-sm font-semibold text-text mb-2">필요 서류</h3>
-        <ul className="space-y-2 mb-5">
-          {checklist.documents.map((doc) => (
-            <li key={doc.label} className="flex items-start gap-2.5">
-              <span className="mt-0.5 shrink-0 w-4 h-4 rounded border border-line bg-[#F7F8FA] flex items-center justify-center">
-                <svg width="10" height="8" viewBox="0 0 10 8" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M1 4L3.5 6.5L9 1" stroke="#BDBDBD" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              </span>
-              <div>
-                <span className="text-sm font-medium text-text">{doc.label}</span>
-                <span className="text-xs text-muted ml-1.5">{doc.desc}</span>
-              </div>
-            </li>
-          ))}
-        </ul>
-
-        <h3 className="text-sm font-semibold text-text mb-2">신청 순서</h3>
-        <ol className="space-y-3">
-          {checklist.steps.map((step, idx) => (
-            <li key={step.label} className="flex items-start gap-3">
-              <span className="shrink-0 w-6 h-6 rounded-full bg-primary-bg text-primary text-xs font-bold flex items-center justify-center mt-0.5">
-                {idx + 1}
-              </span>
-              <div>
-                <p className="text-sm font-medium text-text leading-snug">{step.label}</p>
-                <p className="text-xs text-muted mt-0.5 leading-relaxed">{step.desc}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </Card>
 
       <div className="mt-4 p-3 bg-green-bg rounded-xl text-xs text-muted leading-relaxed">
         본 정보는 참고용이며, 최종 자격·신청은{' '}
@@ -226,7 +206,7 @@ export default async function PolicyDetailPage({
         <br />
         출처:{' '}
         <a
-          href="https://www.youthcenter.go.kr"
+          href={p.source_url || 'https://www.youthcenter.go.kr'}
           target="_blank"
           rel="noopener noreferrer"
           className="text-primary no-underline hover:underline"
@@ -234,6 +214,9 @@ export default async function PolicyDetailPage({
           한국고용정보원 온통청년
         </a>
         {' '}· 최종 갱신: {p.updated_at?.slice(0, 10).replace(/-/g, '.')}
+        <br />
+        이 페이지의 해석·주의사항·서류 안내는 공개된 제도 정보를 바탕으로 모든 지원금이 직접 정리한
+        내용이며, 지원 여부를 보장하지 않습니다.
       </div>
     </>
   );

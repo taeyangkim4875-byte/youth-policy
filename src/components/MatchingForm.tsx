@@ -9,6 +9,7 @@ import { SIDO, SIGUNGU } from '@/lib/regions';
 import { matchPolicies } from '@/lib/matching';
 import { smartRecommend } from '@/lib/recommend';
 import type { Policy, UserCondition } from '@/lib/types';
+import { daysUntil, nowMs } from '@/lib/time';
 
 const STORAGE_KEY = 'youth-policy-condition';
 
@@ -132,9 +133,12 @@ export default function MatchingForm({ policies }: { policies: Policy[] }) {
   const [hasSaved, setHasSaved] = useState(false);
 
   // localStorage에서 조건 불러오기
+  // 저장값은 브라우저에만 있어서 렌더 중에 읽으면 서버 HTML과 달라진다(하이드레이션 불일치).
+  // 마운트 뒤 한 번 채우는 이 방식이 맞아, effect 안의 setState 경고만 예외로 둔다.
   useEffect(() => {
     const saved = loadCondition();
     if (saved) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setBirthYear(saved.birthYear);
       setSido(saved.sido);
       setSigungu(saved.sigungu);
@@ -440,7 +444,7 @@ export default function MatchingForm({ policies }: { policies: Policy[] }) {
                   const p = matchResults[pick.idx];
                   if (!p) return null;
                   const catColor = CAT_COLORS[p.category] || 'bg-primary-bg text-primary';
-                  const dd = p.apply_end ? Math.ceil((new Date(p.apply_end).getTime() - Date.now()) / 86400000) : null;
+                  const dd = daysUntil(p.apply_end, nowMs());
 
                   return (
                     <div key={pick.idx} className="bg-surface border border-line rounded-[var(--radius)] p-4">

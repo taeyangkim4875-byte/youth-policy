@@ -92,7 +92,7 @@ const TOP_GUIDES = [
   },
 ];
 
-/** /guide 의 6개 분류 요약. 18편 전체 구조와 숫자를 맞춰 둔다. */
+/** /guide 의 6개 분류 요약. 19편 전체 구조와 숫자를 맞춰 둔다. */
 const CATEGORIES = [
   {
     name: '주거',
@@ -205,7 +205,7 @@ export default async function HomePage() {
             href="/guide"
             className="text-[11px] text-primary font-semibold no-underline hover:underline shrink-0 ml-2"
           >
-            전체 18편
+            전체 19편
           </Link>
         </div>
         <p className="text-[12px] text-muted leading-relaxed mb-3">
@@ -353,7 +353,7 @@ export default async function HomePage() {
           href="/guide"
           className="block bg-surface border border-line rounded-[var(--radius)] p-3.5 no-underline hover:border-primary/50 transition-colors"
         >
-          <span className="text-[13px] font-bold text-text">청년정책 가이드 18편 전체 보기</span>
+          <span className="text-[13px] font-bold text-text">청년정책 가이드 19편 전체 보기</span>
           <p className="text-[11px] text-muted mt-0.5">
             주거·금융·지역별·상황별·신청 실전·기초 지식으로 나눠 정리했습니다.
           </p>

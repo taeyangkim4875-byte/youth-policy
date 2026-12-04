@@ -55,7 +55,7 @@ export default function IncomeCheckGuidePage() {
       {/* 도입 */}
       <Card>
         <p className="text-[12px] text-text leading-relaxed">
-          청년정책 자격 요건에 "중위소득 150% 이하"처럼 적혀 있는데, 막상 내가 여기에 해당하는지
+          청년정책 자격 요건에 &ldquo;중위소득 150% 이하&rdquo;처럼 적혀 있는데, 막상 내가 여기에 해당하는지
           모르겠는 경우가 많습니다. 저도 취업준비 시절에 처음 확인해보고 깜짝 놀랐는데,
           생각보다 훨씬 많은 정책에 해당됐거든요. 이 글에서는 내 소득이 중위소득 몇 %인지
           빠르게 계산하는 방법을 단계별로 정리했습니다.
@@ -71,7 +71,7 @@ export default function IncomeCheckGuidePage() {
           중위소득은 진짜 한국인 절반이 이보다 적게 벌고 절반이 많이 번다는 뜻입니다.
         </p>
         <p className="text-[12px] text-text leading-relaxed mb-3">
-          정부는 매년 이 수치를 발표하고, 복지·청년 정책마다 "이 금액의 몇 %까지만 지원"이라고
+          정부는 매년 이 수치를 발표하고, 복지·청년 정책마다 &ldquo;이 금액의 몇 %까지만 지원&rdquo;이라고
           자격 기준을 정합니다. 그래서 내 소득이 중위소득의 몇 %인지 아는 게 정책 신청의 첫걸음입니다.
         </p>
         <div className="bg-primary-bg rounded-[var(--radius)] p-3 text-[11px] text-primary">
@@ -182,7 +182,7 @@ export default function IncomeCheckGuidePage() {
             <h3 className="text-[12px] font-bold text-text">건강보험료로 역산하기</h3>
           </div>
           <p className="text-[12px] text-text leading-relaxed mb-2">
-            가장 많이 쓰이는 방법입니다. 많은 정책이 아예 "건강보험료 얼마 이하"로 자격을 끊거든요.
+            가장 많이 쓰이는 방법입니다. 많은 정책이 아예 &ldquo;건강보험료 얼마 이하&rdquo;로 자격을 끊거든요.
           </p>
           <ol className="text-[12px] text-text space-y-1 pl-4 list-decimal">
             <li>
@@ -361,7 +361,7 @@ export default function IncomeCheckGuidePage() {
               그때 소득이 문자 그대로 0원이었습니다. 중위소득 0%니까 모든 소득 기준에 해당하더군요.
               중위소득 50% 이하 정책까지 신청할 수 있었고, 덕분에 서울시 청년 수당이나
               고용노동부 구직활동 지원금 같은 정책을 받을 수 있었습니다.
-              "나는 소득이 없으니 지원이 안 되겠지"라고 포기하지 마세요.
+              &ldquo;나는 소득이 없으니 지원이 안 되겠지&rdquo;라고 포기하지 마세요.
               오히려 소득이 없을수록 더 많은 정책에 해당됩니다.
             </p>
           </div>

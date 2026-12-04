@@ -40,7 +40,7 @@ export default function PolicyNotice({
         href="/guide"
         className="inline-block px-4 py-2.5 bg-primary text-white text-[13px] font-bold rounded-lg no-underline hover:bg-primary-d transition-colors"
       >
-        가이드 18편 보기 →
+        가이드 19편 보기 →
       </Link>
       <p className="text-[11px] text-muted mt-3 mb-1">
         빠르게 알고 싶으신 제도가 있다면{' '}

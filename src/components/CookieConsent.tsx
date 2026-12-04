@@ -1,23 +1,43 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useSyncExternalStore } from 'react';
+
+const CONSENT_EVENT = 'cookie-consent-change';
+
+function subscribe(onChange: () => void) {
+  window.addEventListener(CONSENT_EVENT, onChange);
+  return () => window.removeEventListener(CONSENT_EVENT, onChange);
+}
+
+function getSnapshot(): string {
+  try {
+    return localStorage.getItem('cookie-consent') ?? '';
+  } catch {
+    return 'accepted';
+  }
+}
+
+/** 서버 렌더에서는 배너를 띄우지 않고, 하이드레이션 뒤 저장값을 읽는다. */
+function getServerSnapshot(): string {
+  return 'accepted';
+}
 import Link from 'next/link';
 
 export default function CookieConsent() {
-  const [show, setShow] = useState(false);
-
-  useEffect(() => {
-    if (!localStorage.getItem('cookie-consent')) {
-      setShow(true);
-    }
-  }, []);
+  const stored = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const [dismissed, setDismissed] = useState(false);
 
   const accept = () => {
-    localStorage.setItem('cookie-consent', 'accepted');
-    setShow(false);
+    try {
+      localStorage.setItem('cookie-consent', 'accepted');
+    } catch {
+      // 저장이 막힌 브라우저에서는 이번 방문만 닫는다.
+    }
+    setDismissed(true);
+    window.dispatchEvent(new Event(CONSENT_EVENT));
   };
 
-  if (!show) return null;
+  if (stored === 'accepted' || dismissed) return null;
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-[300] bg-surface border-t border-line lg:ml-[var(--sb-w)]">

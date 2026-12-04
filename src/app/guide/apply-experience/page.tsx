@@ -47,7 +47,7 @@ export default function ApplyExperiencePage() {
             5개 청년정책에 직접 신청해봤습니다
           </h1>
           <p className="text-[12px] text-muted leading-relaxed">
-            "청년 지원금? 나는 해당 안 되겠지"라고 생각하던 시절이 있었습니다. 근데 막상
+            &ldquo;청년 지원금? 나는 해당 안 되겠지&rdquo;라고 생각하던 시절이 있었습니다. 근데 막상
             알아보니 조건이 생각보다 넓고, 신청도 어렵지 않더라고요. 직접 5개 정책에
             신청해보고 실제로 돈을 받아본 경험을 솔직하게 정리했습니다.
           </p>
@@ -359,7 +359,7 @@ export default function ApplyExperiencePage() {
 
                 <div className="text-[12px] text-text leading-relaxed space-y-2">
                   <p>
-                    K-패스는 솔직히 "이게 정책 혜택이라고?" 싶을 만큼 신청이 간단합니다.
+                    K-패스는 솔직히 &ldquo;이게 정책 혜택이라고?&rdquo; 싶을 만큼 신청이 간단합니다.
                     제휴 카드사에서 K-패스 카드 발급받고, 앱이나 홈페이지에서 교통카드로
                     등록하면 끝이에요.
                   </p>
@@ -434,7 +434,7 @@ export default function ApplyExperiencePage() {
           <h2 className="text-[15px] font-bold text-text mb-3">직접 해보고 느낀 점</h2>
           <div className="text-[12px] text-text leading-relaxed space-y-3">
             <p>
-              5개 정책을 다 신청하고 나서 든 생각은 딱 하나입니다. <strong>"왜 진작 안 했지?"</strong>
+              5개 정책을 다 신청하고 나서 든 생각은 딱 하나입니다. <strong>&ldquo;왜 진작 안 했지?&rdquo;</strong>
             </p>
             <p>
               솔직히 처음엔 겁이 났어요. 서류도 복잡할 것 같고, 나는 해당이 안 될 것 같고,
@@ -442,7 +442,7 @@ export default function ApplyExperiencePage() {
               생각보다 훨씬 간단했습니다.
             </p>
             <p>
-              청년 정책을 못 받는 이유의 99%는 "몰라서"입니다. 조건이 안 돼서가 아니라요.
+              청년 정책을 못 받는 이유의 99%는 &ldquo;몰라서&rdquo;입니다. 조건이 안 돼서가 아니라요.
               조건표 보면 생각보다 범위가 넓어요. 나이 기준도 넉넉하고, 소득 기준도 취업 준비생이면
               대부분 통과가 됩니다.
             </p>

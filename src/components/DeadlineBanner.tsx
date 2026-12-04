@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import type { Policy } from '@/lib/types';
+import { daysUntil, nowMs } from '@/lib/time';
 
 export default function DeadlineBanner({ policies }: { policies: Policy[] }) {
   const now = new Date();
@@ -30,13 +31,12 @@ export default function DeadlineBanner({ policies }: { policies: Policy[] }) {
 
   if (urgent.length === 0) return null;
 
+  const reference = nowMs();
   const items = urgent.map((p) => {
-    const diff = Math.ceil((new Date(p.apply_end!).setHours(23, 59, 59, 999) - Date.now()) / 86400000);
+    const diff = daysUntil(p.apply_end, reference) ?? 0;
     const dday = diff <= 0 ? 'D-day' : `D-${diff}`;
     return { id: p.id, name: p.name, dday };
   });
-
-  const item = items[current];
 
   return (
     <div className="mb-4 rounded-[var(--radius-sm)] bg-surface border border-line overflow-hidden">

@@ -121,6 +121,11 @@ const categories: GuideCategory[] = [
         title: '정책 탈락 사유와 대처법',
         desc: '탈락 통보를 받았을 때 확인할 사항과 이의신청 방법',
       },
+      {
+        href: '/guide/overlap',
+        title: '2026 중복 수혜 기준표',
+        desc: '같이 받아도 되는 조합, 하나만 골라야 하는 조합을 표로 정리',
+      },
     ],
   },
   {
@@ -161,7 +166,7 @@ export default function GuidePage() {
         <p className="text-[12.5px] text-text leading-relaxed mb-2.5">
           청년 지원금은 주거·금융·취업·지역 사업이 서로 다른 기관에서 운영되기 때문에, 한 곳만
           보면 받을 수 있는 제도를 절반도 못 찾는 경우가 많습니다. 이 가이드는 처음 신청하시는
-          분이 어디서부터 확인해야 하는지를 기준으로 18편을 나눠 정리했습니다.
+          분이 어디서부터 확인해야 하는지를 기준으로 19편을 나눠 정리했습니다.
         </p>
         <p className="text-[12px] text-muted leading-relaxed mb-3">
           처음이라면 <strong className="text-text">기초 지식 → 주거 → 금융·자산 → 신청 실전</strong>{' '}
@@ -177,6 +182,61 @@ export default function GuidePage() {
           </Link>
           <Link href="/guide/timeline" className="text-primary font-semibold no-underline hover:underline">
             신청 일정 보기 →
+          </Link>
+        </div>
+      </Card>
+
+      <Card className="mb-4">
+        <h2 className="text-[15px] font-extrabold text-text mb-1">2026년 청년 지원금 신청 전략</h2>
+        <p className="text-[12px] text-muted mb-3">
+          가이드 19편을 한 번에 다 읽기 어렵다면, 아래 다섯 가지만 기억하시면 됩니다.
+        </p>
+        <ol className="space-y-3">
+          {[
+            {
+              t: '중앙정부 → 지자체 → 기관 순으로 훑으세요',
+              d: '고용노동부·국토교통부가 운영하는 전국 사업을 먼저 확인하고, 그다음 거주 시·도와 시·군·구 사업을 봅니다. 같은 목적의 사업이라도 운영 주체가 다르면 신청 창구와 기준이 완전히 다릅니다.',
+            },
+            {
+              t: '같은 목적이면 하나만 고르세요',
+              d: '월세 지원을 두 곳에서 받거나 구직수당과 실업급여를 같은 기간에 받으면 나중에 환수됩니다. 조합별 기준은 중복 수혜 기준표에 정리해 두었습니다.',
+            },
+            {
+              t: '마감일이 없는 사업부터 신청하세요',
+              d: '상시·수시 모집처럼 보이는 사업도 예산이 소진되면 조기 마감됩니다. 반대로 마감일이 정해진 사업은 접수 기간이 남아 있으니, 예산 소진형 사업을 먼저 처리하는 편이 안전합니다.',
+            },
+            {
+              t: '서류는 발급처 순서대로 모으세요',
+              d: '정부24(등본·초본) → 홈택스(소득금액증명원) → 건강보험공단(납부확인서) → 회사·학교(재직·재학증명서) 순으로 받으면 하루 안에 다 모입니다. 발급에 며칠 걸리는 서류는 접수 마감 직전에 문제가 됩니다.',
+            },
+            {
+              t: '받은 뒤에 신고할 것이 남습니다',
+              d: '지원을 받는 중에 취업하거나 소득이 기준을 넘으면 지급이 중단되어야 합니다. 신고하지 않고 계속 받으면 환수 대상이 되니, 상태가 바뀌면 담당 기관에 먼저 알리세요.',
+            },
+          ].map((item, idx) => (
+            <li key={idx} className="flex gap-3 items-start">
+              <span className="flex items-center justify-center w-5 h-5 rounded-md bg-primary-bg text-primary text-[11px] font-bold shrink-0 mt-0.5">
+                {idx + 1}
+              </span>
+              <div>
+                <p className="text-[12.5px] font-bold text-text">{item.t}</p>
+                <p className="text-[11.5px] text-muted mt-0.5 leading-relaxed">{item.d}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-3 rounded-xl bg-[#F7F8FA] p-3">
+          <p className="text-[11.5px] font-bold text-text mb-1.5">자주 헷갈리는 중복 조합</p>
+          <ul className="space-y-1 text-[11.5px] text-muted">
+            <li>· 국민취업지원제도 1유형 + 실업급여 → <strong className="text-text">같은 기간 중복 불가</strong></li>
+            <li>· 청년도약계좌 + 청년미래적금 → <strong className="text-text">동시 가입 불가</strong></li>
+            <li>· 월세 지원 + 전세임대·행복주택 → <strong className="text-text">주거 형태가 달라 함께 이용 어려움</strong></li>
+          </ul>
+          <Link
+            href="/guide/overlap"
+            className="inline-block mt-2 text-[12px] font-bold text-primary no-underline hover:underline"
+          >
+            2026 중복 수혜 기준표 전체 보기 →
           </Link>
         </div>
       </Card>

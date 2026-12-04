@@ -3,6 +3,7 @@
 import { useState, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import type { Policy } from '@/lib/types';
+import { daysUntil, nowMs } from '@/lib/time';
 
 const CAT_COLORS: Record<string, string> = {
   '주거': 'bg-primary-bg text-primary',
@@ -56,9 +57,7 @@ export default function PolicySwipe({ policies }: { policies: Policy[] }) {
     setTouchStart(null);
   };
 
-  const dd = p?.apply_end
-    ? Math.ceil((new Date(p.apply_end).getTime() - Date.now()) / 86400000)
-    : null;
+  const dd = daysUntil(p?.apply_end, nowMs());
 
   if (isFinished) {
     return (
