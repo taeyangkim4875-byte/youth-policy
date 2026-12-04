@@ -104,9 +104,19 @@ function withParticle(word: string, withBatchim: string, withoutBatchim: string)
   return `${word}${has ? withBatchim : withoutBatchim}`;
 }
 
+/** 공공데이터 원문에 붙은 기호(ㅇ, ○, →, -)를 걷어내 읽히는 문장으로 만든다. */
+function readable(text: string | null | undefined): string {
+  return clean(text)
+    .replace(/(^|\s)[ㅇ○◦●▪]\s*/g, ' ')
+    .replace(/\s*→\s*/g, ' · ')
+    .replace(/\s*(\*\*|__)/g, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
 /** 첫 문장만 잘라 낸다. 원문이 긴 공고문을 그대로 인용하면 읽기 어려워진다. */
 function firstSentence(text: string | null | undefined, max = 180): string {
-  const value = clean(text);
+  const value = readable(text);
   if (!value) return '';
   // "1992. 1. 1." 같은 날짜 표기에서 끊기지 않도록, 문장부호 뒤에 숫자가 아닌 글자가 올 때만 자른다.
   const cut = value.split(/(?<=[.!?。])\s+(?=[^0-9\s])/)[0] ?? value;

@@ -86,6 +86,12 @@ export default async function PolicyDetailPage({
 
   const pageUrl = `https://youth.moduncalc.com/policy/${id}`;
 
+  // 요약과 지원 내용이 같은 문장인 경우가 많다(공공데이터 특성). 같은 글을 두 번 보여 주지 않는다.
+  const summaryText = (p.summary ?? '').trim();
+  const benefitText = (p.benefit ?? '').trim();
+  const showSummary =
+    summaryText.length > 0 && summaryText.length < 600 && summaryText !== benefitText;
+
   return (
     <>
       <FaqJsonLd items={questions} />
@@ -121,10 +127,12 @@ export default async function PolicyDetailPage({
         )}
       </div>
 
-      <Card>
-        <h2 className="text-base font-bold mb-2">정책 요약</h2>
-        <p className="text-sm text-text leading-relaxed">{p.summary}</p>
-      </Card>
+      {showSummary && (
+        <Card>
+          <h2 className="text-base font-bold mb-2">정책 요약</h2>
+          <p className="text-sm text-text leading-relaxed">{p.summary}</p>
+        </Card>
+      )}
 
       <Card>
         <h2 className="text-base font-bold mb-3">지원 내용</h2>

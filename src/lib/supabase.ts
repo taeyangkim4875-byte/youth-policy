@@ -17,24 +17,52 @@ export async function fetchSimilarPolicies(policy: Policy, limit = 4): Promise<P
   const supabase = getSupabase();
   if (!supabase) return [];
 
-  const { data, error } = await supabase
+  const columns =
+    'id, name, summary, category, regions, apply_end, org_name, benefit, min_age, max_age, income_pct';
+  const regions = (policy.regions ?? []).filter(Boolean);
+  const myRegion = regions.find((r) => r !== '전국');
+
+  const rows: Policy[] = [];
+
+  // 1) 같은 지역 + 같은 분야: 이 페이지를 읽는 사람에게 가장 가까운 후보
+  if (myRegion) {
+    const { data } = await supabase
+      .from('policies')
+      .select(columns)
+      .eq('status', 'active')
+      .eq('category', policy.category)
+      .neq('id', policy.id)
+      .contains('regions', [myRegion])
+      .limit(12);
+    if (data) rows.push(...(data as unknown as Policy[]));
+  }
+
+  // 2) 같은 분야 전체(전국 사업 포함)
+  const { data: sameCategory } = await supabase
     .from('policies')
-    .select('id, name, summary, category, regions, apply_end, org_name, benefit, min_age, max_age, income_pct')
+    .select(columns)
     .eq('status', 'active')
     .eq('category', policy.category)
     .neq('id', policy.id)
-    .limit(40);
+    .order('updated_at', { ascending: false })
+    .limit(20);
+  if (sameCategory) rows.push(...(sameCategory as unknown as Policy[]));
 
-  if (error || !data) return [];
+  const seen = new Set<string>();
+  const unique = rows.filter((row) => {
+    if (seen.has(row.id)) return false;
+    seen.add(row.id);
+    return true;
+  });
 
-  const mine = new Set((policy.regions ?? []).filter(Boolean));
   const today = new Date().toISOString().slice(0, 10);
+  const mine = new Set(regions);
 
-  const scored = (data as unknown as Policy[]).map((candidate) => {
-    const regions = (candidate.regions ?? []).filter(Boolean);
+  const scored = unique.map((candidate) => {
+    const candidateRegions = (candidate.regions ?? []).filter(Boolean);
     let score = 0;
-    if (regions.includes('전국') && mine.size > 0) score += 1;
-    if (regions.some((r) => mine.has(r))) score += 3;
+    if (candidateRegions.some((r) => mine.has(r) && r !== '전국')) score += 4;
+    else if (candidateRegions.includes('전국')) score += 1;
     if (candidate.apply_end && candidate.apply_end >= today) score += 2;
     if (candidate.apply_end && candidate.apply_end >= today && candidate.apply_end <= addDays(today, 30)) score += 1;
     if ((candidate.summary ?? '').length >= 60) score += 1;
