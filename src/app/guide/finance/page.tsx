@@ -313,8 +313,8 @@ export default function FinanceGuidePage() {
         <div className="rounded-xl bg-amber-bg p-3">
           <p className="text-[11.5px] text-amber leading-relaxed">
             <strong>3차 모집(2027년 1분기 예정)에서도 갈아타기를 허용할지는 아직 공지되지
-            않았습니다.</strong> 2024년 말 이후 금융위원회 안내로 확인된 것은 1·2차 모집의
-            갈아타기뿐입니다. 3차 공고가 나오면 이 페이지를 다시 확인하세요.
+            않았습니다.</strong> 지금까지 금융위원회가 공지한 갈아타기 허용은 2026년 1·2차
+            모집입니다. 3차 공고가 나오면 이 페이지를 다시 확인하세요.
           </p>
         </div>
       </Card>
