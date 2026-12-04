@@ -1,5 +1,6 @@
 import MatchingForm from '@/components/MatchingForm';
 import QuickMatch from '@/components/QuickMatch';
+import SupportDiagnosis from '@/components/SupportDiagnosis';
 import DeadlineBanner from '@/components/DeadlineBanner';
 import { WebSiteJsonLd, WebAppJsonLd, FaqJsonLd } from '@/components/JsonLd';
 import PolicyNotice from '@/components/PolicyNotice';
@@ -159,13 +160,22 @@ export default async function HomePage() {
         </h1>
         <p className="text-[13px] text-muted mt-1.5">
           {hasPolicies
-            ? '출생연도와 지역, 취업 상태만 입력하시면 받을 수 있는 청년 지원금을 바로 알려드립니다.'
-            : '지금은 실시간 정책 목록을 준비하고 있습니다. 그동안은 정리해 둔 가이드에서 확인하실 수 있어요.'}
+            ? '5문항 1분 진단으로 받을 수 있는 제도 조합을 먼저 확인하시고, 아래 실시간 정책 목록에서 더 찾아보세요.'
+            : '5문항 1분 진단으로 가이드에 정리된 2026년 제도 중 내 조건에 맞는 조합을 바로 확인하실 수 있어요.'}
         </p>
       </div>
 
+      {/* 1분 스텝 진단 — 정책 DB 연결 여부와 상관없이 항상 동작한다. */}
+      <SupportDiagnosis />
+
       {hasPolicies ? (
         <>
+          <div className="flex items-center gap-3 my-4">
+            <div className="flex-1 h-px bg-line" />
+            <span className="text-[11px] text-muted font-semibold">실시간 정책 목록에서 더 찾기</span>
+            <div className="flex-1 h-px bg-line" />
+          </div>
+
           <DeadlineBanner policies={policies} />
 
           <QuickMatch policies={policies} />

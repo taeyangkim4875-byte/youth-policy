@@ -74,6 +74,12 @@ export default function Header() {
             정책 매칭
           </Link>
           <Link
+            href="/#diagnosis"
+            className="px-3 py-1.5 rounded-lg text-[13px] text-muted no-underline transition-colors hover:text-text hover:bg-[#f3f5f9]"
+          >
+            1분 진단
+          </Link>
+          <Link
             href="/policies"
             className={`px-3 py-1.5 rounded-lg text-[13px] no-underline transition-colors ${
               pathname === '/policies'
@@ -158,6 +164,13 @@ export default function Header() {
             }`}
           >
             정책 매칭
+          </Link>
+          <Link
+            href="/#diagnosis"
+            onClick={() => setMobileOpen(false)}
+            className="block px-3 py-2.5 rounded-lg text-[13px] text-text no-underline transition-colors hover:bg-[#f3f5f9]"
+          >
+            1분 진단
           </Link>
           <Link
             href="/policies"

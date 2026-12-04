@@ -22,9 +22,19 @@ export default function PolicyNotice({
     <Card className="text-center">
       <p className="text-[14px] font-extrabold text-text mb-1.5">{title}</p>
       <p className="text-[12px] text-muted leading-relaxed mb-3">
-        지금은 실시간 정책 데이터가 연결되지 않았습니다.
-        <br />
-        그동안은 정리해 둔 가이드에서 확인하실 수 있어요.
+        {context === 'home' ? (
+          <>
+            실시간 정책 목록만 아직 연결되지 않았습니다. 위의 1분 진단은 그대로 동작하니
+            <br />
+            진단 결과에서 가이드로 이어서 확인하실 수 있어요.
+          </>
+        ) : (
+          <>
+            지금은 실시간 정책 데이터가 연결되지 않았습니다.
+            <br />
+            그동안은 정리해 둔 가이드에서 확인하실 수 있어요.
+          </>
+        )}
       </p>
       <Link
         href="/guide"
