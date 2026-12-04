@@ -10,6 +10,8 @@
  *    목돈(자산)은 합계에서 빼고 따로 보여 준다. 합계를 부풀리지 않기 위한 장치다.
  */
 
+import type { NextStep as SeriesNextStep } from './nextSteps';
+
 export type AgeBand = 'a19_24' | 'a25_29' | 'a30_34' | 'a35_39' | 'out';
 export type Region = 'seoul' | 'gyeonggi' | 'incheon' | 'busan' | 'other';
 export type Status = 'jobseeker' | 'employee' | 'founder' | 'student';
@@ -563,12 +565,8 @@ export interface MatchedSupport {
   incomeUnconfirmed: boolean;
 }
 
-export interface NextStep {
-  site: '모든 체크' | '모든 계산기' | '모든 서식';
-  title: string;
-  desc: string;
-  href: string;
-}
+/** 결과 카드의 다음 단계는 자매 사이트 카드(SeriesNextSteps)와 같은 모양을 쓴다. */
+export type NextStep = SeriesNextStep;
 
 export interface DiagnosisResult {
   answers: DiagnosisAnswers;
@@ -609,14 +607,14 @@ function buildNextSteps(a: DiagnosisAnswers): NextStep[] {
     });
     steps.push({
       site: '모든 계산기',
-      title: '전세 vs 월세 비교 계산기',
+      title: '전월세 전환 계산기',
       desc: '보증금과 월세를 같은 기준으로 환산해 유리한 쪽을 계산합니다.',
       href: 'https://moduncalc.com/realestate/convert',
     });
   } else if (a.housing === 'monthly') {
     steps.push({
       site: '모든 계산기',
-      title: '전세 vs 월세 비교 계산기',
+      title: '전월세 전환 계산기',
       desc: '월세를 계속 낼지, 전세로 옮길지 같은 기준으로 비교해 보세요.',
       href: 'https://moduncalc.com/realestate/convert',
     });

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Header from "@/components/Header";
+import SeriesBar from "@/components/SeriesBar";
 import Footer from "@/components/Footer";
 import CookieConsent from "@/components/CookieConsent";
 import Script from "next/script";
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col">
         <Header />
+        <SeriesBar />
         <main className="flex-1">
           <div className="max-w-[680px] lg:max-w-[820px] mx-auto px-5 py-5">
             {children}

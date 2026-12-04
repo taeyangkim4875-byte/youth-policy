@@ -12,6 +12,7 @@ import {
   type MatchedSupport,
   type StepKey,
 } from '@/lib/diagnosis';
+import SeriesNextSteps from '@/components/SeriesNextSteps';
 
 const STORAGE_KEY = 'youth-policy:diagnosis';
 const STORAGE_EVENT = 'youth-policy:diagnosis-change';
@@ -466,35 +467,11 @@ function ResultView({
         </div>
       </div>
 
-      {/* 모든 시리즈 연쇄 링크 */}
-      {result.nextSteps.length > 0 ? (
-        <div className="mt-4">
-          <h3 className="text-[13px] font-extrabold text-text">다음 단계로 이어서 확인하세요</h3>
-          <p className="mt-0.5 text-[10.5px] text-muted">
-            지원금을 받은 뒤에 필요한 계산과 점검을 같은 운영자의 사이트에서 바로 할 수 있습니다.
-          </p>
-          <div className="mt-2 space-y-2">
-            {result.nextSteps.map((s) => (
-              <a
-                key={s.href}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block rounded-xl border border-line bg-surface p-3 no-underline transition-colors hover:border-primary/50 hover:bg-primary-bg/40"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] font-bold text-muted">{s.site}</span>
-                  <span aria-hidden="true" className="text-[10px] text-muted">
-                    ↗
-                  </span>
-                </div>
-                <p className="mt-0.5 text-[12.5px] font-bold leading-snug text-text">{s.title}</p>
-                <p className="mt-0.5 text-[10.5px] leading-relaxed text-muted">{s.desc}</p>
-              </a>
-            ))}
-          </div>
-        </div>
-      ) : null}
+      {/* 모든 시리즈 다음 할 일 */}
+      <SeriesNextSteps
+        steps={result.nextSteps}
+        note="지원금을 신청하고 나면 남는 계산·점검·서류 작업을 같은 운영자의 사이트에서 바로 할 수 있습니다."
+      />
 
       {/* 저장·공유 */}
       <div className="mt-4 flex flex-wrap gap-2">

@@ -53,6 +53,16 @@ input, select, button, textarea {
   font-family: inherit;
 }
 
+/* 가로 스크롤 줄(모든 시리즈 바)에서 스크롤바는 감춘다. 스크롤은 그대로 된다. */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @keyframes ticker {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }

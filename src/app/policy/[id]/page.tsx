@@ -4,6 +4,8 @@ import { FaqJsonLd } from '@/components/JsonLd';
 import { getSupabase } from '@/lib/supabase';
 import type { Policy } from '@/lib/types';
 import { generateChecklist } from '@/lib/checklist';
+import { policyNextSteps } from '@/lib/nextSteps';
+import SeriesNextSteps from '@/components/SeriesNextSteps';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
@@ -49,17 +51,6 @@ const CATEGORY_COLORS: Record<string, string> = {
   '복지·문화': 'bg-[#FCE4EC] text-[#C62828]',
 };
 
-const CALC_LINKS: Record<string, { label: string; href: string }[]> = {
-  '주거': [
-    { label: '취득세 계산기', href: 'https://moduncalc.com/realestate/acqtax' },
-    { label: '전세 vs 월세 비교', href: 'https://moduncalc.com/realestate/jeonse-vs-wolse' },
-  ],
-  '금융·자산': [
-    { label: '적금 이자 계산기', href: 'https://moduncalc.com/savings' },
-    { label: '도약계좌 수익 계산기', href: 'https://moduncalc.com/savings/doyak' },
-  ],
-};
-
 export default async function PolicyDetailPage({
   params,
 }: {
@@ -70,7 +61,7 @@ export default async function PolicyDetailPage({
   if (!p) notFound();
 
   const colorClass = CATEGORY_COLORS[p.category] || 'bg-primary-bg text-primary';
-  const relatedCalcs = CALC_LINKS[p.category] || [];
+  const nextSteps = policyNextSteps(p.category);
   const checklist = generateChecklist(p);
 
   return (
@@ -188,6 +179,11 @@ export default async function PolicyDetailPage({
         )}
       </Card>
 
+      <SeriesNextSteps
+        steps={nextSteps}
+        note="이 정책을 신청하기 전후로 필요한 계산·점검·서류 작성을 같은 운영자의 사이트에서 바로 할 수 있습니다."
+      />
+
       <Card>
         <h2 className="text-base font-bold mb-4">신청 체크리스트</h2>
 
@@ -223,25 +219,6 @@ export default async function PolicyDetailPage({
           ))}
         </ol>
       </Card>
-
-      {relatedCalcs.length > 0 && (
-        <Card>
-          <h2 className="text-base font-bold mb-3">관련 계산기</h2>
-          <div className="space-y-2">
-            {relatedCalcs.map((c) => (
-              <a
-                key={c.href}
-                href={c.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block p-3 bg-[#F7F8FA] rounded-xl text-sm text-primary font-medium no-underline hover:bg-primary-bg transition-colors"
-              >
-                🧮 {c.label}
-              </a>
-            ))}
-          </div>
-        </Card>
-      )}
 
       <div className="mt-4 p-3 bg-green-bg rounded-xl text-xs text-muted leading-relaxed">
         본 정보는 참고용이며, 최종 자격·신청은{' '}
