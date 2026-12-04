@@ -44,7 +44,7 @@ const categories: GuideCategory[] = [
       {
         href: '/guide/finance',
         title: '청년도약계좌 vs 청년미래적금',
-        desc: '정부기여금, 수익률, 만기금액 비교로 나에게 맞는 선택 찾기',
+        desc: '3년 만기·기여금 6~12% 기준 비교와 갈아탈지 판단하는 계산',
       },
       {
         href: '/guide/savings-compare',

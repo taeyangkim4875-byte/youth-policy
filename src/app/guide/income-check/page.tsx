@@ -154,14 +154,15 @@ export default function IncomeCheckGuidePage() {
           <div className="flex items-start gap-2 p-2.5 bg-green-bg rounded-[var(--radius)]">
             <span className="text-[11px] font-bold text-green mt-0.5 shrink-0">150% 이하</span>
             <p className="text-[11px] text-text leading-relaxed">
-              청년도약계좌, 청년 전세대출 등 금융·자산 형성 정책의 핵심 기준.
-              직장인 상당수가 여기에 해당합니다.
+              청년미래적금 우대형(가구 150% 이하), 청년 전세대출 등 금융·자산 형성 정책의 핵심
+              기준. 직장인 상당수가 여기에 해당합니다.
             </p>
           </div>
           <div className="flex items-start gap-2 p-2.5 bg-surface border border-line rounded-[var(--radius)]">
             <span className="text-[11px] font-bold text-text mt-0.5 shrink-0">200% 이하</span>
             <p className="text-[11px] text-text leading-relaxed">
-              일부 지자체 청년 정책이나 공공 임대 신청 시 적용되는 완화 기준.
+              일부 지자체 청년 정책이나 공공 임대 신청 시 적용되는 완화 기준. 청년미래적금
+              일반형도 가구 중위소득 200% 이하를 봅니다.
             </p>
           </div>
         </div>
@@ -332,7 +333,7 @@ export default function IncomeCheckGuidePage() {
             <p className="text-[11px] text-text leading-relaxed">
               중위소득 109%로, <strong>100% 이하 정책은 해당 안 됩니다.</strong>{' '}
               하지만 <strong>150% 이하</strong> 정책은 여전히 가능합니다.
-              청년도약계좌(중위소득 180% 이하), 청년 전세자금 대출 등 신청 가능.
+              청년미래적금(중위소득 200% 이하), 청년 전세자금 대출 등 신청 가능.
             </p>
           </div>
 

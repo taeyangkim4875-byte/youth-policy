@@ -16,7 +16,7 @@ const faqs = [
   },
   {
     q: '청년도약계좌에서 청년미래적금으로 갈아타도 되나요?',
-    a: '저는 종료 전에 갈아탔지만, 2026년 8월 6일부로 갈아타기는 종료되었습니다. 이제는 새로 가입하는 것만 가능합니다. 제 경험상 미래적금은 기여금이 더 높고 금리도 유리해서 갈아타길 잘했다고 생각합니다.',
+    a: '갈아탈 수 있습니다. 2026년 2차 모집에서도 갈아타기가 허용돼 청년도약계좌 가입자 약 6만 1천 명이 청년미래적금으로 옮겼습니다. 다만 지금은 모집 기간이 아니고(3차는 2027년 1분기 예정) 3차에서 갈아타기를 허용할지는 아직 공지되지 않았습니다.',
   },
   {
     q: 'K-패스는 어떻게 신청하나요?',
@@ -91,8 +91,8 @@ export default function ApplyExperiencePage() {
                 <span>K-패스 카드 발급 → 대중교통 환급 적용</span>
               </li>
               <li className="flex gap-3">
-                <span className="text-muted shrink-0 w-20">2024년 하반기</span>
-                <span>도약계좌 해지 → 청년미래적금으로 갈아탐</span>
+                <span className="text-muted shrink-0 w-20">2026년 11월</span>
+                <span>청년미래적금 2차 모집 계좌 개설 → 도약계좌 특별중도해지 후 갈아탐</span>
               </li>
             </ol>
           </div>
@@ -281,7 +281,7 @@ export default function ApplyExperiencePage() {
                     4. 청년미래적금
                   </h3>
                   <span className="text-[11px] bg-green-bg text-green px-2 py-0.5 rounded-full font-medium">
-                    기여금 월 4만원
+                    기여금 월 3만~6만원
                   </span>
                 </div>
 
@@ -296,32 +296,40 @@ export default function ApplyExperiencePage() {
                   </div>
                   <div className="bg-surface rounded p-2">
                     <p className="text-muted mb-0.5">기여금</p>
-                    <p className="font-bold text-text">월 4만원</p>
+                    <p className="font-bold text-text">납입액의 6~12%</p>
                   </div>
                   <div className="bg-surface rounded p-2">
-                    <p className="text-muted mb-0.5">남은 2년 기대 이득</p>
-                    <p className="font-bold text-text">약 50만원+</p>
+                    <p className="text-muted mb-0.5">3년 기여금</p>
+                    <p className="font-bold text-text">108만~216만원</p>
                   </div>
                 </div>
 
                 <div className="text-[12px] text-text leading-relaxed space-y-2">
                   <p>
-                    청년도약계좌를 유지하던 중에 청년미래적금이 출시됐습니다. 납입 한도는 월 50만원으로 도약계좌(70만원)보다 낮지만, 기여금이 더 높고 금리도 유리하다는 걸 알고 비교 계산을 해봤는데, 갈아타는 게 확실히 이득이더라고요.
+                    청년도약계좌를 유지하던 중에 청년미래적금이 출시됐습니다. 납입 한도는 월
+                    50만원으로 도약계좌(70만원)보다 낮지만, 기여금이 납입액의 6~12%라
+                    도약계좌(소득구간별 3~6%)보다 높고 금리도 유리했습니다. 다만 갈아타면
+                    만기 3년이 새로 시작되므로, 남은 기간 기여금과 1년 더 묶이는 점을 함께
+                    따져야 했습니다.
                   </p>
                   <p>
-                    도약계좌 해지 후 미래적금 가입까지 총 10분 정도 걸렸습니다. 도약계좌 해지는
-                    은행 앱에서 바로 됐고, 미래적금은 출시 초기라 특정 은행 앱에서만 가입
-                    가능했는데, 그것도 어렵지 않았어요.
+                    순서는 미래적금 가입신청 → 심사 통과 안내 → 계좌 개설 → 도약계좌
+                    특별중도해지였습니다. 도약계좌 해지는 은행 앱에서 바로 됐고, 해지 다음
+                    영업일부터 미래적금에 납입할 수 있었습니다. 순서를 바꿔 도약계좌를 먼저
+                    해지하면 연계 가입이 되지 않으니 주의하세요.
                   </p>
                   <p>
-                    남은 기간 2년을 기준으로 도약계좌 대비 약 50만원 이상 이득을 볼 것으로
-                    계산됩니다. 금리 차이까지 합치면 더 차이 날 수 있고요. 결과적으로 갈아타길
-                    잘한 것 같습니다. 단, <strong>도약계좌→미래적금 갈아타기는 2026년 8월 6일부로 종료</strong>되었습니다. 현재는 미래적금에 새로 가입하는 것만 가능합니다.
+                    갈아타면 도약계좌에 넣은 돈의 기여금과 비과세가 그대로 인정됩니다.
+                    기존 기여금을 환수당한다는 말은 사실이 아니었습니다. 2026년 2차 모집
+                    (10월 신청, 11월 계좌개설)에서도 갈아타기가 허용됐고, 3차 모집에서의
+                    허용 여부는 아직 공지되지 않았습니다.
                   </p>
                 </div>
 
                 <div className="mt-3 bg-amber-bg rounded p-3 text-[11px] text-amber">
-                  <span className="font-bold">참고 (갈아탈 당시 기준):</span> 당시 도약계좌 해지 시 이미 받은 기여금은 환수 대상이었습니다. 저는 유지 기간이 길지 않아 갈아타는 게 유리했지만, 갈아타기 자체는 2026년 8월 6일부로 종료되었으므로 현재는 해당 사항 없습니다.
+                  <span className="font-bold">참고:</span> 갈아타기는 특별중도해지 방식이라 기존
+                  도약계좌 기여금이 환수되지 않습니다. 다만 갈아타면 만기 3년이 새로 시작되고,
+                  도약계좌를 만기까지 유지하면 청년미래적금에는 가입할 수 없습니다.
                 </div>
               </div>
             </Card>
@@ -408,8 +416,8 @@ export default function ApplyExperiencePage() {
                   <td className="py-2 text-right font-bold text-text">~90만원</td>
                 </tr>
                 <tr>
-                  <td className="py-2 text-text">청년미래적금 추가 이득 (2년)</td>
-                  <td className="py-2 text-right font-bold text-text">~50만원+</td>
+                  <td className="py-2 text-text">청년미래적금 기여금 (3년)</td>
+                  <td className="py-2 text-right font-bold text-text">108만~216만원</td>
                 </tr>
                 <tr>
                   <td className="py-2 text-text">K-패스 교통 환급 (연간)</td>
@@ -419,12 +427,12 @@ export default function ApplyExperiencePage() {
               <tfoot>
                 <tr className="border-t-2 border-line">
                   <td className="pt-3 font-bold text-text">합계 (최소 추산)</td>
-                  <td className="pt-3 text-right text-[15px] font-extrabold text-primary">약 396만원+</td>
+                  <td className="pt-3 text-right text-[15px] font-extrabold text-primary">약 454만원+</td>
                 </tr>
               </tfoot>
             </table>
             <p className="text-[11px] text-muted mt-3">
-              * 도약계좌·미래적금 기여금은 만기 수령 기준이며 중도 해지 시 달라질 수 있습니다. K-패스는 연 기준 추산값입니다.
+              * 도약계좌·미래적금 기여금은 월 50만 원 납입·만기 수령 기준이며 납입액에 따라 달라집니다. K-패스는 연 기준 추산값입니다.
             </p>
           </div>
         </section>

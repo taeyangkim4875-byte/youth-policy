@@ -97,11 +97,11 @@ export default function SeoulGuidePage() {
             </div>
             <h3 className="text-[14px] font-extrabold text-text">청년미래적금 (정부기여금)</h3>
             <p className="text-[12px] text-muted mt-1">
-              5년 만기 · 정부기여금 지급 (금액은 소득에 따라 다름) · 전국
+              3년 만기 · 기여금 6~12% (월 최대 3만~6만 원) · 전국
             </p>
             <div className="bg-green-bg rounded-lg p-2 mt-2 text-[11px] text-green">
-              <strong>내 경험:</strong> 도약계좌 3년 하다가 갈아탔어요 (갈아타기는 8/6 종료됨).
-              기여금이 더 커서 갈아탄 거예요.{' '}
+              <strong>내 경험:</strong> 도약계좌를 3년 유지하고 미래적금으로 갈아탔어요.
+              갈아타면 3년이 새로 시작되니 남은 기간 기여금을 꼭 계산해 보세요.{' '}
               <Link href="/guide/finance" className="text-primary no-underline hover:underline">
                 자세한 비교 →
               </Link>
@@ -162,8 +162,8 @@ export default function SeoulGuidePage() {
               <tr className="border-b border-line2">
                 <td className="py-2 pr-2">청년미래적금</td>
                 <td className="py-2 px-1.5">만 19~34세</td>
-                <td className="py-2 px-1.5">개인소득 7,500만 원 이하<br />가구 중위 180% 이하</td>
-                <td className="py-2 pl-1.5 font-semibold">정부기여금<br />이자 비과세</td>
+                <td className="py-2 px-1.5">개인소득 7,500만 원 이하<br />가구 중위 200% 이하</td>
+                <td className="py-2 pl-1.5 font-semibold">기여금 6~12%<br />이자 비과세</td>
               </tr>
               <tr>
                 <td className="py-2 pr-2">K-패스</td>
@@ -266,7 +266,7 @@ export default function SeoulGuidePage() {
           </div>
           <div className="flex justify-between items-center py-2 border-b border-line2">
             <span className="text-text">미래적금 기여금 (12개월)</span>
-            <span className="font-extrabold text-text">최대 48만 원</span>
+            <span className="font-extrabold text-text">최대 72만 원</span>
           </div>
           <div className="flex justify-between items-center py-2 border-b border-line2">
             <span className="text-text">교통비 환급 (12개월)</span>
@@ -274,7 +274,7 @@ export default function SeoulGuidePage() {
           </div>
           <div className="flex justify-between items-center py-2">
             <span className="font-extrabold text-primary">합계</span>
-            <span className="text-[16px] font-extrabold text-primary">약 386~406만 원</span>
+            <span className="text-[16px] font-extrabold text-primary">약 410~430만 원</span>
           </div>
         </div>
         <p className="text-[10px] text-muted mt-2">
@@ -289,7 +289,7 @@ export default function SeoulGuidePage() {
           <div className="flex gap-2">
             <span className="flex items-center justify-center w-5 h-5 rounded-md bg-primary-bg text-primary text-[11px] font-bold shrink-0">1</span>
             <div>
-              <strong>청년미래적금</strong> — 은행 앱에서 바로 가입 (5분)
+              <strong>청년미래적금</strong> — 모집 기간에 은행 앱에서 가입 (3차는 2027년 1분기 예정)
             </div>
           </div>
           <div className="flex gap-2">

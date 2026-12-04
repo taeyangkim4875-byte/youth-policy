@@ -396,7 +396,7 @@ export default function HousingLoanGuidePage() {
           className="block bg-surface border border-line rounded-[var(--radius)] p-3.5 hover:border-primary/40 transition-colors no-underline"
         >
           <span className="text-[13px] font-bold text-text">
-            청년도약계좌 vs 청년미래적금 비교 — 직접 갈아탄 경험
+            청년도약계좌 vs 청년미래적금 비교 — 갈아탈지 판단하는 계산
           </span>
         </Link>
         <a

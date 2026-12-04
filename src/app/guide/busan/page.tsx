@@ -124,15 +124,15 @@ export default function BusanGuidePage() {
           <div className="border border-line rounded-xl p-3">
             <div className="flex items-center justify-between mb-1">
               <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-green-bg text-green">금융</span>
-              <span className="text-[12px] font-extrabold text-green">월 최대 4만 원 기여금</span>
+              <span className="text-[12px] font-extrabold text-green">월 최대 3만~6만 원 기여금</span>
             </div>
             <h3 className="text-[14px] font-extrabold text-text">청년미래적금 (전국 공통)</h3>
             <p className="text-[12px] text-muted mt-1">
-              5년 만기 · 연 최대 48만 원 기여금 · 만 19~34세 · 근로·사업소득자
+              3년 만기 · 기여금 납입액의 6~12% (3년 최대 108만~216만 원) · 만 19~34세
             </p>
             <div className="bg-green-bg rounded-lg p-2 mt-2 text-[11px] text-green">
-              <strong>실용 팁:</strong> 부산 거주자도 전국 공통 혜택을 그대로 받습니다.
-              은행 앱에서 5분이면 가입되고, 다른 정책들과 중복 적용 가능합니다.{' '}
+              <strong>실용 팁:</strong> 부산 거주자도 전국 공통 혜택을 그대로 받습니다. 다만
+              모집 기간에만 가입할 수 있어(3차는 2027년 1분기 예정) 공고를 챙겨야 합니다.{' '}
               <Link href="/guide/finance" className="text-primary no-underline hover:underline">
                 적금 비교 상세 →
               </Link>
@@ -208,7 +208,7 @@ export default function BusanGuidePage() {
           </div>
           <div className="flex justify-between items-center py-2 border-b border-line2">
             <span className="text-text">청년미래적금 기여금 (12개월)</span>
-            <span className="font-extrabold text-text">최대 48만 원</span>
+            <span className="font-extrabold text-text">최대 72만 원</span>
           </div>
           <div className="flex justify-between items-center py-2 border-b border-line2">
             <span className="text-text">창업지원금 (창업자 해당 시)</span>
@@ -216,11 +216,11 @@ export default function BusanGuidePage() {
           </div>
           <div className="flex justify-between items-center py-2">
             <span className="font-extrabold text-primary">합계 (창업자 비해당)</span>
-            <span className="text-[16px] font-extrabold text-primary">약 248만 원~</span>
+            <span className="text-[16px] font-extrabold text-primary">약 272만 원~</span>
           </div>
           <div className="flex justify-between items-center py-2 border-t border-line2 pt-2">
             <span className="font-extrabold text-primary">합계 (창업자 포함)</span>
-            <span className="text-[16px] font-extrabold text-primary">약 548만 원~</span>
+            <span className="text-[16px] font-extrabold text-primary">약 572만 원~</span>
           </div>
         </div>
         <p className="text-[10px] text-muted mt-2">
@@ -278,7 +278,7 @@ export default function BusanGuidePage() {
           <div className="flex gap-2">
             <span className="flex items-center justify-center w-5 h-5 rounded-md bg-primary-bg text-primary text-[11px] font-bold shrink-0">1</span>
             <div>
-              <strong>청년미래적금</strong> — 은행 앱에서 바로 가입 (5분). 수시 모집이라 언제든 가능.
+              <strong>청년미래적금</strong> — 모집 기간에 은행 앱에서 가입 (3차는 2027년 1분기 예정).
             </div>
           </div>
           <div className="flex gap-2">

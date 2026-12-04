@@ -6,7 +6,7 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: '2026 하반기 청년 정책 캘린더 — 월별 신청 일정 총정리',
   description:
-    '2026년 하반기(7월~12월) 청년 정책 신청 일정을 월별로 정리했습니다. 청년도약계좌, 서울시 월세 지원, 경기도 청년 기본소득, LH 행복주택 등 놓치면 아까운 정책 캘린더입니다.',
+    '2026년 하반기(7월~12월) 청년 정책 신청 일정을 월별로 정리했습니다. 청년미래적금 2차 모집, 서울시 월세 지원, 경기도 청년 기본소득, LH 행복주택까지 지난 일정과 남은 일정을 함께 정리했습니다.',
   openGraph: {
     title: '2026 하반기 청년 정책 캘린더',
     description:
@@ -22,7 +22,7 @@ export default function TimelineGuidePage() {
         items={[
           {
             q: '2026년 하반기에 꼭 신청해야 할 청년 정책은 무엇인가요?',
-            a: '청년도약계좌(수시 모집), 서울시 청년월세 지원 3차(8~9월 예정), 경기도 청년 기본소득 3분기(9월), LH 행복주택 하반기 공고(9~10월)가 핵심입니다. 상시 신청 가능한 국민취업지원제도와 K-패스도 아직 안 하셨다면 바로 신청하세요.',
+            a: '청년미래적금 2차 모집(10월 7~16일 신청, 11월 16~27일 계좌개설)이 하반기의 핵심이었고 이미 끝났습니다. 지금은 3차 모집(2027년 1분기 예정)을 기다리는 상태입니다. 상시 신청 가능한 국민취업지원제도와 K-패스도 아직 안 하셨다면 바로 신청하세요.',
           },
           {
             q: '청년 정책 마감일을 놓치지 않으려면 어떻게 하나요?',
@@ -68,17 +68,17 @@ export default function TimelineGuidePage() {
 
         <div className="space-y-3">
           <div>
-            <p className="text-[12px] font-bold text-text mb-1">청년도약계좌 하반기 모집</p>
+            <p className="text-[12px] font-bold text-text mb-1">청년미래적금 1차 모집 (6월 22일~7월 3일)</p>
             <p className="text-[12px] text-text leading-relaxed mb-2">
-              청년도약계좌는 매달 은행 앱이나 서민금융진흥원 홈페이지에서 상시에 가깝게 신청을 받습니다.
-              하반기 들어 신청 여건이 바뀐 게 있는지 다시 한번 확인해볼 타이밍입니다.
-              특히 올해 소득이 낮아졌거나 직장이 바뀐 경우, 자격 조건이 새로 맞는 경우도 있습니다.
+              2026년 하반기는 청년미래적금 모집으로 시작했습니다. 1차 가입신청이 6월 22일부터
+              7월 3일까지였고, 2차는 10월 7~16일에 신청을 받아 11월 16~27일에 계좌를
+              개설했습니다. 두 회차 모두 끝났고, 3차는 2027년 1분기로 예고되어 있습니다.
             </p>
             <div className="bg-amber-bg rounded-[var(--radius)] p-3">
-              <p className="text-[11px] text-amber font-semibold">마감 주의</p>
+              <p className="text-[11px] text-amber font-semibold">지금 상태</p>
               <p className="text-[11px] text-text mt-1">
-                월별 신청 마감일은 각 은행 공고 기준이므로 앱 알림을 켜두는 게 안전합니다.
-                한 달 놓치면 다음 달에 재신청 가능하지만, 납입 기간이 그만큼 줄어듭니다.
+                2026년 12월 4일 기준으로는 신규 신청과 갈아타기 모두 받지 않습니다. 3차 공고가
+                나오면 신청 기간이 짧으니(1차 12일, 2차 10일) 알림을 켜두는 게 안전합니다.
               </p>
             </div>
           </div>
@@ -255,9 +255,10 @@ export default function TimelineGuidePage() {
             <p className="text-[12px] font-bold text-text mb-1">내년 정책 변경사항 미리 확인</p>
             <p className="text-[12px] text-text leading-relaxed">
               매년 12월 말~1월 초에 다음 해 청년 정책의 주요 변경 내용이 발표됩니다.
-              청년도약계좌 금리 조정, 월세 지원 규모 변경, 새로운 정책 신설 등이 이 시기에 공고됩니다.
-              온통청년(youthcenter.go.kr)과 기획재정부 홈페이지를 12월 중에 한 번 들여다보면
-              새해 계획을 세우기 훨씬 쉬워집니다.
+              2027년에는 청년미래적금 3차 모집이 1분기로 예고되어 있고, 그때부터 일반형 소득
+              요건이 없어지고 우대형 기여금이 12%에서 15%로(지방 중소기업 25%) 올라갑니다.
+              월세 지원 규모나 새로운 정책 신설도 이 시기에 공고되니, 온통청년
+              (youthcenter.go.kr)과 금융위원회 보도자료를 12월 중에 한 번 들여다보세요.
             </p>
           </div>
         </div>
@@ -272,9 +273,10 @@ export default function TimelineGuidePage() {
         </p>
         <div className="space-y-2">
           <div className="p-3 bg-surface border border-line2 rounded-[var(--radius)]">
-            <p className="text-[12px] font-bold text-text mb-0.5">청년미래적금</p>
+            <p className="text-[12px] font-bold text-text mb-0.5">중소기업 취업청년 소득세 감면</p>
             <p className="text-[11px] text-muted">
-              연 9~10%대 이자율(이자소득 비과세 포함). 은행별로 신청 가능, 월 최대 50만 원.
+              중소기업에 다니는 만 15~34세 청년이면 5년간 소득세 90% 감면. 회사에 신청서를 내면
+              매달 원천징수부터 줄어듭니다.
             </p>
           </div>
           <div className="p-3 bg-surface border border-line2 rounded-[var(--radius)]">
@@ -290,9 +292,10 @@ export default function TimelineGuidePage() {
             </p>
           </div>
           <div className="p-3 bg-surface border border-line2 rounded-[var(--radius)]">
-            <p className="text-[12px] font-bold text-text mb-0.5">청년도약계좌</p>
+            <p className="text-[12px] font-bold text-text mb-0.5">청년도약계좌 (기존 가입자만)</p>
             <p className="text-[11px] text-muted">
-              매달 신청 창구 운영. 소득 기준 충족 시 정부 기여금 최대 월 3.3만 원.
+              2025년 12월 31일로 신규 가입이 끝났습니다. 기존 가입자는 만기 5년까지 월 70만 원
+              한도로 납입하며 기여금(월 최대 3.3만 원)과 비과세를 유지합니다.
             </p>
           </div>
         </div>
@@ -379,7 +382,7 @@ export default function TimelineGuidePage() {
           <div className="p-3 bg-surface border border-line2 rounded-[var(--radius)]">
             <p className="text-[12px] font-bold text-text mb-1">상시 신청 정책으로 우선 시작</p>
             <p className="text-[11px] text-muted leading-relaxed">
-              마감이 없는 K-패스, 국민취업지원제도, 청년미래적금은 지금 당장 신청할 수 있습니다.
+              마감이 없는 K-패스와 국민취업지원제도는 지금 당장 신청할 수 있습니다.
               기간제 정책을 기다리는 동안 상시 정책부터 챙기면 손해를 줄일 수 있습니다.
             </p>
           </div>

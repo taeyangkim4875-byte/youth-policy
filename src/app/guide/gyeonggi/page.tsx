@@ -109,15 +109,16 @@ export default function GyeonggiGuidePage() {
           <div className="border border-line rounded-xl p-3">
             <div className="flex items-center justify-between mb-1">
               <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-green-bg text-green">금융</span>
-              <span className="text-[12px] font-extrabold text-green">월 최대 4만 원</span>
+              <span className="text-[12px] font-extrabold text-green">월 최대 3만~6만 원</span>
             </div>
             <h3 className="text-[14px] font-extrabold text-text">청년미래적금 (정부기여금)</h3>
             <p className="text-[12px] text-muted mt-1">
-              전국 · 5년 만기 · 연 최대 48만 원 정부기여금 · 소득 기준 충족 시
+              전국 · 3년 만기 · 기여금 납입액의 6~12% (3년 최대 108만~216만 원)
             </p>
             <div className="bg-green-bg rounded-lg p-2 mt-2 text-[11px] text-green">
               <strong>포인트:</strong> 경기도 지역 정책과 중복 가능한 전국 정책입니다.
-              은행 앱에서 5분이면 가입할 수 있고, 가입 후 매달 자동으로 기여금이 쌓입니다.{' '}
+              2026년 12월 4일 기준 모집 기간이 아니고, 3차 모집이 2027년 1분기로 예고되어
+              있습니다.{' '}
               <Link href="/guide/finance" className="text-primary no-underline hover:underline">
                 적금 비교 상세 →
               </Link>
@@ -179,7 +180,7 @@ export default function GyeonggiGuidePage() {
           </div>
           <div className="flex justify-between items-center py-2 border-b border-line2">
             <span className="text-text">청년미래적금 기여금 (12개월)</span>
-            <span className="font-extrabold text-text">최대 48만 원</span>
+            <span className="font-extrabold text-text">최대 72만 원</span>
           </div>
           <div className="flex justify-between items-center py-2 border-b border-line2">
             <span className="text-text">경기도 무주택 월세 지원 (10개월)</span>
@@ -191,7 +192,7 @@ export default function GyeonggiGuidePage() {
           </div>
           <div className="flex justify-between items-center py-2">
             <span className="font-extrabold text-primary">합계 (월세 포함)</span>
-            <span className="text-[16px] font-extrabold text-primary">약 410~462만 원</span>
+            <span className="text-[16px] font-extrabold text-primary">약 434~486만 원</span>
           </div>
         </div>
         <p className="text-[10px] text-muted mt-2">
@@ -248,8 +249,8 @@ export default function GyeonggiGuidePage() {
               </tr>
               <tr>
                 <td className="p-2 border border-line text-text font-bold">연 최대 합산</td>
-                <td className="p-2 border border-line text-center text-primary font-bold">약 386~500만 원</td>
-                <td className="p-2 border border-line text-center text-green font-bold">약 410~462만 원</td>
+                <td className="p-2 border border-line text-center text-primary font-bold">약 410~430만 원</td>
+                <td className="p-2 border border-line text-center text-green font-bold">약 434~486만 원</td>
               </tr>
             </tbody>
           </table>
@@ -299,7 +300,7 @@ export default function GyeonggiGuidePage() {
           <div className="flex gap-2">
             <span className="flex items-center justify-center w-5 h-5 rounded-md bg-primary-bg text-primary text-[11px] font-bold shrink-0">1</span>
             <div>
-              <strong>청년미래적금</strong> — 은행 앱에서 바로 가입 (5분, 상시)
+              <strong>청년미래적금</strong> — 모집 기간에 은행 앱에서 가입 (3차는 2027년 1분기 예정)
             </div>
           </div>
           <div className="flex gap-2">

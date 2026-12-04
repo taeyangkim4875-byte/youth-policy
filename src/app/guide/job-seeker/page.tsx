@@ -230,15 +230,17 @@ export default function JobSeekerGuidePage() {
               </span>
             </div>
             <p className="text-[12px] text-text leading-relaxed mb-3">
-              솔직히 말씀드리면, <strong>청년도약계좌는 취준생은 가입이 안 됩니다.</strong> 개인
-              소득이 있어야 가입 가능하거든요. 취업 후에 바로 가입하는 걸 목표로 두시고, 지금은
-              다른 제도부터 챙기세요. 단, 취업 직후라면 최우선으로 신청할 것을 추천드립니다.
-              도약계좌는 월 70만원, 미래적금은 월 50만원까지 납입 가능하고, 정부가 기여금을 추가로 얹어주는 구조예요.
+              솔직히 말씀드리면, <strong>청년도약계좌는 취준생이 가입할 수 없습니다.</strong> 개인
+              소득이 있어야 하고, 2025년 12월 31일로 신규 가입도 끝났습니다. 청년미래적금도
+              직전 연도 소득이 확인되어야 해서, 소득이 없는 취준생은 지금은 해당되지 않습니다.
+              취업 후 모집 기간에 맞춰 가입하는 걸 목표로 두세요. 미래적금은 월 50만원까지
+              넣을 수 있고, 정부가 납입액의 6~12%를 기여금으로 얹어줍니다.
             </p>
             <div className="text-[11px] text-muted">
               <p>
-                <span className="font-semibold text-text">가입 조건:</span> 개인소득 연 7,500만원
-                이하 + 가구소득 중위 180% 이하 (소득 없으면 해당 없음)
+                <span className="font-semibold text-text">가입 조건:</span> 총급여 연 7,500만원
+                이하 + 가구소득 중위 200% 이하 (소득 없으면 해당 없음). 모집 기간에만 신청
+                가능하며, 3차는 2027년 1분기 예정입니다.
               </p>
             </div>
           </Card>
@@ -324,8 +326,8 @@ export default function JobSeekerGuidePage() {
               },
               {
                 step: 5,
-                title: '취업 직후 청년도약계좌 신청',
-                desc: '취업하자마자 신청하는 게 이득입니다. 시간이 지날수록 혜택 기간이 줄어들어요.',
+                title: '취업 후 청년미래적금 신청',
+                desc: '직전 연도 소득이 확정되고 모집 기간이 열리면 신청하세요. 중소기업에 다니면 우대형(12%) 대상인지도 함께 확인해 보세요.',
               },
             ].map(({ step, title, desc }) => (
               <li key={step} className="flex gap-3">
@@ -471,8 +473,8 @@ export default function JobSeekerGuidePage() {
                 desc: '서울시 주거 지원 공식 포털',
               },
               {
-                label: '청년도약계좌 안내',
-                href: 'https://www.kinfa.or.kr',
+                label: '청년미래적금 안내',
+                href: 'https://fill4young.kinfa.or.kr/yfs/main',
                 desc: '서민금융진흥원',
               },
               {

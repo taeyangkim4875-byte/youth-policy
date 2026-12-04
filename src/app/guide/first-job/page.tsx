@@ -22,11 +22,11 @@ export default function FirstJobGuidePage() {
         items={[
           {
             q: '첫 취업 후 가장 먼저 신청해야 할 청년 정책은 뭔가요?',
-            a: '청년미래적금과 청년내일채움공제를 최우선으로 신청하세요. 미래적금은 정부기여금 월 4만 원을 5년간 받을 수 있고, 내일채움공제는 2년 근속 시 1,200만 원 이상 목돈을 마련할 수 있습니다. 둘 다 입사 후 가능한 빨리 신청할수록 유리합니다.',
+            a: '청년미래적금과 청년내일채움공제를 최우선으로 보세요. 미래적금은 만기 3년에 정부기여금이 납입액의 6~12%(월 최대 3만~6만 원) 붙고, 내일채움공제는 2년 근속 시 1,200만 원 이상 목돈을 마련할 수 있습니다. 다만 미래적금은 모집 기간에만 가입할 수 있어(3차는 2027년 1분기 예정) 공고가 나오면 바로 신청해야 합니다.',
           },
           {
             q: '수습 기간에도 청년 정책을 신청할 수 있나요?',
-            a: '네, 대부분 가능합니다. 청년미래적금은 근로소득만 있으면 신청 가능하고, 청년내일채움공제도 정규직 전환 예정자라면 수습 중에도 신청할 수 있습니다. 단, 중소기업 소득세 감면은 정규직 채용일 기준으로 소급 적용되므로 입사 즉시 신청해두는 게 좋습니다.',
+            a: '네, 대부분 가능합니다. 청년미래적금은 직전 연도 근로소득이 확인되면 신청할 수 있고, 청년내일채움공제도 정규직 전환 예정자라면 수습 중에도 신청할 수 있습니다. 단, 중소기업 소득세 감면은 정규직 채용일 기준으로 소급 적용되므로 입사 즉시 신청해두는 게 좋습니다.',
           },
           {
             q: '중소기업 청년 소득세 감면은 어떻게 신청하나요?',
@@ -47,7 +47,7 @@ export default function FirstJobGuidePage() {
         첫 취업 후 바로 신청해야 할 정책 5가지
       </h1>
       <p className="text-[13px] text-muted mb-5">
-        작성: 김태양 · 2026년 8월 기준 · 읽는 데 약 7분
+        작성: 김태양 · 2026년 12월 4일 기준 · 읽는 데 약 7분
       </p>
 
       {/* 히어로 박스 */}
@@ -67,7 +67,7 @@ export default function FirstJobGuidePage() {
         <h2 className="text-[13px] font-extrabold mb-3 text-text">한눈에 보는 신청 체크리스트</h2>
         <div className="space-y-2">
           {[
-            { label: '청년미래적금 가입', tag: '월 +4만 원 기여금', color: 'text-primary' },
+            { label: '청년미래적금 가입', tag: '월 +3만~6만 원 기여금', color: 'text-primary' },
             { label: '청년내일채움공제 신청', tag: '2년 후 +1,200만 원', color: 'text-primary' },
             { label: '중소기업 소득세 감면 신청', tag: '5년간 세금 90% 면제', color: 'text-green' },
             { label: '주거 정책 확인 (월세·전세)', tag: '월 최대 20만 원 지원', color: 'text-amber' },
@@ -97,7 +97,7 @@ export default function FirstJobGuidePage() {
           </span>
           청년미래적금 가입
         </h2>
-        <p className="text-[11px] text-muted mb-3">신청 시기: 입사 첫 달 · 중소기업 근무자 필수</p>
+        <p className="text-[11px] text-muted mb-3">신청 시기: 모집 기간(3차는 2027년 1분기 예정) · 중소기업 재직자는 우대형 검토</p>
 
         <div className="grid grid-cols-3 gap-2 mb-3">
           <div className="bg-primary-bg rounded-lg p-2 text-center">
@@ -106,30 +106,30 @@ export default function FirstJobGuidePage() {
           </div>
           <div className="bg-primary-bg rounded-lg p-2 text-center">
             <p className="text-[10px] text-muted mb-0.5">정부 기여금</p>
-            <p className="text-[14px] font-extrabold text-primary">월 4만 원</p>
+            <p className="text-[14px] font-extrabold text-primary">월 3만~6만 원</p>
           </div>
           <div className="bg-primary-bg rounded-lg p-2 text-center">
-            <p className="text-[10px] text-muted mb-0.5">5년 만기 예상</p>
-            <p className="text-[14px] font-extrabold text-primary">약 5,300만</p>
+            <p className="text-[10px] text-muted mb-0.5">3년 만기 예상</p>
+            <p className="text-[14px] font-extrabold text-primary">2,110~2,227만</p>
           </div>
         </div>
 
         <div className="text-[12px] text-text space-y-2 leading-relaxed">
           <p>
-            월 50만 원 납입하면 정부에서 월 4만 원을 얹어줍니다. 5년 동안 받는 기여금만
-            <strong> 240만 원</strong>이고, 거기다 비과세 이자까지 붙으니까 일반 적금이랑
-            비교가 안 됩니다.
+            월 50만 원씩 넣으면 정부가 납입액의 6%(일반형) 또는 12%(우대형)를 기여금으로
+            얹어줍니다. 3년 동안 받는 기여금이 <strong>108만 원 또는 216만 원</strong>이고,
+            거기에 비과세 이자까지 붙습니다.
           </p>
           <p>
-            저는 취업 전에 도약계좌를 쓰다가 취업하고 나서 미래적금으로 갈아탔는데,
-            기여금 차이가 월 1만 5천 원 넘게 나더라고요. 5년이면 90만 원 차이입니다.
-            새로 시작한다면 고민할 것도 없이 미래적금이에요.
+            중소기업에 다니면서 총급여 3,600만 원 이하라면 12% 우대형에 해당할 수 있습니다.
+            같은 금액을 넣어도 기여금이 두 배라서, 가입할 때 유형을 꼭 확인하세요.
           </p>
         </div>
 
         <div className="mt-3 bg-green-bg rounded-lg p-3 text-[12px] text-green leading-relaxed">
-          <strong>신청 조건:</strong> 만 19~34세, 개인소득 7,500만 원 이하, 근로·사업소득자.
-          시중은행 앱에서 &ldquo;청년미래적금&rdquo; 검색하면 바로 비대면 가입됩니다.
+          <strong>신청 조건:</strong> 만 19~34세, 총급여 7,500만 원(종합소득 6,300만 원) 이하,
+          가구 중위소득 200% 이하. 시중은행 앱에서 &ldquo;청년미래적금&rdquo; 검색해 비대면으로
+          신청합니다(모집 기간에만 가능).
         </div>
       </Card>
 
@@ -311,7 +311,7 @@ export default function FirstJobGuidePage() {
 
         <div className="space-y-2 mb-3">
           {[
-            { label: '청년미래적금', amount: '50만 원', note: '정부기여금 4만 원 추가', color: 'bg-primary-bg text-primary' },
+            { label: '청년미래적금', amount: '50만 원', note: '정부기여금 월 3만 원(일반형) 추가', color: 'bg-primary-bg text-primary' },
             { label: '월세 (또는 전세대출 상환)', amount: '50만 원', note: '월세 지원 받으면 실부담 30만↓', color: 'bg-amber-bg text-amber' },
             { label: '내일채움공제 납입', amount: '12.5만 원', note: '회사 + 정부가 2배 넣어줌', color: 'bg-green-bg text-green' },
             { label: '생활비 (식비·통신·여가)', amount: '100만 원', note: 'K-패스로 교통비 절약 가능', color: 'bg-surface border border-line2 text-text' },
@@ -347,7 +347,7 @@ export default function FirstJobGuidePage() {
             {[
               { title: '중소기업 소득세 감면 신청서', desc: '미리 제출하면 매달 원천징수부터 줄어듭니다. 늦으면 연말정산에서 한 번에 환급.' },
               { title: '월세 세액공제', desc: '월세 계약서 + 이체 내역만 있으면 됩니다. 연 750만 원 한도로 15~17% 세액공제.' },
-              { title: '청년미래적금 소득공제', desc: '납입금액의 40%까지 공제됩니다. 50만 원 납입 시 연간 240만 원 공제 효과.' },
+              { title: '청년미래적금 이자소득 비과세', desc: '만기까지 받는 이자에 세금이 붙지 않습니다. 일반 과세 상품과 비교하면 이자소득세·지방소득세 15.4%만큼 차이가 납니다.' },
               { title: '대중교통·신용카드 공제', desc: 'K-패스 이용 내역도 대중교통 공제로 잡힙니다. 총급여 25% 초과분부터 적용.' },
             ].map((item, i) => (
               <div key={i} className="flex gap-2">
@@ -443,10 +443,11 @@ export default function FirstJobGuidePage() {
       <div className="bg-green-bg rounded-[var(--radius)] p-4 mb-3">
         <p className="text-[12px] font-bold text-green mb-2">작성자 경험담</p>
         <p className="text-[12px] text-text leading-relaxed">
-          저는 취업하고 나서 도약계좌에서 미래적금으로 갈아탔는데, 당시에는 갈아타기가 가능했습니다.
-          월 기여금이 2.5만 원에서 4만 원으로 올랐고, 5년 계산해보니 90만 원 차이였습니다.
-          다만 <strong>갈아타기는 2026년 8월 6일부로 종료</strong>되어 지금은 더 이상 불가능합니다.
-          지금 도약계좌를 쓰고 있다면 갈아타기 대신 도약계좌를 유지하거나, 별도로 미래적금에 새로 가입하는 방식을 선택해야 합니다.
+          저는 도약계좌를 3년 유지한 뒤 청년미래적금으로 갈아탔습니다. 갈아탈 때는 도약계좌
+          기여금(월 2~3만 원)을 그대로 인정받았고, 특별중도해지라 환수되지 않았습니다.
+          갈아타기는 2026년 2차 모집에서도 허용됐지만, 지금은 신청 기간이 아니고 3차 모집이
+          2027년 1분기로 예고된 상태입니다. 도약계좌는 신규 가입이 끝났으니, 지금 시작한다면
+          미래적금 모집 공고를 기다리는 편이 낫습니다.
           소득세 감면은 첫 달에 신청서 냈더니 그달부터 원천징수액이 확 줄어서 월급이
           더 들어온 것처럼 느껴졌고요. 내일채움공제는 입사 4개월 차에 신청했는데
           &ldquo;왜 이걸 이제야 알았지&rdquo; 싶었습니다.
@@ -463,7 +464,7 @@ export default function FirstJobGuidePage() {
           <span className="text-[13px] font-bold text-text">
             청년도약계좌 vs 청년미래적금, 뭐가 더 유리할까?
           </span>
-          <p className="text-[11px] text-muted mt-0.5">갈아탄 실제 경험과 수익률 비교</p>
+          <p className="text-[11px] text-muted mt-0.5">3년 만기·기여금 6~12%, 갈아탈지 판단하는 계산</p>
         </Link>
         <Link
           href="/guide/housing"
@@ -489,7 +490,7 @@ export default function FirstJobGuidePage() {
 
       {/* 면책 */}
       <div className="mt-4 p-3 bg-green-bg rounded-xl text-[11px] text-muted leading-relaxed">
-        본 내용은 2026년 8월 기준 공개된 정책 정보를 바탕으로 작성되었습니다.
+        본 내용은 2026년 12월 4일 기준 공개된 정책 정보를 바탕으로 작성되었습니다.
         정책 조건은 연도별로 변경될 수 있으니 신청 전 공식 사이트(youthcenter.go.kr, work.go.kr)에서
         최신 내용을 반드시 확인하세요.
         <br />
