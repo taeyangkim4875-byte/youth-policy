@@ -417,7 +417,8 @@ function ResultView({
             지금 조건으로 받을 수 있는 지원 <span className="text-primary">{result.cashItems.length}건</span>
           </h3>
           <p className="mt-0.5 text-[10.5px] text-muted">
-            금액이 큰 순서입니다. 카드를 누르면 자격 요건과 신청 방법을 볼 수 있습니다.
+            금액이 큰 순서입니다. 금액이 공고별로 다른 제도는 합계에서 뺐습니다. 가이드 링크에서 자격
+            요건과 신청 방법을 확인하세요.
           </p>
           <div className="mt-2 space-y-2">
             {result.cashItems.map((m) => (

@@ -387,7 +387,7 @@ const CATALOG: CatalogEntry[] = [
       '면접을 볼 때마다 5만 원씩, 최대 10회까지 지역화폐로 지급합니다. 합격·불합격과 상관없이 면접 확인서만 있으면 됩니다.',
     tip: '면접 확인서를 그때그때 받아 두세요. 경기도 일자리 포털에서 온라인 신청합니다.',
     guide: { href: '/guide/gyeonggi', label: '경기도 청년 정책 조합' },
-    official: { label: '경기도 일자리재단', url: 'https://www.gg.go.kr' },
+    official: { label: '경기도', url: 'https://www.gg.go.kr' },
     fits: (a) => a.region === 'gyeonggi' && a.status === 'jobseeker' && inAge(a.age, 19, 34),
     reason: () => '경기에서 취업 준비 중이에요',
     incomeDependent: false,
