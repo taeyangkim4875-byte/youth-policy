@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { deriveOrgName, deriveRegions } from '@/lib/regionOrg';
 
 // Vercel Hobby 플랜의 함수 실행 상한(초). 이 값 안에서 끝나도록 시간 예산을 둔다.
 export const maxDuration = 60;
@@ -188,38 +189,9 @@ function parseApplyDates(aplyYmd: string): { start: string | null; end: string |
   };
 }
 
-// 지역 추출 (기관명에서)
-function extractRegions(raw: YouthPolicyRaw): string[] {
-  const instName = raw.rgtrHghrkInstCdNm || raw.sprvsnInstCdNm || '';
-  const regions: string[] = [];
-
-  const REGION_MAP: Record<string, string> = {
-    '서울': '서울특별시', '부산': '부산광역시', '대구': '대구광역시',
-    '인천': '인천광역시', '광주': '광주광역시', '대전': '대전광역시',
-    '울산': '울산광역시', '세종': '세종특별자치시', '경기': '경기도',
-    '강원': '강원특별자치도', '충북': '충청북도', '충남': '충청남도',
-    '전북': '전북특별자치도', '전남': '전라남도', '경북': '경상북도',
-    '경남': '경상남도', '제주': '제주특별자치도',
-    '전남광주': '전남광주통합특별시',
-  };
-
-  for (const [key, value] of Object.entries(REGION_MAP)) {
-    if (instName.includes(key)) {
-      regions.push(value);
-      break;
-    }
-  }
-
-  // 중앙부처 등은 전국
-  if (regions.length === 0) {
-    const centralOrgs = ['고용노동부', '중소벤처기업부', '국토교통부', '금융위원회', '서민금융진흥원', '한국장학재단'];
-    if (centralOrgs.some((o) => instName.includes(o))) {
-      regions.push('전국');
-    }
-  }
-
-  return regions.length > 0 ? regions : ['전국'];
-}
+// 지역·운영기관명은 src/lib/regionOrg.ts에서 기관명과 zipCd를 함께 보고 정한다.
+// (기관명에 '광주'가 있으면 광주광역시로, '충북' 같은 약칭이 없으면 전국으로
+//  떨어뜨리던 이전 규칙을 없앴다.)
 
 function buildRawEligibility(raw: YouthPolicyRaw): string | null {
   return (
@@ -496,6 +468,7 @@ export async function GET(request: Request) {
         const dates = parseApplyDates(raw.aplyYmd);
         const minAge = raw.sprtTrgtAgeLmtYn === 'Y' ? parseInt(raw.sprtTrgtMinAge) || null : null;
         const maxAge = raw.sprtTrgtAgeLmtYn === 'Y' ? parseInt(raw.sprtTrgtMaxAge) || null : null;
+        const regions = deriveRegions(raw);
 
         batch.push({
           api_id: raw.plcyNo,
@@ -505,7 +478,7 @@ export async function GET(request: Request) {
           subcategory: fields?.subcategory || raw.mclsfNm || null,
           min_age: minAge,
           max_age: maxAge,
-          regions: extractRegions(raw),
+          regions,
           income_pct: fields?.income_pct ?? null,
           employment: fields?.employment ?? [],
           housing_req: fields?.housing_req ?? null,
@@ -516,7 +489,7 @@ export async function GET(request: Request) {
           apply_start: dates.start,
           apply_end: dates.end,
           apply_url: raw.aplyUrlAddr || raw.refUrlAddr1 || null,
-          org_name: raw.operInstCdNm || raw.sprvsnInstCdNm || null,
+          org_name: deriveOrgName(raw, regions),
           status: 'active' as const,
           needs_review: fields?.needs_review ?? true,
           raw_eligibility: buildRawEligibility(raw),

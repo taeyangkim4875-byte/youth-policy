@@ -59,11 +59,12 @@ const SITUATIONS: Situation[] = [
 ];
 
 const SIDO_NAMES = [
-  '서울', '부산', '대구', '인천', '광주', '대전', '울산', '세종',
-  '경기', '강원', '충북', '충남', '전북', '전남', '경북', '경남', '제주',
+  '서울', '부산', '대구', '인천', '대전', '울산', '세종',
+  '경기', '강원', '충북', '충남', '전북', '전남광주', '경북', '경남', '제주',
 ];
 
 function sidoShort(sido: string): string {
+  if (sido.includes('전남광주')) return '전남광주';
   return sido.replace(/특별시|광역시|특별자치시|특별자치도|도$/g, '').slice(0, 2);
 }
 

@@ -49,7 +49,7 @@ export const REGION_OPTIONS: Option<Region>[] = [
   { value: 'gyeonggi', label: '경기', sub: '경기도 사업' },
   { value: 'incheon', label: '인천', sub: '인천시 사업' },
   { value: 'busan', label: '부산·울산·경남', sub: '부산시 사업' },
-  { value: 'other', label: '그 외 지역', sub: '대전·대구·광주·강원·충청·전라·경북·제주' },
+  { value: 'other', label: '그 외 지역', sub: '대전·대구·전남광주·강원·충청·경북·제주' },
 ];
 
 export const STATUS_OPTIONS: Option<Status>[] = [

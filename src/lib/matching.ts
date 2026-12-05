@@ -46,7 +46,9 @@ function matchesRegion(
   if (regions.includes('전국')) return 'national';
 
   // 시도 매칭
-  const sidoShort = sido.replace(/특별시|광역시|특별자치시|특별자치도|도$/g, '').slice(0, 2);
+  const sidoShort = sido.includes('전남광주')
+    ? '전남광주'
+    : sido.replace(/특별시|광역시|특별자치시|특별자치도|도$/g, '').slice(0, 2);
   const sidoMatched = regions.some(r => {
     if (r === sido) return true;
     if (r.startsWith(sidoShort)) return true;
