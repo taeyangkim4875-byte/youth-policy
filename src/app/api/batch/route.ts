@@ -7,7 +7,10 @@ export const maxDuration = 60;
 
 const YOUTH_API_URL = 'https://www.youthcenter.go.kr/go/ythip/getPlcy';
 const API_PAGE_SIZE = 100;
-const MAX_API_PAGES = 30; // 3,000건 상한
+// 온통청년 API 전체 목록은 약 4,000건(40페이지)이다. 상한이 3,000건이면 목록 끝
+// (100건 미만 페이지)에 닿지 못해 fetchComplete가 항상 false가 되고, API에서 사라진
+// 정책을 closed로 정리하는 로직이 한 번도 돌지 않는다. 45페이지(4,500건)를 상한으로 둔다.
+const MAX_API_PAGES = 45; // 4,500건 상한
 const FETCH_CONCURRENCY = 5; // API 페이지 병렬 요청 수
 const UPSERT_BATCH_SIZE = 100;
 // 응답·정리 작업까지 마칠 수 있도록 실행 상한(60초)에서 약 10초를 남긴다.
@@ -406,8 +409,20 @@ export async function GET(request: Request) {
       if (fetchFailed || apiEndPage !== null) break;
     }
 
+    const fetchedApiIds = new Set(allPolicies.map((p) => p.plcyNo));
+
     // 1페이지부터 끝까지 빈틈없이 받아온 경우에만 전체 목록 확보로 본다.
-    fetchComplete = startPage === 1 && !fetchFailed && apiEndPage !== null;
+    // 목록 끝을 지났다는 신호(100건 미만 페이지)만 믿으면, 중간 페이지가 일시적으로
+    // 빈 응답을 줄 때 나머지를 건너뛰고도 '전체'로 착각한다. 그 상태로 정리를 돌리면
+    // 멀쩡한 정책 수천 건을 마감 처리하므로, API가 알려준 전체 건수만큼 실제로 모였는지도 본다.
+    const coversTotalCount = totalCount === 0 || fetchedApiIds.size >= totalCount;
+    if (apiEndPage !== null && !coversTotalCount) {
+      console.warn(
+        `Youth API list incomplete: fetched ${fetchedApiIds.size} of totalCount ${totalCount}`
+      );
+    }
+    fetchComplete =
+      startPage === 1 && !fetchFailed && apiEndPage !== null && coversTotalCount;
 
     if (fetchFailed && allPolicies.length === 0) {
       return NextResponse.json(
@@ -525,7 +540,6 @@ export async function GET(request: Request) {
     // 이번에 가져오지 않은 정책을 전부 마감 처리하는 사고가 난다.
     let orphanedCount = 0;
     if (fetchComplete && allPolicies.length > 0) {
-      const fetchedApiIds = new Set(allPolicies.map((p) => p.plcyNo));
       const activeRows: { id: string; api_id: string }[] = [];
 
       for (let from = 0; ; from += 1000) {
