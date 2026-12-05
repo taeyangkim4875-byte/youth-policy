@@ -155,7 +155,7 @@ export default function PolicyList({ policies }: { policies: Policy[] }) {
           >
             {REGIONS.map((r) => (
               <option key={r} value={r}>
-                {r === '전체' ? '전국' : REGION_SHORT[r] || r}
+                {r === '전체' ? '전체 지역' : REGION_SHORT[r] || r}
               </option>
             ))}
           </select>
