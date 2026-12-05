@@ -90,13 +90,17 @@ function cleanSummary(raw: string | null | undefined): string | null {
   }
 
   s = s.replace(/[,;:·]$/, '').trim();
+  // 잘린 괄호가 남으면 그 앞까지만 쓴다.
+  if ((s.match(/\(/g)?.length ?? 0) !== (s.match(/\)/g)?.length ?? 0)) {
+    s = s.replace(/\([^()]*$/, '').replace(/[,;:·]$/, '').trim();
+  }
 
   if (s.length < 10 || s.length > 60) return null;
   // 공고 원문에 섞여 들어온 깨진 엔티티·표 기호, 연도 표기는 버린다.
   if (/[<>{}|\\]|u00|u0026|\('\d|\('\d|’\d{2}\./.test(s)) return null;
   // 조사 없이 끊긴 어미·연결형은 문장으로 만들 수 없다.
   if (/(및|등|위한|통해|대한|관한|따른|의|와|과|로|서)$/.test(s)) return null;
-  if (/(고|며|여|져|지만|면서|라고|다고)$/.test(s)) return null;
+  if (/(하고|되고|이고|돕고|주고|받고|있고|없고|두고|보고|만들고|챙기고|며|여|져|지만|면서|라고|다고)$/.test(s)) return null;
   return s;
 }
 
@@ -219,7 +223,8 @@ export function policyDescription(p: Policy, now: Date = new Date()): string {
 
   if (text.length > 130) text = `${first} ${timing}`;
   if (text.length > 130) {
-    const shortName = name.length > 45 ? `${name.slice(0, 45).replace(/\s+\S*$/, '')}…` : name;
+    const bare = name.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+    const shortName = bare.length > 45 ? `${bare.slice(0, 45).replace(/\s+\S*$/, '')}…` : bare;
     text = `${shortName} ${timing}`;
   }
   if (text.length > 150) text = `${text.slice(0, 149).replace(/[\s,·]+$/, '')}…`;
