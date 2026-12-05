@@ -3,7 +3,7 @@ import Card from '@/components/Card';
 
 export const metadata: Metadata = {
   title: '이용약관',
-  description: '모든 지원금 서비스 이용약관입니다.',
+  description: '모든 지원금을 쓰실 때 적용되는 이용약관이에요. 회원가입 없이 쓰는 서비스라 조항이 짧습니다.',
 };
 
 export default function TermsPage() {

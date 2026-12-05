@@ -4,13 +4,14 @@ import { FaqJsonLd } from '@/components/JsonLd';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: '2026 청년 적금 총정리 — 어떤 순서로 가입해야 할까',
+  title: '2026 청년 적금 — 어떤 순서로 들어야 손해 안 볼까',
   description:
-    '청년미래적금(3년 만기·기여금 6~12%), 청년도약계좌(5년 만기·기여금 3~6%), 청년 주택드림 청약통장을 한 번에 비교. 금융위원회 기준으로 만기 예상 수령액과 가입 우선순위, 지금 신청할 수 있는 상품을 정리했습니다.',
+    '청년미래적금은 모집 기간이 있어서 순서를 놓치면 1년을 기다려야 해요. 월 50만 원을 미래적금·도약계좌·주택드림 청약통장에 어떻게 나눌지 소득별로 계산해봤어요.',
   alternates: { canonical: '/guide/savings-compare' },
   openGraph: {
-    title: '2026 청년 적금 총정리 — 어떤 순서로 가입해야 할까',
-    description: '만기, 기여금, 금리를 금융위원회 기준으로 비교하고 가입 순서를 정리했습니다.',
+    title: '2026 청년 적금 — 어떤 순서로 들어야 손해 안 볼까',
+    description:
+      '청년미래적금은 모집 기간이 있어서 순서를 놓치면 1년을 기다려야 해요. 월 50만 원을 미래적금·도약계좌·주택드림 청약통장에 어떻게 나눌지 소득별로 계산해봤어요.',
     url: 'https://youth.moduncalc.com/guide/savings-compare',
   },
 };

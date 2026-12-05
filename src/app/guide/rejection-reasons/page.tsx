@@ -4,13 +4,13 @@ import { FaqJsonLd } from '@/components/JsonLd';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: '청년 정책 탈락 사유 TOP 5와 대처법 | 신청했는데 왜 떨어졌을까',
+  title: '신청했는데 왜 떨어졌을까 — 탈락 사유 TOP 5',
   description:
-    '청년 정책을 신청했는데 탈락했다면? 소득 기준 초과, 거주지 요건, 서류 유효기간 만료 등 실제로 많은 청년이 탈락하는 이유 5가지와 각각의 대처법을 정리했습니다.',
+    '소득은 세전 기준이라 생각보다 높게 잡히고, 전입신고를 미루면 거주 요건에서 걸려요. 실제로 많이 떨어지는 이유 5가지와 다음엔 통과하는 법.',
   openGraph: {
-    title: '청년 정책 탈락 사유 TOP 5와 대처법',
+    title: '신청했는데 왜 떨어졌을까 — 탈락 사유 TOP 5',
     description:
-      '소득 기준 착각, 전입신고 누락, 만 나이 혼동, 서류 유효기간 만료, 중복 수혜 제한. 탈락 이유와 다음엔 통과하는 법.',
+      '소득은 세전 기준이라 생각보다 높게 잡히고, 전입신고를 미루면 거주 요건에서 걸려요. 실제로 많이 떨어지는 이유 5가지와 다음엔 통과하는 법.',
     url: 'https://youth.moduncalc.com/guide/rejection-reasons',
   },
 };

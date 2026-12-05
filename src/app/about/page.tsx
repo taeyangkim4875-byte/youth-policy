@@ -2,8 +2,15 @@ import type { Metadata } from 'next';
 import Card from '@/components/Card';
 
 export const metadata: Metadata = {
-  title: '서비스 소개',
-  description: '모든 지원금(청년 지원금·정책 매칭) 서비스를 만든 이유와 운영자 소개입니다.',
+  title: '왜 만들었나 — 모든 지원금 소개',
+  description:
+    '월세 지원을 받고 나서 왜 진작 몰랐지 싶었던 경험에서 시작했어요. 정책 숫자는 공식 공고를 먼저 보고, 기준이 바뀌면 바로 고쳐 둬요.',
+  openGraph: {
+    title: '왜 만들었나 — 모든 지원금 소개',
+    description:
+      '월세 지원을 받고 나서 왜 진작 몰랐지 싶었던 경험에서 시작했어요. 정책 숫자는 공식 공고를 먼저 보고, 기준이 바뀌면 바로 고쳐 둬요.',
+    url: 'https://youth.moduncalc.com/about',
+  },
 };
 
 export default function AboutPage() {

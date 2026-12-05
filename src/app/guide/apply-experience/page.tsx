@@ -4,9 +4,15 @@ import { FaqJsonLd } from '@/components/JsonLd';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: '청년정책 5개 직접 신청해본 후기 | 실수령액·난이도 솔직 정리',
+  title: '5개 직접 신청해봤습니다 — 실수령액·난이도 솔직 후기',
   description:
-    '서울시 청년월세 특별지원, 이사비 지원, 청년도약계좌, 청년미래적금, K-패스까지 5개 청년정책을 직접 신청해봤습니다. 소요 시간, 난이도, 실수령액을 솔직하게 정리했습니다.',
+    '월세 200만 원, 이사비 20만 원, 적금 기여금까지 실제로 들어온 금액과 걸린 시간. 어디가 제일 쉬웠고 어디서 헤맸는지 솔직하게 적었어요.',
+  openGraph: {
+    title: '5개 직접 신청해봤습니다 — 실수령액·난이도 후기',
+    description:
+      '월세 200만 원, 이사비 20만 원, 적금 기여금까지 실제로 들어온 금액과 걸린 시간. 어디가 제일 쉬웠고 어디서 헤맸는지 솔직하게 적었어요.',
+    url: 'https://youth.moduncalc.com/guide/apply-experience',
+  },
 };
 
 const faqs = [

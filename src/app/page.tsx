@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import MatchingForm from '@/components/MatchingForm';
 import QuickMatch from '@/components/QuickMatch';
 import SupportDiagnosis from '@/components/SupportDiagnosis';
@@ -9,6 +10,25 @@ import Link from 'next/link';
 
 // 배치가 하루 한 번 갱신되므로 1시간마다 ISR로 다시 만든다.
 export const revalidate = 3600;
+
+export const metadata: Metadata = {
+  title: { absolute: '청년 지원금, 나는 뭐 받을 수 있을까? | 모든 지원금' },
+  description:
+    '월 20만 원 월세 지원부터 월 50만 원 구직촉진수당, 3년 만기 청년미래적금까지. 5문항 1분 진단으로 내 조건에 맞는 2026년 청년 지원금 조합을 먼저 뽑아보세요.',
+  alternates: { canonical: '/' },
+  openGraph: {
+    title: '청년 지원금, 나는 뭐 받을 수 있을까?',
+    description:
+      '월 20만 원 월세 지원부터 월 50만 원 구직촉진수당, 3년 만기 청년미래적금까지. 5문항 1분 진단으로 내 조건에 맞는 2026년 청년 지원금 조합을 먼저 뽑아보세요.',
+    url: 'https://youth.moduncalc.com',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: '청년 지원금, 나는 뭐 받을 수 있을까?',
+    description:
+      '월 20만 원 월세 지원부터 월 50만 원 구직촉진수당, 3년 만기 청년미래적금까지. 1분 진단으로 내 조건에 맞는 지원금만 추려 드려요.',
+  },
+};
 
 /**
  * 홈에서 바로 보여 주는 FAQ.

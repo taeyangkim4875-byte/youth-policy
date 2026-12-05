@@ -5,8 +5,13 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: '문의',
   description:
-    '모든 지원금 서비스에 대한 문의, 정책 정보 오류 제보, 기능 제안 안내입니다. 운영자 김태양이 직접 확인하고 답변드립니다.',
-  alternates: { canonical: 'https://youth.moduncalc.com/contact' },
+    '정책 정보가 틀렸다거나, 이 기능이 있으면 좋겠다 싶으시면 메일 주세요. 운영자 김태양이 직접 읽고 2~3일 안에 답장드려요.',
+  openGraph: {
+    title: '문의 — 모든 지원금',
+    description:
+      '정책 정보가 틀렸다거나, 이 기능이 있으면 좋겠다 싶으시면 메일 주세요. 운영자 김태양이 직접 읽고 2~3일 안에 답장드려요.',
+    url: 'https://youth.moduncalc.com/contact',
+  },
 };
 
 export default function ContactPage() {

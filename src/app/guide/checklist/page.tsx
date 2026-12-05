@@ -4,12 +4,13 @@ import { FaqJsonLd } from '@/components/JsonLd';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: '청년 정책 신청 전 체크리스트 — 서류 한 번에 준비하는 법',
+  title: '주민센터 세 번 간 뒤에 만든 신청 서류 체크리스트',
   description:
-    '주민등록등본, 소득증명서, 통장 사본 등 청년 정책 신청에 필요한 공통 서류와 정책별 추가 서류를 정리했습니다. 주민센터 3번 다녀온 경험을 바탕으로 한 번에 준비하는 실전 체크리스트.',
+    '등본·소득증명·신분증·통장 사본, 이 네 가지가 미리 있으면 대부분 바로 신청돼요. 정부24와 홈택스에서 5분이면 나오는 발급 순서까지 한 장에.',
   openGraph: {
-    title: '청년 정책 신청 전 체크리스트',
-    description: '주민센터 3번 다녀온 경험에서 정리한, 청년 정책 서류 한 번에 준비하는 방법',
+    title: '주민센터 세 번 간 뒤에 만든 서류 체크리스트',
+    description:
+      '등본·소득증명·신분증·통장 사본, 이 네 가지가 미리 있으면 대부분 바로 신청돼요. 정부24와 홈택스에서 5분이면 나오는 발급 순서까지 한 장에.',
     url: 'https://youth.moduncalc.com/guide/checklist',
   },
 };

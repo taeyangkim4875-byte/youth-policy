@@ -3,7 +3,7 @@ import Card from '@/components/Card';
 
 export const metadata: Metadata = {
   title: '면책조항',
-  description: '모든 지원금 서비스의 정보 정확성 및 책임 한계에 관한 안내입니다.',
+  description: '정책 정보는 공고를 옮겨 적은 것이라 바뀔 수 있어요. 어디까지 책임지고 어디부터 원문을 봐야 하는지 밝혀 둡니다.',
 };
 
 export default function DisclaimerPage() {

@@ -4,9 +4,15 @@ import { FaqJsonLd } from '@/components/JsonLd';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: '청년정책 용어 사전 — 중위소득, 무주택자, 기준 중위소득 쉽게 이해하기',
+  title: '중위소득 150%가 얼마길래 — 청년정책 용어 사전',
   description:
-    '청년정책 신청할 때 헷갈리는 용어들을 쉽게 풀어드립니다. 중위소득 150%가 얼마인지, 무주택자 기준은 뭔지, 1인 가구 소득 기준까지.',
+    '2026년 1인 가구 중위소득 100%는 월 256만 원, 150%는 385만 원. 무주택자·전입신고·확정일자처럼 자격 판단을 막는 말부터 쉽게 풀었어요.',
+  openGraph: {
+    title: '중위소득 150%가 얼마길래 — 용어 사전',
+    description:
+      '2026년 1인 가구 중위소득 100%는 월 256만 원, 150%는 385만 원. 무주택자·전입신고·확정일자처럼 자격 판단을 막는 말부터 쉽게 풀었어요.',
+    url: 'https://youth.moduncalc.com/guide/terms',
+  },
 };
 
 const TERMS = [

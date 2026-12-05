@@ -10,10 +10,16 @@ import Card from '@/components/Card';
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: '전체 정책 목록 — 청년 지원금 한눈에 보기',
+  title: '청년 지원금 전체 목록 — 지금 신청되는 것만',
   description:
-    '주거, 취업, 금융, 교육, 복지 등 분야별 청년 지원정책을 한눈에 확인하세요. 온통청년 공공데이터를 매일 새벽에 갱신해 보여 드립니다.',
+    '같은 이름의 사업이 지역마다 따로 있어서, 카드에 붙은 지역부터 보면 헷갈리지 않아요. 마감이 급한 것만 보고 싶으면 마감 임박 목록으로 넘어가면 돼요.',
   alternates: { canonical: '/policies' },
+  openGraph: {
+    title: '청년 지원금 전체 목록 — 지금 신청되는 것만',
+    description:
+      '같은 이름의 사업이 지역마다 따로 있어서, 카드에 붙은 지역부터 보면 헷갈리지 않아요. 마감이 급한 것만 보고 싶으면 마감 임박 목록으로 넘어가면 돼요.',
+    url: 'https://youth.moduncalc.com/policies',
+  },
 };
 
 /** 실시간 목록이 비어 있을 때 보여 줄 대표 가이드. 빈 목록 화면을 그대로 두지 않는다. */

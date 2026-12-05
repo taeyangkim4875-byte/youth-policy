@@ -4,13 +4,13 @@ import { ArticleJsonLd, FaqJsonLd } from '@/components/JsonLd';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: '자취 처음 시작하는 청년을 위한 정책 총정리',
+  title: '자취 첫날, 전입신고 다음에 뭐 해야 할까',
   description:
-    '전입신고부터 월세 지원, 이사비, K-패스, 청년 전세대출까지. 자취 첫날 바로 써먹을 수 있는 청년정책 신청 순서와 실제 경험을 정리했습니다.',
+    '이사하고 14일 안에 전입신고와 확정일자, 그다음 월세 지원과 이사비 신청. 이 순서를 몰라 이사비를 한 달 놓쳤던 경험까지 같이 담았어요.',
   openGraph: {
-    title: '자취 처음 시작하는 청년을 위한 정책 총정리',
+    title: '자취 첫날, 전입신고 다음에 뭐 해야 할까',
     description:
-      '전입신고 후 2주 안에 해야 할 것, 월세 지원 200만 원 받은 방법, 이사비 20만 원까지. 자취 초보를 위한 정책 신청 가이드.',
+      '이사하고 14일 안에 전입신고와 확정일자, 그다음 월세 지원과 이사비 신청. 이 순서를 몰라 이사비를 한 달 놓쳤던 경험까지 같이 담았어요.',
     url: 'https://youth.moduncalc.com/guide/first-independence',
   },
 };
@@ -20,7 +20,7 @@ export default function FirstIndependencePage() {
     <>
       <ArticleJsonLd
         title="자취 처음 시작하는 청년을 위한 정책 총정리"
-        description="전입신고부터 월세 지원, 이사비, K-패스, 청년 전세대출까지. 자취 첫날 바로 써먹을 수 있는 청년정책 신청 순서와 실제 경험을 정리했습니다."
+        description="이사하고 14일 안에 전입신고와 확정일자, 그다음 월세 지원과 이사비 신청. 이 순서를 몰라 이사비를 한 달 놓쳤던 경험까지 같이 담았어요."
         url="https://youth.moduncalc.com/guide/first-independence"
         datePublished="2026-08-13"
         dateModified="2026-08-13"

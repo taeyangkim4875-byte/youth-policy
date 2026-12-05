@@ -8,11 +8,11 @@ import Script from "next/script";
 
 export const metadata: Metadata = {
   title: {
-    default: "모든 지원금 - 나에게 맞는 청년 지원금·정책 찾기",
+    default: "모든 지원금 — 나에게 맞는 청년 지원금 찾기",
     template: "%s | 모든 지원금",
   },
   description:
-    "출생연도, 거주 지역, 취업 상태만 입력하면 신청 가능한 청년 지원금과 청년정책을 바로 매칭해드립니다. 주거, 취업, 금융, 교육 등 정부·지자체 청년지원금을 한눈에 확인하세요.",
+    "청년 지원금은 중앙정부와 지자체가 따로 운영해서, 자격이 되는데도 모르고 지나치는 경우가 많아요. 생년·사는 곳·취업 상태만 넣으면 1분 만에 내 조건에 맞는 2026년 지원금만 추려 드려요.",
   keywords:
     "모든 지원금, 청년정책, 청년지원금, 지원금 매칭, 청년지원, 청년주거, 월세지원, 청년도약계좌, 청년미래적금, 정부지원금",
   metadataBase: new URL("https://youth.moduncalc.com"),
@@ -20,16 +20,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ko_KR",
     siteName: "모든 지원금",
-    title: "모든 지원금 - 나에게 맞는 청년 지원금·정책 찾기",
+    title: "모든 지원금 — 나에게 맞는 청년 지원금 찾기",
     description:
-      "출생연도, 거주 지역, 취업 상태만 입력하면 신청 가능한 청년 지원금과 청년정책을 바로 매칭해드립니다.",
+      "청년 지원금은 중앙정부와 지자체가 따로 운영해서, 자격이 되는데도 모르고 지나치는 경우가 많아요. 생년·사는 곳·취업 상태만 넣으면 1분 만에 내 조건에 맞는 2026년 지원금만 추려 드려요.",
     url: "https://youth.moduncalc.com",
   },
+  // 페이지별 설명은 각 페이지 metadata 의 openGraph 를 따르도록 제목·설명은 두지 않는다.
   twitter: {
     card: "summary_large_image",
-    title: "모든 지원금 - 나에게 맞는 청년 지원금·정책 찾기",
-    description:
-      "출생연도, 거주 지역, 취업 상태만 입력하면 신청 가능한 청년 지원금과 청년정책을 바로 매칭해드립니다.",
   },
   robots: { index: true, follow: true },
   icons: { icon: "/favicon.svg" },

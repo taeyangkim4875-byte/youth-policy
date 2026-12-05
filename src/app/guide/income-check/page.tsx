@@ -4,9 +4,15 @@ import { FaqJsonLd } from '@/components/JsonLd';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: '내 중위소득 몇 %인지 확인하는 법 — 2026년 기준 가구원수별 표 포함',
+  title: '내 소득, 중위소득 몇 %일까 — 1분이면 계산 끝',
   description:
-    '내 소득이 중위소득 몇 %인지 1분 안에 확인하는 방법. 2026년 가구원수별 중위소득표, 건강보험료·홈택스·급여명세서로 확인하는 법, 실전 계산 예시까지 정리했습니다.',
+    '건강보험료 고지서 한 장이면 1분 만에 끝나요. 2026년 가구원수별 표와 세전·세후 헷갈리는 부분, 부모님 소득 합산 여부까지 예시로 계산해봤어요.',
+  openGraph: {
+    title: '내 소득, 중위소득 몇 %일까 — 1분이면 계산 끝',
+    description:
+      '건강보험료 고지서 한 장이면 1분 만에 끝나요. 2026년 가구원수별 표와 세전·세후 헷갈리는 부분, 부모님 소득 합산 여부까지 예시로 계산해봤어요.',
+    url: 'https://youth.moduncalc.com/guide/income-check',
+  },
 };
 
 const FAQ_ITEMS = [

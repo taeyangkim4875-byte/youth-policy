@@ -10,6 +10,7 @@ import { fetchSimilarPolicies, getSupabase } from '@/lib/supabase';
 import type { Policy } from '@/lib/types';
 import { policyNextSteps } from '@/lib/nextSteps';
 import { faq, policyQuality, serverNow } from '@/lib/editorial';
+import { policyDescription } from '@/lib/policyDescription';
 
 /** generateMetadata 와 본문이 같은 정책을 두 번 조회하지 않도록 요청 단위로 캐시한다. */
 const getPolicy = cache(async (id: string): Promise<Policy | null> => {
@@ -36,11 +37,7 @@ export async function generateMetadata({
   if (!p) return { title: '정책을 찾을 수 없습니다', robots: { index: false, follow: true } };
 
   const quality = policyQuality(p);
-  const summary = (p.summary ?? '').trim();
-  const description =
-    summary.length >= 60
-      ? summary
-      : `${p.name}의 지원 대상·지원 내용·신청 방법을 2026년 기준으로 정리했습니다. ${summary}`.trim();
+  const description = policyDescription(p, new Date(serverNow()));
 
   return {
     title: p.name,
@@ -54,6 +51,11 @@ export async function generateMetadata({
       title: p.name,
       description,
       url: `https://youth.moduncalc.com/policy/${id}`,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: p.name,
+      description,
     },
   };
 }

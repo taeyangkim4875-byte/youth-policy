@@ -4,13 +4,14 @@ import { FaqJsonLd } from '@/components/JsonLd';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: '2026 청년 지원금 중복 수혜 기준표 — 같이 받아도 되는 조합',
+  title: '같이 받아도 될까? — 2026 중복 수혜 기준표',
   description:
-    '국민취업지원제도와 실업급여, 청년도약계좌와 청년미래적금, 월세 지원과 전세대출까지. 2026년 기준으로 청년 지원금을 동시에 받아도 되는지 조합별로 정리했습니다. 환수되는 경우와 신청 전 확인 순서도 함께 담았습니다.',
+    '월세 지원과 전세임대는 같이 못 받고, 월세와 이사비는 돼요. 구직촉진수당·실업급여, 도약계좌·미래적금까지 조합별로 O/X를 정리했어요.',
   alternates: { canonical: '/guide/overlap' },
   openGraph: {
-    title: '2026 청년 지원금 중복 수혜 기준표',
-    description: '같이 받아도 되는 조합, 하나만 골라야 하는 조합을 한 표로 정리했습니다.',
+    title: '같이 받아도 될까? — 2026 중복 수혜 기준표',
+    description:
+      '월세 지원과 전세임대는 같이 못 받고, 월세와 이사비는 돼요. 구직촉진수당·실업급여, 도약계좌·미래적금까지 조합별로 O/X를 정리했어요.',
     url: 'https://youth.moduncalc.com/guide/overlap',
   },
 };

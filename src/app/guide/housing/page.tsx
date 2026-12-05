@@ -4,12 +4,13 @@ import { ArticleJsonLd, FaqJsonLd } from '@/components/JsonLd';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: '청년 주거정책, 직접 받아본 후기와 신청 팁',
+  title: '월세 20만 원, 10개월 받아본 후기 — 신청부터 통과까지',
   description:
-    '서울시 월세 지원 200만 원, 이사비 20만 원을 직접 수령한 경험담과 신청 팁을 공유합니다. 청년 전세임대, 행복주택, 월세지원 자격요건과 신청 방법을 정리했습니다.',
+    '학원 다니며 취준하던 때 관악구에서 월 20만 원씩 10개월, 200만 원 받았어요. 자격 요건부터 주민센터 신청 순서, 이사비 최대 40만 원까지 실제 경험대로 적었어요.',
   openGraph: {
-    title: '청년 주거정책, 직접 받아본 후기와 신청 팁',
-    description: '월세 지원 200만 원, 이사비 20만 원 실제 수령 경험담',
+    title: '월세 20만 원, 10개월 받아본 후기',
+    description:
+      '학원 다니며 취준하던 때 관악구에서 월 20만 원씩 10개월, 200만 원 받았어요. 자격 요건부터 주민센터 신청 순서, 이사비 최대 40만 원까지 실제 경험대로 적었어요.',
     url: 'https://youth.moduncalc.com/guide/housing',
   },
 };
@@ -19,7 +20,7 @@ export default function HousingGuidePage() {
     <>
       <ArticleJsonLd
         title="청년 주거정책, 직접 받아본 후기와 신청 팁"
-        description="서울시 월세 지원 200만 원, 이사비 20만 원을 직접 수령한 경험담"
+        description="학원 다니며 취준하던 때 관악구에서 월 20만 원씩 10개월, 200만 원 받았어요. 자격 요건부터 주민센터 신청 순서, 이사비 최대 40만 원까지 실제 경험대로 적었어요."
         url="https://youth.moduncalc.com/guide/housing"
         datePublished="2026-08-05"
         dateModified="2026-08-05"

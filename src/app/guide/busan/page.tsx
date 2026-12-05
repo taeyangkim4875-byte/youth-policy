@@ -4,9 +4,15 @@ import { FaqJsonLd } from '@/components/JsonLd';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: '부산 청년 정책 조합 가이드 — 연 최대 약 570만 원 챙기는 법',
+  title: '부산 청년이면 연 최대 570만 원 — 서울보다 실속 있는 조합',
   description:
-    '부산 거주 청년이 동시에 받을 수 있는 정책 조합을 정리했습니다. 월세 지원, 창업지원금, 면접교통비, 역량강화, 청년미래적금, 행복주택까지 실제로 신청 가능한 것만 모았습니다.',
+    '월세 120만 원에 면접교통비, 창업지원금 300만 원까지. 부산은 월세가 서울의 절반이라 실생활 부담이 더 줄어요. 부산에서만 되는 정책과 신청 순서.',
+  openGraph: {
+    title: '부산 청년이면 연 최대 570만 원 — 실속 있는 조합',
+    description:
+      '월세 120만 원에 면접교통비, 창업지원금 300만 원까지. 부산은 월세가 서울의 절반이라 실생활 부담이 더 줄어요. 부산에서만 되는 정책과 신청 순서.',
+    url: 'https://youth.moduncalc.com/guide/busan',
+  },
 };
 
 export default function BusanGuidePage() {

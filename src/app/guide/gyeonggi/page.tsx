@@ -4,9 +4,15 @@ import { FaqJsonLd } from '@/components/JsonLd';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: '경기도 청년 정책 조합 가이드 — 연 최대 약 462만 원 받는 법',
+  title: '경기도 청년이면 연 최대 462만 원 — 기본소득부터 월세까지',
   description:
-    '경기도에 사는 청년이라면 기본소득, 면접수당, 교통비, 월세 지원까지 동시에 받을 수 있습니다. 서울과의 비교, 지역화폐 활용 팁, 신청 순서까지 한 번에 정리했습니다.',
+    '24세 경기도 청년 기본소득 연 100만 원, 면접 볼 때마다 5만 원, 월세 20만 원까지. 소득 기준 없이 받는 것부터 챙기는 순서대로 짚었어요.',
+  openGraph: {
+    title: '경기도 청년이면 연 최대 462만 원 — 기본소득부터 월세까지',
+    description:
+      '24세 경기도 청년 기본소득 연 100만 원, 면접 볼 때마다 5만 원, 월세 20만 원까지. 소득 기준 없이 받는 것부터 챙기는 순서대로 짚었어요.',
+    url: 'https://youth.moduncalc.com/guide/gyeonggi',
+  },
 };
 
 export default function GyeonggiGuidePage() {

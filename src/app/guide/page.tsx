@@ -4,13 +4,13 @@ import GuideExplorer from '@/components/GuideExplorer';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: '청년정책 가이드 모음',
+  title: '청년정책 가이드 19편 — 뭐부터 읽어야 할까',
   description:
-    '주거, 금융, 지역별, 상황별 청년정책 가이드를 한곳에서 찾아보세요. 신청 팁, 서류 준비, 정책 비교까지 실전 정보를 정리했습니다.',
+    '월세 200만 원 받아본 후기부터 전세대출 3종 비교, 탈락 사유 TOP 5까지. 처음이면 기초 지식 → 주거 → 금융 → 신청 실전 순서로 읽으면 서류 준비까지 한 번에 끝나요.',
   openGraph: {
-    title: '청년정책 가이드 모음',
+    title: '청년정책 가이드 19편 — 뭐부터 읽어야 할까',
     description:
-      '주거, 금융, 지역별, 상황별 청년정책 가이드를 한곳에서 찾아보세요.',
+      '월세 200만 원 받아본 후기부터 전세대출 3종 비교, 탈락 사유 TOP 5까지. 처음이면 기초 지식 → 주거 → 금융 → 신청 실전 순서로 읽으면 서류 준비까지 한 번에 끝나요.',
     url: 'https://youth.moduncalc.com/guide',
   },
 };

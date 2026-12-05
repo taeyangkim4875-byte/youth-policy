@@ -4,13 +4,14 @@ import { FaqJsonLd } from '@/components/JsonLd';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: '청년도약계좌 vs 청년미래적금 — 3년 만기·기여금 6~12% 비교 (2026년 12월)',
+  title: '청년도약계좌 vs 청년미래적금 — 3년이면 얼마 모일까',
   description:
-    '금융위원회 2026년 보도자료 기준으로 청년미래적금(3년 만기, 기여금 6~12%)과 청년도약계좌(5년 만기, 기여금 3~6%)를 비교합니다. 만기 예상 수령액, 청년도약계좌에서 갈아타는 조건과 절차, 3차 모집 일정까지 정리했습니다.',
+    '월 50만 원씩 3년 부으면 정부기여금 216만 원에 비과세까지. 청년미래적금(3년·6~12%)과 청년도약계좌(5년·3~6%) 중 뭐가 유리한지, 갈아탈 조건까지 계산해봤어요.',
   alternates: { canonical: '/guide/finance' },
   openGraph: {
-    title: '청년도약계좌 vs 청년미래적금 — 3년 만기·기여금 6~12% 비교',
-    description: '만기, 기여금, 금리, 갈아타기 조건을 금융위원회 기준으로 정리했습니다.',
+    title: '청년도약계좌 vs 청년미래적금 — 3년이면 얼마 모일까',
+    description:
+      '월 50만 원씩 3년 부으면 정부기여금 216만 원에 비과세까지. 청년미래적금(3년·6~12%)과 청년도약계좌(5년·3~6%) 중 뭐가 유리한지, 갈아탈 조건까지 계산해봤어요.',
     url: 'https://youth.moduncalc.com/guide/finance',
   },
 };

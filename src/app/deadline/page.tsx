@@ -8,10 +8,16 @@ import Link from 'next/link';
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: '마감 임박 청년 정책 — 2026년 12월 접수 일정',
+  title: '이번 달 마감 청년 지원금 — 놓치면 1년 기다려야',
   description:
-    '곧 마감되는 청년 지원금과 청년정책을 마감일 순으로 정리했습니다. 7일 이내 마감, 30일 이내 마감, 그리고 마감일이 따로 없는 상시 모집 사업을 구분해 보여 드립니다.',
+    '지금 접수 중인 사업의 마감일을 월별로 세어보니 이번 달에 몰려 있어요. 7일 안에 끝나는 것부터 마감일이 없는 예산 소진형까지, 급한 순서대로 모았어요.',
   alternates: { canonical: '/deadline' },
+  openGraph: {
+    title: '이번 달 마감 청년 지원금 — 놓치면 1년 기다려야',
+    description:
+      '지금 접수 중인 사업의 마감일을 월별로 세어보니 이번 달에 몰려 있어요. 7일 안에 끝나는 것부터 마감일이 없는 예산 소진형까지, 급한 순서대로 모았어요.',
+    url: 'https://youth.moduncalc.com/deadline',
+  },
 };
 
 const MONTH_LABEL = ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'];

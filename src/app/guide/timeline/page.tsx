@@ -4,13 +4,13 @@ import { FaqJsonLd } from '@/components/JsonLd';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: '2026 하반기 청년 정책 캘린더 — 월별 신청 일정 총정리',
+  title: '2026 하반기 청년 정책 캘린더 — 이번 달 뭐 신청하지',
   description:
-    '2026년 하반기(7월~12월) 청년 정책 신청 일정을 월별로 정리했습니다. 청년미래적금 2차 모집, 서울시 월세 지원, 경기도 청년 기본소득, LH 행복주택까지 지난 일정과 남은 일정을 함께 정리했습니다.',
+    '7월부터 12월까지 월별로 뭐가 열리고 닫히는지, 지금은 무엇이 남았는지. 마감일이 없는 상시 사업까지 같이 봐야 진짜로 놓치지 않아요.',
   openGraph: {
     title: '2026 하반기 청년 정책 캘린더',
     description:
-      '7월~12월 월별 청년 정책 신청 일정 총정리. 마감 임박 정책과 상시 신청 가능 정책까지 한눈에.',
+      '7월부터 12월까지 월별로 뭐가 열리고 닫히는지, 지금은 무엇이 남았는지. 마감일이 없는 상시 사업까지 같이 봐야 진짜로 놓치지 않아요.',
     url: 'https://youth.moduncalc.com/guide/timeline',
   },
 };
