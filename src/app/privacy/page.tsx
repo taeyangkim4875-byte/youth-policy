@@ -3,7 +3,14 @@ import Card from '@/components/Card';
 
 export const metadata: Metadata = {
   title: '개인정보처리방침',
-  description: '모든 지원금이 어떤 정보를 받아서 얼마나 보관하는지, 쿠키는 어디에 쓰는지 적어 둔 문서예요.',
+  description:
+    '모든 지원금이 어떤 정보를 받아서 얼마나 보관하는지, 쿠키는 어디에 쓰는지 적어 둔 문서예요.',
+  openGraph: {
+    title: '개인정보처리방침',
+    description:
+      '모든 지원금이 어떤 정보를 받아서 얼마나 보관하는지, 쿠키는 어디에 쓰는지 적어 둔 문서예요.',
+    url: 'https://youth.moduncalc.com/privacy',
+  },
 };
 
 export default function PrivacyPage() {

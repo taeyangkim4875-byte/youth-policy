@@ -3,7 +3,14 @@ import Card from '@/components/Card';
 
 export const metadata: Metadata = {
   title: '면책조항',
-  description: '정책 정보는 공고를 옮겨 적은 것이라 바뀔 수 있어요. 어디까지 책임지고 어디부터 원문을 봐야 하는지 밝혀 둡니다.',
+  description:
+    '정책 정보는 공고를 옮겨 적은 것이라 바뀔 수 있어요. 어디까지 책임지고 어디부터 원문을 봐야 하는지 밝혀 둡니다.',
+  openGraph: {
+    title: '면책 안내',
+    description:
+      '정책 정보는 공고를 옮겨 적은 것이라 바뀔 수 있어요. 어디까지 책임지고 어디부터 원문을 봐야 하는지 밝혀 둡니다.',
+    url: 'https://youth.moduncalc.com/disclaimer',
+  },
 };
 
 export default function DisclaimerPage() {
