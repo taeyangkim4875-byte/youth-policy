@@ -505,17 +505,17 @@ export default function JobSeekerGuidePage() {
           <h2 className="text-[16px] font-bold text-text mb-3">함께 읽으면 좋은 글</h2>
           <div className="grid grid-cols-1 gap-2">
             <Link
-              href="/guide/youth-monthly-rent"
+              href="/guide/housing"
               className="flex items-center justify-between p-3 border border-line rounded-[var(--radius)] hover:bg-surface transition-colors"
             >
-              <p className="text-[12px] font-semibold text-text">청년 월세 지원 완전 정복 가이드</p>
+              <p className="text-[12px] font-semibold text-text">청년 월세·이사비 지원 총정리</p>
               <span className="text-muted text-[12px] ml-2">→</span>
             </Link>
             <Link
-              href="/guide/national-employment-support"
+              href="/guide/rejection-reasons"
               className="flex items-center justify-between p-3 border border-line rounded-[var(--radius)] hover:bg-surface transition-colors"
             >
-              <p className="text-[12px] font-semibold text-text">국민취업지원제도 1유형 vs 2유형 차이점</p>
+              <p className="text-[12px] font-semibold text-text">구직수당이 반려됐다면 — 탈락 사유와 대처법</p>
               <span className="text-muted text-[12px] ml-2">→</span>
             </Link>
             <Link

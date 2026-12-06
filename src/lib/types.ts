@@ -33,6 +33,41 @@ export interface Policy {
   updated_at: string;
 }
 
+/**
+ * 화면에 그릴 때 필요한 필드만 남긴 경량 정책.
+ *
+ * 정책이 2,300건이 넘어서 전체 레코드를 클라이언트로 내려보내면
+ * 초기 HTML(직렬화 데이터 포함)이 3MB를 넘었다. 목록 카드·스와이프·비교·
+ * 매칭 결과가 실제로 읽는 값만 담아 내려보낸다.
+ */
+export type PolicyLight = Pick<
+  Policy,
+  | 'id'
+  | 'name'
+  | 'summary'
+  | 'category'
+  | 'regions'
+  | 'min_age'
+  | 'max_age'
+  | 'income_pct'
+  | 'employment'
+  | 'education'
+  | 'marriage'
+  | 'housing_req'
+  | 'benefit'
+  | 'benefit_type'
+  | 'benefit_monthly'
+  | 'benefit_total'
+  | 'benefit_duration'
+  | 'raw_eligibility'
+  | 'how_to_apply'
+  | 'apply_start'
+  | 'apply_end'
+  | 'apply_url'
+  | 'org_name'
+  | 'status'
+>;
+
 export interface UserCondition {
   birthYear: number;
   sido: string;
@@ -44,4 +79,10 @@ export interface UserCondition {
   homeless?: boolean;
   category?: string;
   interests?: string[];
+}
+
+/** 매칭 결과 요약 카드에 쓰는 값. */
+export interface MatchSummary {
+  topCats: [string, number][];
+  deadlineSoonCount: number;
 }

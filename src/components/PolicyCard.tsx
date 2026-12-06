@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import type { Policy } from '@/lib/types';
+import type { PolicyLight } from '@/lib/types';
 
 const CATEGORY_COLORS: Record<string, string> = {
   '주거': 'bg-primary-bg text-primary',
@@ -22,7 +22,7 @@ function truncate(str: string, max: number) {
   return str.slice(0, max) + '…';
 }
 
-export default function PolicyCard({ policy: p }: { policy: Policy }) {
+export default function PolicyCard({ policy: p }: { policy: PolicyLight }) {
   const colorClass = CATEGORY_COLORS[p.category] || 'bg-primary-bg text-primary';
   const dd = dDay(p.apply_end);
 

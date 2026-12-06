@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
 import Link from 'next/link';
-import { fetchAllPolicies } from '@/lib/supabase';
+import { fetchLightPolicies } from '@/lib/supabase';
 import PolicyList from './PolicyList';
 import PolicyNotice from '@/components/PolicyNotice';
 import Card from '@/components/Card';
+import { countByCategory, filterListPolicies, LIST_PAGE_SIZE } from '@/lib/policyList';
 
 // 배치가 하루 한 번 갱신되므로 1시간마다 ISR로 다시 만든다.
 export const revalidate = 3600;
@@ -33,7 +33,13 @@ const FALLBACK_LINKS = [
 ];
 
 export default async function PoliciesPage() {
-  const policies = await fetchAllPolicies();
+  // 경량 필드만 읽는다. 전체 레코드를 그대로 넘기면 직렬화 데이터가 3MB를 넘었다.
+  const policies = await fetchLightPolicies();
+
+  // 첫 화면은 기본 필터의 30건만 HTML 로 그린다. 나머지는 /api/policies 로 이어 받는다.
+  const firstPage = filterListPolicies(policies, { cat: '전체', region: '전체' });
+  const initialItems = firstPage.slice(0, LIST_PAGE_SIZE);
+  const initialCounts = countByCategory(policies);
 
   return (
     <>
@@ -74,9 +80,11 @@ export default async function PoliciesPage() {
       )}
 
       {policies.length > 0 ? (
-        <Suspense fallback={<div className="text-sm text-muted">불러오는 중...</div>}>
-          <PolicyList policies={policies} />
-        </Suspense>
+        <PolicyList
+          initialItems={initialItems}
+          initialTotal={firstPage.length}
+          initialCounts={initialCounts}
+        />
       ) : (
         <>
           <PolicyNotice context="list" />

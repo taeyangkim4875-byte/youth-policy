@@ -1,4 +1,4 @@
-import type { Policy, UserCondition } from './types';
+import type { PolicyLight, UserCondition } from './types';
 import { annualBenefit } from './matching';
 
 interface Pick {
@@ -24,7 +24,7 @@ function sidoShort(sido: string): string {
 }
 
 /** 정책이 사용자 지역과 얼마나 관련 있는지 판별 */
-function regionRelevance(p: Policy, cond: UserCondition): 'my_city' | 'my_sido' | 'national' | 'other_region' {
+function regionRelevance(p: PolicyLight, cond: UserCondition): 'my_city' | 'my_sido' | 'national' | 'other_region' {
   const orgName = p.org_name || '';
   const pName = p.name || '';
   const combined = orgName + ' ' + pName;
@@ -70,7 +70,7 @@ function regionRelevance(p: Policy, cond: UserCondition): 'my_city' | 'my_sido' 
 }
 
 /** 규칙 기반 TOP 5 스마트 추천 */
-export function smartRecommend(policies: Policy[], cond: UserCondition): SmartResult {
+export function smartRecommend(policies: PolicyLight[], cond: UserCondition): SmartResult {
   if (policies.length === 0) return { picks: [], tip: '' };
 
   const scored = policies.map((p, idx) => {

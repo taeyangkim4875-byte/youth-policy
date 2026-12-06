@@ -1,9 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import type { Policy } from '@/lib/types';
+import type { PolicyLight } from '@/lib/types';
 
-const FIELDS: { key: string; label: string; render: (p: Policy) => string }[] = [
+const FIELDS: { key: string; label: string; render: (p: PolicyLight) => string }[] = [
   { key: 'category', label: '분야', render: (p) => p.category },
   { key: 'age', label: '연령', render: (p) => p.min_age != null && p.max_age != null ? `만 ${p.min_age}~${p.max_age}세` : '제한 없음' },
   { key: 'region', label: '지역', render: (p) => p.regions?.join(', ') || '전국' },
@@ -20,7 +20,7 @@ export default function PolicyCompare({
   onRemove,
   onClose,
 }: {
-  policies: Policy[];
+  policies: PolicyLight[];
   onRemove: (id: string) => void;
   onClose: () => void;
 }) {

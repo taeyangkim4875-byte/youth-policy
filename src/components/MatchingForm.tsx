@@ -1,14 +1,14 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Card, { SectionTitle } from '@/components/Card';
 import PolicyCard from '@/components/PolicyCard';
 import PolicyCompare from '@/components/PolicyCompare';
 import { SIDO, SIGUNGU } from '@/lib/regions';
-import { matchPolicies } from '@/lib/matching';
-import { smartRecommend } from '@/lib/recommend';
-import type { Policy, UserCondition } from '@/lib/types';
+import type { MatchSummary, PolicyLight, UserCondition } from '@/lib/types';
+import type { SmartResult } from '@/lib/recommend';
+import type { MatchResponse } from '@/lib/matchApi';
 import { daysUntil, nowMs } from '@/lib/time';
 
 const STORAGE_KEY = 'youth-policy-condition';
@@ -90,29 +90,10 @@ const chipCls = (on: boolean) =>
   }`;
 const sectionLabel = 'block text-[12px] font-bold text-text mb-1.5';
 
-function calcSummary(policies: Policy[]) {
-  const now = Date.now();
-  const thirtyDays = 30 * 86400000;
-  const catCounts: Record<string, number> = {};
-  let deadlineSoonCount = 0;
+const EMPTY_SUMMARY: MatchSummary = { topCats: [], deadlineSoonCount: 0 };
+const EMPTY_RECOMMEND: SmartResult = { picks: [], tip: '' };
 
-  for (const p of policies) {
-    catCounts[p.category] = (catCounts[p.category] || 0) + 1;
-    if (p.apply_end) {
-      const diff = new Date(p.apply_end).getTime() - now;
-      if (diff >= 0 && diff <= thirtyDays) deadlineSoonCount++;
-    }
-  }
-
-  // 상위 3개 카테고리
-  const topCats = Object.entries(catCounts)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 3);
-
-  return { topCats, deadlineSoonCount };
-}
-
-export default function MatchingForm({ policies }: { policies: Policy[] }) {
+export default function MatchingForm() {
   const currentYear = new Date().getFullYear();
 
   const [birthYear, setBirthYear] = useState<number>(2000);
@@ -131,6 +112,10 @@ export default function MatchingForm({ policies }: { policies: Policy[] }) {
   const [showCompare, setShowCompare] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [hasSaved, setHasSaved] = useState(false);
+  // 매칭은 서버(/api/match)가 한다. 정책 2,300여 건을 브라우저로 내려받지 않는다.
+  const [response, setResponse] = useState<MatchResponse | null>(null);
+  const [matching, setMatching] = useState(false);
+  const [matchError, setMatchError] = useState('');
 
   // localStorage에서 조건 불러오기
   // 저장값은 브라우저에만 있어서 렌더 중에 읽으면 서버 HTML과 달라진다(하이드레이션 불일치).
@@ -164,14 +149,40 @@ export default function MatchingForm({ policies }: { policies: Policy[] }) {
     interests: interests.length > 0 ? interests : undefined,
   };
 
-  const matchResults = useMemo(() => {
-    if (!submitted || !canSubmit) return [];
-    return matchPolicies(policies, condition);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [submitted, birthYear, sido, sigungu, employment, incomePct, education, married, homeless, interests, policies, canSubmit]);
+  const matchResults: PolicyLight[] = submitted && !matching ? response?.items ?? [] : [];
+  const summary: MatchSummary = response?.summary ?? EMPTY_SUMMARY;
+  const recommend: SmartResult = response?.recommend ?? EMPTY_RECOMMEND;
 
-  const summary = useMemo(() => calcSummary(matchResults), [matchResults]);
-  const recommend = useMemo(() => smartRecommend(matchResults, condition), [matchResults]); // eslint-disable-line react-hooks/exhaustive-deps
+  /** 서버에 조건을 보내 매칭 결과를 받아 온다. */
+  const runMatch = async (cond: UserCondition) => {
+    setMatching(true);
+    setMatchError('');
+    try {
+      const res = await fetch('/api/match', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(cond),
+      });
+      if (!res.ok) throw new Error('match failed');
+      setResponse((await res.json()) as MatchResponse);
+    } catch {
+      setResponse(null);
+      setMatchError('결과를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
+    } finally {
+      setMatching(false);
+    }
+  };
+
+  const handleSubmit = () => {
+    if (!canSubmit || matching) return;
+    setSubmitted(true);
+    saveCondition({
+      birthYear, sido, sigungu, employment, incomePct, education,
+      married, homeless, interests, savedAt: new Date().toISOString(),
+    });
+    setHasSaved(true);
+    void runMatch(condition);
+  };
 
   const toggleInterest = (v: string) => {
     setInterests(prev => prev.includes(v) ? prev.filter(x => x !== v) : [...prev, v]);
@@ -180,6 +191,7 @@ export default function MatchingForm({ policies }: { policies: Policy[] }) {
 
   const resetForm = () => {
     setSubmitted(false);
+    setMatchError('');
     setListCat('전체');
     setListPage(1);
   };
@@ -361,22 +373,13 @@ export default function MatchingForm({ policies }: { policies: Policy[] }) {
         </div>
 
         <button
-          onClick={() => {
-            if (canSubmit) {
-              setSubmitted(true);
-              saveCondition({
-                birthYear, sido, sigungu, employment, incomePct, education,
-                married, homeless, interests, savedAt: new Date().toISOString(),
-              });
-              setHasSaved(true);
-            }
-          }}
-          disabled={!canSubmit}
+          onClick={handleSubmit}
+          disabled={!canSubmit || matching}
           className={`w-full py-3 rounded-[var(--radius-sm)] text-white font-bold text-[14px] mt-4 transition-colors ${
-            canSubmit ? 'bg-primary hover:bg-primary-d' : 'bg-line text-muted cursor-not-allowed'
+            canSubmit && !matching ? 'bg-primary hover:bg-primary-d' : 'bg-line text-muted cursor-not-allowed'
           }`}
         >
-          내 정책 찾기
+          {matching ? '조건에 맞는 정책을 찾는 중…' : '내 정책 찾기'}
         </button>
 
         <div className="mt-2.5 flex items-center justify-between gap-3">
@@ -396,7 +399,26 @@ export default function MatchingForm({ policies }: { policies: Policy[] }) {
       </Card>
 
       {/* 매칭 결과 */}
-      {submitted && (
+      {submitted && matching && (
+        <div className="mt-3 text-center py-10 bg-surface border border-line rounded-[var(--radius)]">
+          <p className="text-[13px] font-semibold text-text">조건에 맞는 정책을 찾고 있습니다…</p>
+          <p className="text-[11.5px] text-muted mt-1">잠시만 기다려 주세요.</p>
+        </div>
+      )}
+
+      {submitted && !matching && matchError && (
+        <div className="mt-3 text-center py-8 bg-surface border border-line rounded-[var(--radius)]">
+          <p className="text-[13px] text-muted">{matchError}</p>
+          <button
+            onClick={() => void runMatch(condition)}
+            className="mt-2 text-[12px] font-semibold text-primary underline underline-offset-2"
+          >
+            다시 시도
+          </button>
+        </div>
+      )}
+
+      {submitted && !matching && !matchError && (
         <div className="mt-3">
           {/* 결과 요약 카드 */}
           {matchResults.length > 0 && (

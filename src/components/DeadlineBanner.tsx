@@ -2,10 +2,10 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import type { Policy } from '@/lib/types';
+import type { PolicyLight } from '@/lib/types';
 import { daysUntil, nowMs } from '@/lib/time';
 
-export default function DeadlineBanner({ policies }: { policies: Policy[] }) {
+export default function DeadlineBanner({ policies }: { policies: PolicyLight[] }) {
   const now = new Date();
   const sevenDaysLater = new Date(now);
   sevenDaysLater.setDate(now.getDate() + 7);

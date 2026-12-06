@@ -5,7 +5,8 @@ import SupportDiagnosis from '@/components/SupportDiagnosis';
 import DeadlineBanner from '@/components/DeadlineBanner';
 import { WebSiteJsonLd, WebAppJsonLd, FaqJsonLd } from '@/components/JsonLd';
 import PolicyNotice from '@/components/PolicyNotice';
-import { fetchAllPolicies } from '@/lib/supabase';
+import { fetchLightPolicies } from '@/lib/supabase';
+import { daysUntil, nowMs } from '@/lib/time';
 import Link from 'next/link';
 
 // 배치가 하루 한 번 갱신되므로 1시간마다 ISR로 다시 만든다.
@@ -165,8 +166,18 @@ const CATEGORIES = [
 ];
 
 export default async function HomePage() {
-  const policies = await fetchAllPolicies();
+  const policies = await fetchLightPolicies();
   const hasPolicies = policies.length > 0;
+
+  // 마감 배너에 필요한 8건만 골라 넘긴다(나머지 목록은 브라우저로 보내지 않는다).
+  const reference = nowMs();
+  const urgentPolicies = policies
+    .filter((p) => p.status === 'active' && p.apply_end)
+    .map((p) => ({ policy: p, days: daysUntil(p.apply_end, reference) }))
+    .filter((x) => x.days !== null && x.days >= 0 && x.days <= 7)
+    .sort((a, b) => (a.days ?? 0) - (b.days ?? 0))
+    .slice(0, 8)
+    .map((x) => x.policy);
 
   return (
     <>
@@ -196,9 +207,9 @@ export default async function HomePage() {
             <div className="flex-1 h-px bg-line" />
           </div>
 
-          <DeadlineBanner policies={policies} />
+          <DeadlineBanner policies={urgentPolicies} />
 
-          <QuickMatch policies={policies} />
+          <QuickMatch />
 
           {/* 구분선 */}
           <div className="flex items-center gap-3 my-4">
@@ -207,7 +218,7 @@ export default async function HomePage() {
             <div className="flex-1 h-px bg-line" />
           </div>
 
-          <MatchingForm policies={policies} />
+          <MatchingForm />
         </>
       ) : (
         <div className="mb-5">

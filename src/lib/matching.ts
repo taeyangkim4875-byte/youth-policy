@@ -1,7 +1,7 @@
-import type { Policy, UserCondition } from './types';
+import type { MatchSummary, PolicyLight, UserCondition } from './types';
 
 /** 신청 마감일이 지났는지 확인 */
-function isExpired(p: Policy): boolean {
+function isExpired(p: PolicyLight): boolean {
   if (!p.apply_end) return false;
   const end = new Date(p.apply_end);
   const today = new Date();
@@ -33,7 +33,7 @@ function extractCityFromOrg(orgName: string | null): string | null {
  * 반환: 'exact' (시군구 일치) | 'sido' (시도 일치) | 'national' (전국) | false
  */
 function matchesRegion(
-  p: Policy,
+  p: PolicyLight,
   sido: string,
   sigungu: string
 ): 'exact' | 'sido' | 'national' | false {
@@ -75,11 +75,11 @@ function matchesRegion(
   return 'sido';
 }
 
-export function matchPolicies(policies: Policy[], cond: UserCondition): Policy[] {
+export function matchPolicies(policies: PolicyLight[], cond: UserCondition): PolicyLight[] {
   const currentYear = new Date().getFullYear();
   const age = currentYear - cond.birthYear;
 
-  const results: { policy: Policy; regionScore: number }[] = [];
+  const results: { policy: PolicyLight; regionScore: number }[] = [];
 
   for (const p of policies) {
     if (p.status !== 'active') continue;
@@ -172,7 +172,7 @@ export function matchPolicies(policies: Policy[], cond: UserCondition): Policy[]
 }
 
 /** 정책의 연간 실질 혜택 금액 추정 (원 단위) */
-export function annualBenefit(p: Policy): number {
+export function annualBenefit(p: PolicyLight): number {
   // 대출 제외
   if (p.benefit_type === 'loan') return 0;
 
@@ -191,4 +191,26 @@ export function annualBenefit(p: Policy): number {
   }
 
   return 0;
+}
+
+/** 매칭 결과 요약: 카테고리 상위 3개와 30일 내 마감 건수. */
+export function summarizeMatches(policies: PolicyLight[]): MatchSummary {
+  const now = Date.now();
+  const thirtyDays = 30 * 86400000;
+  const catCounts: Record<string, number> = {};
+  let deadlineSoonCount = 0;
+
+  for (const p of policies) {
+    catCounts[p.category] = (catCounts[p.category] || 0) + 1;
+    if (p.apply_end) {
+      const diff = new Date(p.apply_end).getTime() - now;
+      if (diff >= 0 && diff <= thirtyDays) deadlineSoonCount++;
+    }
+  }
+
+  const topCats = Object.entries(catCounts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3);
+
+  return { topCats, deadlineSoonCount };
 }

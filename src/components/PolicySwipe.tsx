@@ -2,7 +2,7 @@
 
 import { useState, useRef, useCallback } from 'react';
 import Link from 'next/link';
-import type { Policy } from '@/lib/types';
+import type { PolicyLight } from '@/lib/types';
 import { daysUntil, nowMs } from '@/lib/time';
 
 const CAT_COLORS: Record<string, string> = {
@@ -13,9 +13,9 @@ const CAT_COLORS: Record<string, string> = {
   '복지·문화': 'bg-[#fce7f3] text-[#be185d]',
 };
 
-export default function PolicySwipe({ policies }: { policies: Policy[] }) {
+export default function PolicySwipe({ policies }: { policies: PolicyLight[] }) {
   const [current, setCurrent] = useState(0);
-  const [saved, setSaved] = useState<Policy[]>([]);
+  const [saved, setSaved] = useState<PolicyLight[]>([]);
   const [swipeDir, setSwipeDir] = useState<'left' | 'right' | null>(null);
   const [showSaved, setShowSaved] = useState(false);
   const [touchStart, setTouchStart] = useState<{ x: number; y: number } | null>(null);

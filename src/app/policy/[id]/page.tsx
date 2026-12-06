@@ -39,12 +39,16 @@ export async function generateMetadata({
   const quality = policyQuality(p);
   const description = policyDescription(p, new Date(serverNow()));
 
+  // 원문이 지나치게 빈약한 페이지, 그리고 이미 마감(closed)된 정책은 색인하지 않는다.
+  // 마감된 페이지를 그대로 두면 "만료된 얇은 콘텐츠"로 평가받아 사이트 전체 품질에 불리하다.
+  // 페이지 자체는 열어 두고 링크만 따라가게 한다(follow).
+  const noindex = quality.thin || p.status === 'closed';
+
   return {
     title: p.name,
     description,
     alternates: { canonical: `/policy/${id}` },
-    // 원문이 지나치게 빈약한 페이지는 색인하지 않고 링크만 따라가게 한다.
-    robots: quality.thin
+    robots: noindex
       ? { index: false, follow: true, googleBot: { index: false, follow: true } }
       : { index: true, follow: true },
     openGraph: {

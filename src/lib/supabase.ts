@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
-import type { Policy } from './types';
+import type { Policy, PolicyLight } from './types';
+import { POLICY_LIGHT_COLUMNS } from './policyLight';
 
 export function getSupabase() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -81,27 +82,47 @@ function addDays(date: string, days: number): string {
   return d.toISOString().slice(0, 10);
 }
 
-export async function fetchAllPolicies(): Promise<Policy[]> {
+/* ── 서버 메모리 캐시 ────────────────────────────────────────
+ * 배치가 하루 한 번 도는 데이터라 5분 정도 묵어도 문제가 없다.
+ * 목록 필터·매칭 API 가 요청마다 Supabase 를 다시 읽지 않게 한다. */
+const CACHE_MS = 5 * 60 * 1000;
+const PAGE_SIZE = 1000;
+/** 활성 정책이 이보다 많아지면 아래 병렬 조회 범위를 늘려야 한다. */
+const MAX_PAGES = 6;
+
+let lightCache: { at: number; rows: PolicyLight[] } | null = null;
+
+/**
+ * 화면·API 로 내려보낼 경량 정책 목록 (활성 정책 전체).
+ * 무거운 원문 필드(api_id, fetched_at, created_at 등)는 아예 읽지 않는다.
+ *
+ * 1,000행씩 나눠 받는데, 순서대로 기다리면 콜드 스타트에 3초 넘게 걸려
+ * 필요한 페이지를 한꺼번에 요청하고 짧게 끝난 응답은 버린다.
+ */
+export async function fetchLightPolicies(): Promise<PolicyLight[]> {
+  if (lightCache && Date.now() - lightCache.at < CACHE_MS) return lightCache.rows;
+
   const supabase = getSupabase();
   if (!supabase) return [];
 
-  const all: Policy[] = [];
-  const pageSize = 1000;
-  let from = 0;
+  const pages = await Promise.all(
+    Array.from({ length: MAX_PAGES }, (_, i) => {
+      const from = i * PAGE_SIZE;
+      return supabase
+        .from('policies')
+        .select(POLICY_LIGHT_COLUMNS)
+        .eq('status', 'active')
+        .order('updated_at', { ascending: false })
+        .range(from, from + PAGE_SIZE - 1);
+    })
+  );
 
-  while (true) {
-    const { data, error } = await supabase
-      .from('policies')
-      .select('*')
-      .eq('status', 'active')
-      .order('updated_at', { ascending: false })
-      .range(from, from + pageSize - 1);
-
-    if (error || !data || data.length === 0) break;
-    all.push(...(data as Policy[]));
-    if (data.length < pageSize) break;
-    from += pageSize;
+  const all: PolicyLight[] = [];
+  for (const { data, error } of pages) {
+    if (error || !data) continue;
+    all.push(...(data as unknown as PolicyLight[]));
   }
 
+  if (all.length > 0) lightCache = { at: Date.now(), rows: all };
   return all;
 }

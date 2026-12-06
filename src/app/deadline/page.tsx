@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { fetchAllPolicies } from '@/lib/supabase';
+import { fetchLightPolicies } from '@/lib/supabase';
 import PolicyCard from '@/components/PolicyCard';
 import Card from '@/components/Card';
 import Link from 'next/link';
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 const MONTH_LABEL = ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'];
 
 export default async function DeadlinePage() {
-  const policies = await fetchAllPolicies();
+  const policies = await fetchLightPolicies();
   const now = new Date();
 
   const upcoming = policies
