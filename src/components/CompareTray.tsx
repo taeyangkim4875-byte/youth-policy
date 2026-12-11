@@ -3,8 +3,29 @@
 import { useCallback, useState } from 'react';
 import PolicyCompare from '@/components/PolicyCompare';
 import type { PolicyLight } from '@/lib/types';
+import { useSyncExternalStore } from 'react';
 import { clearCompare, removeCompare } from '@/lib/compare';
 import { useCompare } from '@/lib/useCompare';
+
+/** 쿠키 안내 바가 떠 있으면 그 위로 올라간다(둘 다 화면 아래에 붙어서 겹친다). */
+const CONSENT_EVENT = 'cookie-consent-change';
+
+function subscribeConsent(onChange: () => void): () => void {
+  window.addEventListener(CONSENT_EVENT, onChange);
+  window.addEventListener('storage', onChange);
+  return () => {
+    window.removeEventListener(CONSENT_EVENT, onChange);
+    window.removeEventListener('storage', onChange);
+  };
+}
+
+function readConsent(): string {
+  try {
+    return localStorage.getItem('cookie-consent') ?? '';
+  } catch {
+    return 'accepted';
+  }
+}
 
 /**
  * 화면 아래에 붙는 비교함 바와 비교 표.
@@ -13,6 +34,7 @@ import { useCompare } from '@/lib/useCompare';
  */
 export default function CompareTray() {
   const { items } = useCompare();
+  const consent = useSyncExternalStore(subscribeConsent, readConsent, () => 'accepted');
   const [open, setOpen] = useState(false);
   const [details, setDetails] = useState<PolicyLight[]>([]);
   const [loading, setLoading] = useState(false);
@@ -55,7 +77,11 @@ export default function CompareTray() {
 
   return (
     <>
-      <div className="fixed bottom-0 left-0 right-0 z-40 bg-surface border-t border-line shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
+      <div
+        className={`fixed left-0 right-0 z-40 bg-surface border-t border-line shadow-[0_-4px_16px_rgba(0,0,0,0.06)] ${
+          consent === 'accepted' ? 'bottom-0' : 'bottom-[68px]'
+        }`}
+      >
         <div className="max-w-[680px] lg:max-w-[820px] mx-auto px-5 py-3 pb-[max(12px,env(safe-area-inset-bottom))] flex items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="text-[12.5px] font-bold text-text">
