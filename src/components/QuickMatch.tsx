@@ -7,6 +7,14 @@ import { SITUATIONS, type Situation } from '@/lib/quickMatch';
 import PolicySwipe from '@/components/PolicySwipe';
 
 const CONDITION_KEY = 'youth-policy-condition';
+
+/** 자주 고르는 지역. 값은 SIDO 목록과 같게 두어야 선택 상자와 어긋나지 않는다. */
+const QUICK_REGIONS = [
+  { value: '서울특별시', label: '서울' },
+  { value: '경기도', label: '경기' },
+  { value: '인천광역시', label: '인천' },
+  { value: '부산광역시', label: '부산' },
+] as const;
 const CONDITION_EVENT = 'youth-policy:reset';
 
 function subscribeCondition(onChange: () => void) {
@@ -119,19 +127,19 @@ export default function QuickMatch() {
       {/* 자주 고르는 지역은 한 번에. */}
       <div className="mb-3 flex flex-wrap items-center gap-1.5">
         <span className="text-[10.5px] text-muted">빠른 선택</span>
-        {['서울', '경기', '인천', '부산'].map((r) => (
+        {QUICK_REGIONS.map((region) => (
           <button
-            key={r}
+            key={region.value}
             type="button"
-            onClick={() => handleSidoChange(sido === r ? '' : r)}
-            aria-pressed={sido === r}
+            onClick={() => handleSidoChange(sido === region.value ? '' : region.value)}
+            aria-pressed={sido === region.value}
             className={`rounded-md border px-2 py-1 text-[11px] font-semibold transition-colors ${
-              sido === r
+              sido === region.value
                 ? 'border-primary bg-primary/10 text-primary'
                 : 'border-line bg-white text-muted hover:border-primary/40 hover:text-primary'
             }`}
           >
-            {r}
+            {region.label}
           </button>
         ))}
       </div>
