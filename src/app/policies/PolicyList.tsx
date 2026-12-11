@@ -181,11 +181,15 @@ export default function PolicyList({ initialItems, initialTotal, initialCounts }
           <path d="m21 21-4.35-4.35" strokeLinecap="round" />
         </svg>
         <input
-          type="text"
+          type="search"
+          inputMode="search"
+          enterKeyHint="search"
+          autoComplete="off"
           value={searchQuery}
           onChange={(e) => handleSearch(e.target.value)}
           placeholder="정책명, 키워드로 검색..."
-          className="w-full py-2.5 pl-9 pr-3 border border-line rounded-xl text-[13px] bg-surface text-text outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all"
+          aria-label="정책 검색"
+          className="w-full py-2.5 pl-9 pr-9 border border-line rounded-xl text-[13px] bg-surface text-text outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all"
         />
         {searchQuery && (
           <button
@@ -201,7 +205,7 @@ export default function PolicyList({ initialItems, initialTotal, initialCounts }
       {/* 필터 행: 카테고리 + 지역 */}
       <div className="flex items-center gap-2 mb-3">
         {/* 카테고리 칩 */}
-        <div className="flex-1 flex gap-1.5 overflow-x-auto pb-0.5 scrollbar-none">
+        <div className="flex-1 min-w-0 flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
           {LIST_CATEGORIES.map((c) => (
             <button
               key={c}
@@ -260,11 +264,31 @@ export default function PolicyList({ initialItems, initialTotal, initialCounts }
               if (mine) toggleMine();
               if (order === 'deadline') setOrder('default');
             }}
-            className="text-[11px] text-muted hover:text-primary transition-colors"
+            className="shrink-0 text-[11px] text-muted hover:text-primary transition-colors"
           >
             필터 초기화
           </button>
         )}
+      </div>
+
+      {/* 정렬·마감 필터 — 서버가 order=deadline 으로 마감 임박순을 준다. */}
+      <div className="mb-2.5 flex flex-wrap items-center gap-1.5">
+        <button
+          type="button"
+          onClick={() => { setOrder(order === 'deadline' ? 'default' : 'deadline'); setPage(1); }}
+          aria-pressed={order === 'deadline'}
+          className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${
+            order === 'deadline'
+              ? 'border-amber bg-amber-bg text-amber'
+              : 'border-line bg-surface text-muted hover:border-primary/40 hover:text-primary'
+          }`}
+        >
+          <span aria-hidden>⏳</span>
+          마감 임박순
+        </button>
+        <span className="text-[10.5px] text-muted">
+          {order === 'deadline' ? '신청 마감이 가까운 정책부터 보여 드립니다' : '기본은 추천 순서입니다'}
+        </span>
       </div>
 
       {/* 정책 목록 */}

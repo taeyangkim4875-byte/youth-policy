@@ -58,9 +58,9 @@ const INTEREST_OPTIONS = [
 const inputCls =
   'w-full py-2.5 px-3 border border-line rounded-[var(--radius-sm)] text-[13px] bg-white font-semibold text-text outline-none focus:border-primary';
 const chipCls = (on: boolean) =>
-  `px-3 py-2 border rounded-lg text-[12px] font-medium cursor-pointer transition-all ${
+  `inline-flex min-h-[38px] items-center justify-center px-3 py-2 border rounded-lg text-[12px] font-medium cursor-pointer transition-all ${
     on
-      ? 'bg-primary/10 border-primary text-primary'
+      ? 'bg-primary/10 border-primary text-primary font-bold'
       : 'border-line bg-white text-muted hover:border-line2 hover:text-text'
   }`;
 const sectionLabel = 'block text-[12px] font-bold text-text mb-1.5';
@@ -205,26 +205,58 @@ export default function MatchingForm() {
 
   return (
     <>
-      <div id="match" className="scroll-mt-20">
+      <div id="match" className="scroll-mt-[104px]">
       <Card>
         <SectionTitle>조건 입력</SectionTitle>
 
         {/* 기본 정보 */}
         <div className="space-y-3">
           <div>
-            <label className={sectionLabel}>출생연도</label>
+            <div className="flex items-baseline justify-between gap-2">
+              <label className={sectionLabel}>출생연도</label>
+              {birthYear >= 1970 && (
+                <span className="tnum text-[11px] font-bold text-primary">만 {age}세</span>
+              )}
+            </div>
             <input
-              type="number"
+              type="text"
+              inputMode="numeric"
+              pattern="[0-9]*"
+              autoComplete="bday-year"
+              enterKeyHint="done"
               value={birthYear || ''}
-              onChange={(e) => { setBirthYear(+e.target.value); resetForm(); }}
+              onChange={(e) => {
+                const digits = e.target.value.replace(/[^0-9]/g, '').slice(0, 4);
+                setBirthYear(digits ? Number(digits) : 0);
+                resetForm();
+              }}
               placeholder="예: 2000"
-              min={1970}
-              max={currentYear}
-              className={inputCls}
+              aria-label="출생연도"
+              className={inputCls + ' tnum'}
             />
-            {birthYear > 1970 && (
-              <span className="text-[11px] text-muted mt-1 block">만 {age}세</span>
-            )}
+            <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+              <span className="text-[10.5px] text-muted">빠른 선택</span>
+              {[24, 27, 30, 33].map((a) => {
+                const year = currentYear - a;
+                return (
+                  <button
+                    key={a}
+                    type="button"
+                    onClick={() => {
+                      setBirthYear(year);
+                      resetForm();
+                    }}
+                    className={`tnum rounded-md border px-2 py-1 text-[11px] font-semibold transition-colors ${
+                      birthYear === year
+                        ? 'border-primary bg-primary/10 text-primary'
+                        : 'border-line bg-white text-muted hover:border-primary/40 hover:text-primary'
+                    }`}
+                  >
+                    {year}년생
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           <div>
@@ -250,7 +282,7 @@ export default function MatchingForm() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
               <label className={sectionLabel}>현재 상태</label>
               <select
@@ -310,7 +342,7 @@ export default function MatchingForm() {
                   <button
                     key={String(o.value)}
                     onClick={() => { setMarried(o.value as boolean); resetForm(); }}
-                    className={chipCls(married === o.value) + ' flex-1'}
+                    className={chipCls(married === o.value) + ' flex-1 whitespace-nowrap px-2'}
                   >
                     {o.label}
                   </button>
@@ -327,7 +359,7 @@ export default function MatchingForm() {
                   <button
                     key={String(o.value)}
                     onClick={() => { setHomeless(o.value as boolean); resetForm(); }}
-                    className={chipCls(homeless === o.value) + ' flex-1'}
+                    className={chipCls(homeless === o.value) + ' flex-1 whitespace-nowrap px-2'}
                   >
                     {o.label}
                   </button>
@@ -359,7 +391,7 @@ export default function MatchingForm() {
         <button
           onClick={handleSubmit}
           disabled={!canSubmit || matching}
-          className={`w-full py-3 rounded-[var(--radius-sm)] text-white font-bold text-[14px] mt-4 transition-colors ${
+          className={`mt-4 min-h-[48px] w-full rounded-[var(--radius-sm)] text-[14px] font-bold text-white transition-colors ${
             canSubmit && !matching ? 'bg-primary hover:bg-primary-d' : 'bg-line text-muted cursor-not-allowed'
           }`}
         >
@@ -404,15 +436,27 @@ export default function MatchingForm() {
       )}
 
       {submitted && !matching && !matchError && (
-        <div className="mt-3">
+        <div className="mt-3" aria-live="polite">
           {/* 결과 요약 카드 */}
           {matchResults.length > 0 && (
             <div className="bg-primary text-white rounded-[var(--radius)] p-4 mb-3">
-              <p className="text-[13px] font-semibold opacity-80">
-                {sido} · 만 {age}세 기준
-              </p>
-              <p className="text-[28px] font-extrabold leading-tight mt-1">
+              <div className="flex items-start justify-between gap-2">
+                <p className="text-[12px] font-semibold opacity-80">
+                  {sido}{sigungu ? ` ${sigungu}` : ''} · 만 {age}세 기준
+                </p>
+                <button
+                  type="button"
+                  onClick={() => document.getElementById('match')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                  className="shrink-0 rounded-md bg-white/15 px-2 py-1 text-[10.5px] font-bold text-white"
+                >
+                  조건 바꾸기
+                </button>
+              </div>
+              <p className="text-[28px] font-extrabold leading-tight mt-1 tnum">
                 {matchResults.length}건의 정책을 찾았습니다
+              </p>
+              <p className="mt-0.5 text-[11px] leading-relaxed opacity-80">
+                입력한 조건과 신청 가능성을 대조해 추린 결과입니다. 조건을 더 넣을수록 정확해집니다.
               </p>
 
               {summary.topCats.length > 0 && (
@@ -428,9 +472,17 @@ export default function MatchingForm() {
               {summary.deadlineSoonCount > 0 && (
                 <div className="mt-3 bg-white/15 rounded-lg p-2.5">
                   <p className="text-[12px] font-bold">
-                    30일 내 마감 {summary.deadlineSoonCount}건
+                    30일 내 마감 <span className="tnum">{summary.deadlineSoonCount}</span>건
                   </p>
-                  <p className="text-[11px] opacity-80 mt-0.5">놓치면 다음 모집까지 기다려야 합니다</p>
+                  <p className="text-[11px] opacity-80 mt-0.5">
+                    놓치면 다음 모집까지 기다려야 합니다
+                  </p>
+                  <Link
+                    href="/policies?mine=1&order=deadline"
+                    className="mt-1.5 inline-block text-[11px] font-bold text-white underline underline-offset-2"
+                  >
+                    마감 임박순으로 보기 →
+                  </Link>
                 </div>
               )}
             </div>
@@ -552,7 +604,7 @@ export default function MatchingForm() {
                 </div>
 
                 {/* 카테고리 필터 */}
-                <div className="flex gap-1.5 overflow-x-auto pb-1 mb-2 scrollbar-none">
+                <div className="flex gap-1.5 overflow-x-auto pb-1 mb-2 no-scrollbar">
                   {CATS.map(c => (
                     <button
                       key={c}

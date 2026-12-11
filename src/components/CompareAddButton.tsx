@@ -58,11 +58,15 @@ export default function CompareAddButton({
       type="button"
       onClick={handle}
       aria-pressed={selected}
+      aria-label={`${name} ${selected ? '비교함에서 빼기' : blocked ? '비교함이 가득 찼습니다' : '비교함에 담기'}`}
       disabled={blocked}
       title={label}
-      className={`mini-act${selected ? ' is-on' : ''}${blocked ? ' is-off' : ''}`}
+      className={`mini-act mini-act-wide${selected ? ' is-on' : ''}${blocked ? ' is-off' : ''}`}
     >
-      {selected ? '✓' : '+'}
+      <span aria-hidden="true">{selected ? '✓' : '+'}</span>
+      <span className="text-[9.5px] font-extrabold leading-none">
+        {selected ? '담김' : '비교'}
+      </span>
     </button>
   );
 }

@@ -100,17 +100,40 @@ export default function QuickMatch() {
 
   return (
     <div className="mb-4">
-      {/* 지역 선택 */}
-      <div className="flex items-center gap-2 mb-3">
-        <span className="text-[13px] font-extrabold text-text shrink-0">어느 지역에 사시나요?</span>
+      {/* 지역 선택 — 좁은 화면에서는 이름과 선택 상자를 세로로 둔다. */}
+      <div className="mb-2 flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-2">
+        <label htmlFor="quick-sido" className="shrink-0 text-[13px] font-extrabold text-text">
+          어느 지역에 사시나요?
+        </label>
         <select
+          id="quick-sido"
           value={sido}
           onChange={(e) => handleSidoChange(e.target.value)}
-          className="flex-1 py-2 px-3 border border-line rounded-lg text-[13px] font-semibold text-text bg-white outline-none focus:border-primary appearance-none"
+          className="w-full min-w-0 flex-1 rounded-lg border border-line bg-white px-3 py-2.5 text-[13px] font-semibold text-text outline-none focus:border-primary sm:w-auto"
         >
           <option value="">전국</option>
           {SIDO.map((s) => <option key={s} value={s}>{s}</option>)}
         </select>
+      </div>
+
+      {/* 자주 고르는 지역은 한 번에. */}
+      <div className="mb-3 flex flex-wrap items-center gap-1.5">
+        <span className="text-[10.5px] text-muted">빠른 선택</span>
+        {['서울', '경기', '인천', '부산'].map((r) => (
+          <button
+            key={r}
+            type="button"
+            onClick={() => handleSidoChange(sido === r ? '' : r)}
+            aria-pressed={sido === r}
+            className={`rounded-md border px-2 py-1 text-[11px] font-semibold transition-colors ${
+              sido === r
+                ? 'border-primary bg-primary/10 text-primary'
+                : 'border-line bg-white text-muted hover:border-primary/40 hover:text-primary'
+            }`}
+          >
+            {r}
+          </button>
+        ))}
       </div>
 
       <p className="text-[13px] font-extrabold text-text mb-2">
@@ -122,18 +145,19 @@ export default function QuickMatch() {
           <button
             key={sit.id}
             onClick={() => handleSelect(sit)}
-            className={`text-left p-3 rounded-xl border-2 transition-all ${
+            aria-pressed={selected === sit.id}
+            className={`min-h-[64px] rounded-xl border-2 p-3 text-left transition-all ${
               selected === sit.id
                 ? 'border-primary bg-primary/5'
                 : 'border-line bg-surface hover:border-primary/30'
             }`}
           >
-            <span className={`text-[13px] font-bold block leading-snug ${
+            <span className={`block text-[12.5px] font-bold leading-snug wrap-any ${
               selected === sit.id ? 'text-primary' : 'text-text'
             }`}>
               {sit.label}
             </span>
-            <span className="text-[10px] text-muted mt-0.5 block">
+            <span className="mt-0.5 block text-[10px] leading-snug text-muted">
               {sit.sub}
             </span>
           </button>
@@ -166,13 +190,21 @@ export default function QuickMatch() {
 
           {!loading && !failed && result && result.items.length > 0 && (
             <>
-              <p className="text-[12px] text-muted mb-2">
-                <span className="font-bold text-primary">{result.total}건</span>의 관련 정책을 찾았습니다.
-                넘기면서 확인해 보세요.
-                {result.total > result.items.length && (
-                  <span className="text-[11px]"> (관련도 높은 {result.items.length}건부터 보여드립니다)</span>
-                )}
-              </p>
+              <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+                <p className="text-[12px] text-muted">
+                  <span className="tnum font-bold text-primary">{result.total}건</span>의 관련 정책을 찾았습니다.
+                  넘기면서 확인해 보세요.
+                  {result.total > result.items.length && (
+                    <span className="text-[11px]"> (관련도 높은 {result.items.length}건부터)</span>
+                  )}
+                </p>
+                <a
+                  href="#match"
+                  className="text-[11px] font-bold text-primary no-underline hover:underline"
+                >
+                  조건 넣고 더 정확히 →
+                </a>
+              </div>
               <PolicySwipe policies={result.items} />
             </>
           )}

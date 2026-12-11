@@ -47,10 +47,44 @@ body {
   font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  /* 화면 아래에 붙는 비교함·쿠키 바가 본문 끝을 가리지 않게 그 높이만큼 띄운다.
+     두 높이는 각 컴포넌트가 측정해 올려 준다(기본 0). */
+  padding-bottom: calc(var(--cookie-bar-h, 0px) + var(--compare-h, 0px));
 }
 
 input, select, button, textarea {
   font-family: inherit;
+}
+
+/* flex 안의 입력란은 기본 min-width:auto 라서 내용 폭만큼 버티다가
+   320px 화면에서 페이지를 옆으로 밀어낸다. 입력 계열은 0으로 고정한다. */
+input,
+select,
+textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* 숫자(금액·나이·D-day)는 자릿수가 바뀌어도 폭이 흔들리지 않게. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* 정책명·기관명처럼 띄어쓰기 없는 긴 문자열이 카드 폭을 밀지 않게. */
+.wrap-any {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* iOS Safari 는 16px 미만 입력란에 포커스하면 화면을 확대해 레이아웃이 깨진다.
+   Tailwind 의 text-[13px] 같은 클래스가 이기므로 !important 로 고정한다. */
+@media (hover: none) and (pointer: coarse) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
 }
 
 /* 가로 스크롤 줄(모든 시리즈 바)에서 스크롤바는 감춘다. 스크롤은 그대로 된다. */
@@ -79,8 +113,8 @@ input, select, button, textarea {
 /* 목록 카드에 붙는 작은 동작 버튼(비교 담기·캘린더 저장).
    카드가 수백 개 그려지는 목록에서 html 이 커지지 않게 유틸 클래스로 줄였다. */
 .mini-act {
-  width: 24px;
-  height: 24px;
+  width: 30px;
+  height: 30px;
   flex: none;
   display: grid;
   place-items: center;
@@ -92,6 +126,16 @@ input, select, button, textarea {
   font-weight: 700;
   line-height: 1;
   transition: color 120ms, border-color 120ms, background-color 120ms;
+}
+
+/* 카드 목록의 + 아이콘만으로는 무엇인지 알기 어려워 '비교' 글자를 붙인다. */
+.mini-act-wide {
+  width: auto;
+  min-width: 44px;
+  padding: 0 8px;
+  gap: 3px;
+  grid-auto-flow: column;
+  border-radius: 999px;
 }
 
 .mini-act:hover {
