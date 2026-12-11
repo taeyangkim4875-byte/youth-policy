@@ -11,6 +11,7 @@ const SERIES = [
   { key: 'check', icon: '✅', name: '모든 체크', href: 'https://check.moduncalc.com' },
   { key: 'youth', icon: '💰', name: '모든 지원금', href: 'https://youth.moduncalc.com' },
   { key: 'form', icon: '📝', name: '모든 서식', href: 'https://form.moduncalc.com' },
+  { key: 'etf', icon: '📈', name: '모든 ETF', href: 'https://etf.moduncalc.com' },
 ] as const;
 
 type SeriesKey = (typeof SERIES)[number]['key'];

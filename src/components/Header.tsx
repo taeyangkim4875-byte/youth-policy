@@ -230,6 +230,15 @@ export default function Header() {
           >
             모든 서식 ↗
           </a>
+          <a
+            href="https://etf.moduncalc.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMobileOpen(false)}
+            className="block px-3 py-2 rounded-lg text-[12px] font-semibold text-primary no-underline hover:bg-[#f3f5f9]"
+          >
+            모든 ETF ↗
+          </a>
         </nav>
       )}
     </header>

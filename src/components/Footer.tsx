@@ -26,13 +26,19 @@ const SERIES = [
     tagline: '행정 서식·문서 양식',
     href: 'https://form.moduncalc.com',
   },
+  {
+    key: 'etf',
+    name: '모든 ETF',
+    tagline: '레버리지 ETF 주말 예상가',
+    href: 'https://etf.moduncalc.com',
+  },
 ] as const;
 
 function SeriesNav() {
   return (
     <nav aria-label="모든 시리즈" className="text-left mb-5">
       <p className="m-0 mb-2 text-[11px] font-bold tracking-wide text-muted">모든 시리즈</p>
-      <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-5">
         {SERIES.map((s) => {
           const current = s.key === 'youth';
           const inner = (
