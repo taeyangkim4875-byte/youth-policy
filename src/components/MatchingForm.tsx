@@ -452,10 +452,13 @@ export default function MatchingForm() {
                   조건 바꾸기
                 </button>
               </div>
-              <p className="text-[28px] font-extrabold leading-tight mt-1 tnum">
-                {matchResults.length}건의 정책을 찾았습니다
+              <p className="mt-1 tnum text-[30px] font-extrabold leading-none break-keep">
+                {matchResults.length}건
               </p>
-              <p className="mt-0.5 text-[11px] leading-relaxed opacity-80">
+              <p className="mt-1 text-[13px] font-bold leading-snug break-keep">
+                내 조건에 맞는 정책을 찾았습니다
+              </p>
+              <p className="mt-0.5 text-[11px] leading-relaxed opacity-80 break-keep">
                 입력한 조건과 신청 가능성을 대조해 추린 결과입니다. 조건을 더 넣을수록 정확해집니다.
               </p>
 
@@ -491,11 +494,11 @@ export default function MatchingForm() {
           {/* 맞춤 추천 TOP 5 */}
           {recommend.picks.length > 0 && (
             <div className="mb-3">
-              <div className="flex items-center justify-between mb-2">
+              <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
                 <p className="text-[14px] font-extrabold text-text">
                   맞춤 추천 TOP {recommend.picks.length}
                 </p>
-                <p className="text-[11px] text-muted">{recommend.tip}</p>
+                <p className="min-w-0 text-[10.5px] leading-snug text-muted break-keep">{recommend.tip}</p>
               </div>
 
               <div className="space-y-2.5">
