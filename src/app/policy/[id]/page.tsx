@@ -6,6 +6,7 @@ import { BreadcrumbJsonLd, FaqJsonLd } from '@/components/JsonLd';
 import Card from '@/components/Card';
 import PolicyEditorial from '@/components/PolicyEditorial';
 import SeriesNextSteps from '@/components/SeriesNextSteps';
+import CompareAddButton from '@/components/CompareAddButton';
 import { fetchSimilarPolicies, getSupabase } from '@/lib/supabase';
 import type { Policy } from '@/lib/types';
 import { policyNextSteps } from '@/lib/nextSteps';
@@ -204,7 +205,26 @@ export default async function PolicyDetailPage({
           >
             온통청년에서 원문 보기
           </a>
+          {p.apply_end && left != null && left >= 0 && (
+            <a
+              href={`/api/ics?id=${p.id}`}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-surface border border-line text-text rounded-xl text-sm font-semibold hover:border-primary/50 transition-colors no-underline"
+            >
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path d="M8 3v4M16 3v4M3 10h18" strokeLinecap="round" />
+              </svg>
+              마감일 캘린더에 저장(.ics)
+            </a>
+          )}
+          <CompareAddButton id={p.id} name={p.name} wide />
         </div>
+        {p.apply_end && left != null && left >= 0 && (
+          <p className="text-[11px] text-muted mt-2 leading-relaxed">
+            캘린더 파일을 열면 {p.apply_end.replace(/-/g, '.')} 마감 일정이 하루 전 오전 9시 알림과
+            함께 저장됩니다.
+          </p>
+        )}
       </Card>
 
       <PolicyEditorial policy={p} now={now} similar={similar} />

@@ -5,6 +5,7 @@ import SupportDiagnosis from '@/components/SupportDiagnosis';
 import DeadlineBanner from '@/components/DeadlineBanner';
 import { WebSiteJsonLd, WebAppJsonLd, FaqJsonLd } from '@/components/JsonLd';
 import PolicyNotice from '@/components/PolicyNotice';
+import SavedConditionBanner from '@/components/SavedConditionBanner';
 import { fetchLightPolicies } from '@/lib/supabase';
 import { daysUntil, nowMs } from '@/lib/time';
 import Link from 'next/link';
@@ -196,9 +197,11 @@ export default async function HomePage() {
         </p>
       </div>
 
+      {/* 다시 찾아온 분에게는 저장해 둔 조건과 지금 신청할 수 있는 건수를 먼저 보여 준다. */}
+      <SavedConditionBanner context="home" />
+
       {/* 1분 스텝 진단 — 정책 DB 연결 여부와 상관없이 항상 동작한다. */}
       <SupportDiagnosis />
-
       {hasPolicies ? (
         <>
           <div className="flex items-center gap-3 my-4">

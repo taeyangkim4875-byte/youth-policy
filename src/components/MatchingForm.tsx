@@ -1,46 +1,21 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useCallback, useState, useEffect } from 'react';
 import Link from 'next/link';
 import Card, { SectionTitle } from '@/components/Card';
 import PolicyCard from '@/components/PolicyCard';
-import PolicyCompare from '@/components/PolicyCompare';
 import { SIDO, SIGUNGU } from '@/lib/regions';
 import type { MatchSummary, PolicyLight, UserCondition } from '@/lib/types';
 import type { SmartResult } from '@/lib/recommend';
 import type { MatchResponse } from '@/lib/matchApi';
 import { daysUntil, nowMs } from '@/lib/time';
-
-const STORAGE_KEY = 'youth-policy-condition';
-
-interface SavedCondition {
-  birthYear: number;
-  sido: string;
-  sigungu: string;
-  employment: string;
-  incomePct: number;
-  education: string;
-  married?: boolean;
-  homeless?: boolean;
-  interests: string[];
-  savedAt: string;
-}
-
-function loadCondition(): SavedCondition | null {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    return JSON.parse(raw);
-  } catch { return null; }
-}
-
-function saveCondition(c: SavedCondition) {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(c)); } catch {}
-}
-
-function clearCondition() {
-  try { localStorage.removeItem(STORAGE_KEY); } catch {}
-}
+import {
+  RESET_EVENT,
+  RUN_MATCH_EVENT,
+  clearCondition,
+  loadCondition,
+  saveCondition,
+} from '@/lib/savedCondition';
 
 const EMPLOYMENT_OPTIONS = [
   { value: '미취업', label: '미취업·구직중' },
@@ -108,8 +83,6 @@ export default function MatchingForm() {
   const [submitted, setSubmitted] = useState(false);
   const [listCat, setListCat] = useState('전체');
   const [listPage, setListPage] = useState(1);
-  const [compareIds, setCompareIds] = useState<string[]>([]);
-  const [showCompare, setShowCompare] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [hasSaved, setHasSaved] = useState(false);
   // 매칭은 서버(/api/match)가 한다. 정책 2,300여 건을 브라우저로 내려받지 않는다.
@@ -154,7 +127,7 @@ export default function MatchingForm() {
   const recommend: SmartResult = response?.recommend ?? EMPTY_RECOMMEND;
 
   /** 서버에 조건을 보내 매칭 결과를 받아 온다. */
-  const runMatch = async (cond: UserCondition) => {
+  const runMatch = useCallback(async (cond: UserCondition) => {
     setMatching(true);
     setMatchError('');
     try {
@@ -171,7 +144,19 @@ export default function MatchingForm() {
     } finally {
       setMatching(false);
     }
-  };
+  }, []);
+
+  // 재방문 배너의 '내 조건으로 다시 찾기'를 받아 저장된 조건으로 바로 찾아 준다.
+  useEffect(() => {
+    const handleRun = () => {
+      const saved = loadCondition();
+      if (!saved) return;
+      setSubmitted(true);
+      void runMatch({ ...saved, interests: saved.interests ?? [] });
+    };
+    window.addEventListener(RUN_MATCH_EVENT, handleRun);
+    return () => window.removeEventListener(RUN_MATCH_EVENT, handleRun);
+  }, [runMatch]);
 
   const handleSubmit = () => {
     if (!canSubmit || matching) return;
@@ -211,17 +196,16 @@ export default function MatchingForm() {
     setSubmitted(false);
     setListCat('전체');
     setListPage(1);
-    setCompareIds([]);
-    setShowCompare(false);
     setHasSaved(false);
     try {
-      window.dispatchEvent(new Event('youth-policy:reset'));
+      window.dispatchEvent(new Event(RESET_EVENT));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch {}
   };
 
   return (
     <>
+      <div id="match" className="scroll-mt-20">
       <Card>
         <SectionTitle>조건 입력</SectionTitle>
 
@@ -397,6 +381,7 @@ export default function MatchingForm() {
           </button>
         </div>
       </Card>
+      </div>
 
       {/* 매칭 결과 */}
       {submitted && matching && (
@@ -595,28 +580,7 @@ export default function MatchingForm() {
                   <>
                     <div className="space-y-2">
                       {paged.map(p => (
-                        <div key={p.id} className="relative">
-                          <PolicyCard policy={p} />
-                          <button
-                            onClick={(e) => {
-                              e.preventDefault();
-                              e.stopPropagation();
-                              setCompareIds(prev =>
-                                prev.includes(p.id)
-                                  ? prev.filter(x => x !== p.id)
-                                  : prev.length >= 3 ? prev : [...prev, p.id]
-                              );
-                            }}
-                            className={`absolute top-3 right-3 z-10 w-6 h-6 rounded-full border-2 flex items-center justify-center text-[10px] transition-all ${
-                              compareIds.includes(p.id)
-                                ? 'bg-primary border-primary text-white'
-                                : 'bg-white border-line text-muted hover:border-primary'
-                            }`}
-                            title="비교에 추가"
-                          >
-                            {compareIds.includes(p.id) ? '✓' : '+'}
-                          </button>
-                        </div>
+                        <PolicyCard key={p.id} policy={p} />
                       ))}
                     </div>
                     {hasMore && (
@@ -640,48 +604,6 @@ export default function MatchingForm() {
         </div>
       )}
 
-      {/* 비교 플로팅 바 */}
-      {compareIds.length > 0 && (
-        <div className="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-line shadow-lg px-4 py-3 safe-bottom">
-          <div className="max-w-xl mx-auto flex items-center justify-between">
-            <p className="text-[13px] font-bold text-text">
-              {compareIds.length}개 정책 선택됨 <span className="text-muted font-normal">(최대 3개)</span>
-            </p>
-            <div className="flex gap-2">
-              <button
-                onClick={() => setCompareIds([])}
-                className="px-3 py-1.5 text-[12px] font-semibold text-muted border border-line rounded-lg hover:text-text transition-colors"
-              >
-                초기화
-              </button>
-              <button
-                onClick={() => setShowCompare(true)}
-                disabled={compareIds.length < 2}
-                className={`px-4 py-1.5 text-[12px] font-bold rounded-lg transition-colors ${
-                  compareIds.length >= 2
-                    ? 'bg-primary text-white hover:bg-primary-d'
-                    : 'bg-line text-muted cursor-not-allowed'
-                }`}
-              >
-                비교하기
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* 비교 모달 */}
-      {showCompare && (
-        <PolicyCompare
-          policies={compareIds.map(id => matchResults.find(p => p.id === id)!).filter(Boolean)}
-          onRemove={(id) => {
-            const next = compareIds.filter(x => x !== id);
-            setCompareIds(next);
-            if (next.length < 2) setShowCompare(false);
-          }}
-          onClose={() => setShowCompare(false)}
-        />
-      )}
     </>
   );
 }

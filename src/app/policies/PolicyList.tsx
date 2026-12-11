@@ -8,6 +8,7 @@ import {
   LIST_REGIONS,
   REGION_SHORT,
 } from '@/lib/policyList';
+import { conditionToQuery, describeCondition, loadCondition, type SavedCondition } from '@/lib/savedCondition';
 
 interface PolicyListProps {
   /** 서버가 미리 그려 준 첫 페이지(30건). SEO 크롤러가 읽는 본문이다. */
@@ -33,13 +34,27 @@ export default function PolicyList({ initialItems, initialTotal, initialCounts }
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
+  // 저장한 조건으로만 보기 / 마감 임박순 정렬
+  const [savedCondition, setSavedCondition] = useState<SavedCondition | null>(null);
+  const [mine, setMine] = useState(false);
+  const [order, setOrder] = useState<'default' | 'deadline'>('default');
+
+  // load 가 조건을 참조하므로 렌더마다 새로 만들지 않는다.
+  const conditionRef = useRef<SavedCondition | null>(null);
 
   // 늦게 도착한 이전 요청이 최신 결과를 덮지 않도록 순번을 센다.
   const requestSeq = useRef(0);
   const firstFilterRun = useRef(true);
   const urlFilterApplied = useRef(false);
 
-  const load = useCallback(async (params: { cat: string; region: string; q: string; page: number }) => {
+  const load = useCallback(async (params: {
+    cat: string;
+    region: string;
+    q: string;
+    page: number;
+    mine?: boolean;
+    order?: 'default' | 'deadline';
+  }) => {
     const seq = ++requestSeq.current;
     setLoading(true);
     setFailed(false);
@@ -50,6 +65,12 @@ export default function PolicyList({ initialItems, initialTotal, initialCounts }
         page: String(params.page),
       });
       if (params.q.trim()) qs.set('q', params.q.trim());
+      if (params.order === 'deadline') qs.set('order', 'deadline');
+      if (params.mine && conditionRef.current) {
+        new URLSearchParams(conditionToQuery(conditionRef.current)).forEach((value, key) => {
+          qs.set(key, value);
+        });
+      }
 
       const res = await fetch(`/api/policies?${qs.toString()}`);
       if (!res.ok) throw new Error('policies failed');
@@ -66,7 +87,7 @@ export default function PolicyList({ initialItems, initialTotal, initialCounts }
     }
   }, []);
 
-  // ?cat=주거 처럼 URL 로 들어온 필터를 마운트 뒤 한 번 적용한다.
+  // ?cat=·?region=·?mine=1·?order=deadline 같은 URL 값을 마운트 뒤 한 번 적용한다.
   useEffect(() => {
     if (urlFilterApplied.current) return;
     urlFilterApplied.current = true;
@@ -76,11 +97,19 @@ export default function PolicyList({ initialItems, initialTotal, initialCounts }
     const region = params.get('region');
     const nextCat = cat && LIST_CATEGORIES.includes(cat) ? cat : '전체';
     const nextRegion = region && LIST_REGIONS.includes(region) ? region : '전체';
-    if (nextCat === '전체' && nextRegion === '전체') return;
+    const saved = loadCondition();
+    const wantsMine = params.get('mine') === '1' && saved !== null;
+    const wantsDeadline = params.get('order') === 'deadline';
+
+    conditionRef.current = saved;
+    setSavedCondition(saved);
+    if (!wantsMine && !wantsDeadline && nextCat === '전체' && nextRegion === '전체') return;
 
     const timer = setTimeout(() => {
       setActiveCat(nextCat);
       setActiveRegion(nextRegion);
+      if (wantsMine) setMine(true);
+      if (wantsDeadline) setOrder('deadline');
     }, 0);
     return () => clearTimeout(timer);
   }, []);
@@ -93,23 +122,58 @@ export default function PolicyList({ initialItems, initialTotal, initialCounts }
     }
     const timer = setTimeout(
       () => {
-        void load({ cat: activeCat, region: activeRegion, q: searchQuery, page: 1 });
+        void load({ cat: activeCat, region: activeRegion, q: searchQuery, page: 1, mine, order });
       },
       searchQuery.trim() ? 300 : 0
     );
     return () => clearTimeout(timer);
-  }, [activeCat, activeRegion, searchQuery, load]);
+  }, [activeCat, activeRegion, searchQuery, mine, order, load]);
 
   // 필터 변경 시 페이지 리셋
   const handleCat = (c: string) => { setActiveCat(c); setPage(1); };
   const handleRegion = (r: string) => { setActiveRegion(r); setPage(1); };
   const handleSearch = (q: string) => { setSearchQuery(q); setPage(1); };
 
+  /** '내 조건만'을 켜고 끄면 주소도 같이 바꿔서 새로고침·공유에도 같은 화면이 뜨게 한다. */
+  const toggleMine = () => {
+    const next = !mine;
+    setMine(next);
+    setPage(1);
+    try {
+      const url = new URL(window.location.href);
+      if (next) url.searchParams.set('mine', '1');
+      else url.searchParams.delete('mine');
+      window.history.replaceState(null, '', url.toString());
+    } catch {}
+  };
+
   const hasMore = items.length < total;
   const showEmpty = !loading && items.length === 0;
 
   return (
     <>
+      {/* 저장한 조건이 있으면 맨 위에 한 줄로 켜고 끌 수 있게 둔다 */}
+      {savedCondition && (
+        <div className="mb-3 flex items-center gap-2 flex-wrap">
+          <button
+            type="button"
+            onClick={toggleMine}
+            aria-pressed={mine}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11.5px] font-bold border transition-colors ${
+              mine
+                ? 'bg-primary text-white border-primary'
+                : 'bg-surface border-line text-muted hover:border-primary/40 hover:text-primary'
+            }`}
+          >
+            <span aria-hidden>{mine ? '✓' : '+'}</span>
+            내 조건만 보기
+          </button>
+          <p className="text-[11px] text-muted min-w-0 truncate">
+            {describeCondition(savedCondition)}
+          </p>
+        </div>
+      )}
+
       {/* 검색 */}
       <div className="relative mb-3">
         <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -178,16 +242,24 @@ export default function PolicyList({ initialItems, initialTotal, initialCounts }
       {/* 결과 헤더 */}
       <div className="flex items-center justify-between mb-2">
         <p className="text-[13px] text-muted">
+          {mine && <span className="font-semibold text-text">내 조건 </span>}
           {activeCat !== '전체' && <span className="font-semibold text-text">{activeCat}</span>}
           {activeCat !== '전체' && activeRegion !== '전체' && ' · '}
           {activeRegion !== '전체' && <span className="font-semibold text-text">{REGION_SHORT[activeRegion] || activeRegion}</span>}
-          {(activeCat !== '전체' || activeRegion !== '전체') && ' '}
+          {(activeCat !== '전체' || activeRegion !== '전체' || mine) && ' '}
           <span className="font-extrabold text-primary">{total}</span>건
+          {order === 'deadline' && <span className="ml-1.5 text-[11px] font-semibold text-amber">마감 임박순</span>}
           {loading && <span className="ml-1.5 text-[11px] text-muted">불러오는 중…</span>}
         </p>
-        {(activeCat !== '전체' || activeRegion !== '전체' || searchQuery) && (
+        {(activeCat !== '전체' || activeRegion !== '전체' || searchQuery || mine || order === 'deadline') && (
           <button
-            onClick={() => { handleCat('전체'); handleRegion('전체'); handleSearch(''); }}
+            onClick={() => {
+              handleCat('전체');
+              handleRegion('전체');
+              handleSearch('');
+              if (mine) toggleMine();
+              if (order === 'deadline') setOrder('default');
+            }}
             className="text-[11px] text-muted hover:text-primary transition-colors"
           >
             필터 초기화
@@ -200,7 +272,7 @@ export default function PolicyList({ initialItems, initialTotal, initialCounts }
         <div className="text-center py-10">
           <p className="text-[14px] font-semibold text-text mb-1">목록을 불러오지 못했습니다</p>
           <button
-            onClick={() => void load({ cat: activeCat, region: activeRegion, q: searchQuery, page: 1 })}
+            onClick={() => void load({ cat: activeCat, region: activeRegion, q: searchQuery, page: 1, mine, order })}
             className="mt-1 text-[12px] font-semibold text-primary underline underline-offset-2"
           >
             다시 시도
@@ -226,7 +298,7 @@ export default function PolicyList({ initialItems, initialTotal, initialCounts }
           {/* 더보기 / 페이지 정보 */}
           {hasMore && (
             <button
-              onClick={() => void load({ cat: activeCat, region: activeRegion, q: searchQuery, page: page + 1 })}
+              onClick={() => void load({ cat: activeCat, region: activeRegion, q: searchQuery, page: page + 1, mine, order })}
               disabled={loading}
               className="w-full mt-3 py-3 border border-line rounded-xl text-[13px] font-semibold text-muted hover:text-primary hover:border-primary/30 transition-colors disabled:cursor-wait"
             >

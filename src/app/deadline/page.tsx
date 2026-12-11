@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { fetchLightPolicies } from '@/lib/supabase';
 import PolicyCard from '@/components/PolicyCard';
+import SavedConditionBanner from '@/components/SavedConditionBanner';
 import Card from '@/components/Card';
 import Link from 'next/link';
 
@@ -73,6 +74,8 @@ export default async function DeadlinePage() {
         놓치면 다음 모집까지 기다려야 합니다. 서둘러 확인하세요.
       </p>
 
+      <SavedConditionBanner context="deadline" />
+
       {urgent.length > 0 && (
         <Card>
           <h2 className="text-[13px] font-extrabold text-text mb-2">언제 마감이 몰릴까</h2>
@@ -119,7 +122,7 @@ export default async function DeadlinePage() {
                 <div className="absolute top-3 right-3 z-10 text-[10px] font-bold text-white bg-amber px-1.5 py-0.5 rounded">
                   {daysLeft <= 0 ? 'D-day' : `D-${daysLeft}`}
                 </div>
-                <PolicyCard policy={policy} />
+                <PolicyCard policy={policy} actions="compare" />
               </div>
             ))}
           </div>
@@ -138,7 +141,7 @@ export default async function DeadlinePage() {
                 <div className="absolute top-3 right-3 z-10 text-[10px] font-bold text-primary bg-primary-bg px-1.5 py-0.5 rounded">
                   D-{daysLeft}
                 </div>
-                <PolicyCard policy={policy} />
+                <PolicyCard policy={policy} actions="compare" />
               </div>
             ))}
           </div>

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { fetchLightPolicies } from '@/lib/supabase';
 import PolicyList from './PolicyList';
 import PolicyNotice from '@/components/PolicyNotice';
+import SavedConditionBanner from '@/components/SavedConditionBanner';
 import Card from '@/components/Card';
 import { countByCategory, filterListPolicies, LIST_PAGE_SIZE } from '@/lib/policyList';
 
@@ -57,6 +58,10 @@ export default async function PoliciesPage() {
           </p>
         )}
       </div>
+
+      {policies.length > 0 && (
+        <SavedConditionBanner context="list" />
+      )}
 
       {policies.length > 0 && (
         <Card className="mb-4">

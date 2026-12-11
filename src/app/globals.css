@@ -76,6 +76,49 @@ input, select, button, textarea {
   animation-play-state: paused;
 }
 
+/* 목록 카드에 붙는 작은 동작 버튼(비교 담기·캘린더 저장).
+   카드가 수백 개 그려지는 목록에서 html 이 커지지 않게 유틸 클래스로 줄였다. */
+.mini-act {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  transition: color 120ms, border-color 120ms, background-color 120ms;
+}
+
+.mini-act:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.mini-act.is-on {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.mini-act.is-off {
+  color: #b9c0c9;
+  cursor: not-allowed;
+}
+
+.mini-ico {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
 @keyframes diag-fade {
   from {
     opacity: 0;

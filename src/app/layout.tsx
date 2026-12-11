@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import SeriesBar from "@/components/SeriesBar";
 import Footer from "@/components/Footer";
 import CookieConsent from "@/components/CookieConsent";
+import CompareTray from "@/components/CompareTray";
 import Script from "next/script";
 
 export const metadata: Metadata = {
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </main>
         <Footer />
+        <CompareTray />
         <CookieConsent />
       </body>
     </html>

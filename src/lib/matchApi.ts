@@ -1,6 +1,23 @@
 import type { MatchSummary, PolicyLight, UserCondition } from './types';
 import type { SmartResult } from './recommend';
 
+/** 쿼리 문자열에 담긴 조건(저장한 조건으로 조회할 때)을 같은 규칙으로 검사한다. */
+export function parseConditionFromSearchParams(sp: URLSearchParams): UserCondition | null {
+  const bool = (value: string | null): boolean | undefined =>
+    value === '1' ? true : value === '0' ? false : undefined;
+
+  return parseUserCondition({
+    birthYear: sp.get('birthYear'),
+    sido: sp.get('sido') ?? '',
+    sigungu: sp.get('sigungu') ?? '',
+    employment: sp.get('employment') ?? '',
+    incomePct: sp.get('incomePct'),
+    education: sp.get('education') ?? '',
+    married: bool(sp.get('married')),
+    homeless: bool(sp.get('homeless')),
+  });
+}
+
 /** POST /api/match 응답. 클라이언트는 이 모양만 받아서 그린다. */
 export interface MatchResponse {
   total: number;
