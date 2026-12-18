@@ -32,6 +32,10 @@ export async function GET(request: NextRequest) {
 
   return NextResponse.json(
     { total: matched.length, week, month },
-    { headers: { 'Cache-Control': 'private, no-store' } }
+    {
+      // 응답은 조건(쿼리스트링)만의 함수이고 개인 정보를 담지 않는다.
+      // 같은 주소로 다시 여는 방문이 많아 CDN 에 잠시 두어 매칭 연산을 건너뛴다.
+      headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=86400' },
+    }
   );
 }

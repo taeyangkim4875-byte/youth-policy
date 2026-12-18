@@ -7,11 +7,31 @@ import Card from '@/components/Card';
 import PolicyEditorial from '@/components/PolicyEditorial';
 import SeriesNextSteps from '@/components/SeriesNextSteps';
 import CompareAddButton from '@/components/CompareAddButton';
-import { fetchSimilarPolicies, getSupabase } from '@/lib/supabase';
+import { fetchLightPolicies, fetchSimilarPolicies, getSupabase } from '@/lib/supabase';
 import type { Policy } from '@/lib/types';
 import { policyNextSteps } from '@/lib/nextSteps';
 import { faq, policyQuality, serverNow } from '@/lib/editorial';
 import { policyDescription } from '@/lib/policyDescription';
+
+// 정책 목록(배치)은 하루 한 번 갱신되고, 상세 페이지는 정책 2,000여 건의 페이지를
+// 크롤러·봇이 자주 찾는다. 요청마다 서버렌더 + Supabase 셀 3번을 태우지 않도록 ISR 로
+// 캐시하고 하루 4번(6시간)만 다시 그린다. 첫 방문에 한 번 생성된 뒤에는 CDN 캐시에서 나간다.
+export const revalidate = 21600;
+
+/**
+ * 빌드 때는 최신 정책 몇 건만 미리 그리고 나머지 2,000여 건은 첫 요청 때 ISR 로 만든다.
+ * generateStaticParams 가 없으면 Next 는 이 라우트를 동적(ƒ)으로 분류해 revalidate 를
+ * 적용하지 않고 요청마다 서버렌더한다(실제로 빌드 후 Cache-Control 이 no-store 였다).
+ */
+const PRERENDER_COUNT = 24;
+export async function generateStaticParams(): Promise<Array<{ id: string }>> {
+  try {
+    const policies = await fetchLightPolicies();
+    return policies.slice(0, PRERENDER_COUNT).map((p) => ({ id: p.id }));
+  } catch {
+    return [];
+  }
+}
 
 /** generateMetadata 와 본문이 같은 정책을 두 번 조회하지 않도록 요청 단위로 캐시한다. */
 const getPolicy = cache(async (id: string): Promise<Policy | null> => {
