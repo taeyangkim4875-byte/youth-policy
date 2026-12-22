@@ -355,7 +355,7 @@ export default function SavingsComparePage() {
         </p>
       </Card>
 
-      {/* 내 경험 */}
+      {/* 갈아탈지 판단 기준 */}
       <Card>
         <h2 className="text-[13px] font-extrabold mb-3 text-text">
           도약계좌에서 미래적금으로 갈아탈지 판단 기준

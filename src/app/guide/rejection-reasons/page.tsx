@@ -42,7 +42,7 @@ export default function RejectionReasonsPage() {
         </Link>
         <p className="text-[12px] text-primary font-semibold mb-1">신청 가이드</p>
         <h1 className="text-[22px] font-extrabold leading-tight mb-2">
-          청년 정책 탈락 사유 TOP 5와 대처법
+          청년 정책 탈락 사유 5가지와 대처법
         </h1>
         <p className="text-[13px] text-muted">
           최종 검토: 2026년 12월 23일 · 공식 공고 기준 · 김태양 · 읽는 데 6분
