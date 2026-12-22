@@ -4,6 +4,7 @@ import { FaqJsonLd } from '@/components/JsonLd';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/guide/newlywed' },
   title: '결혼 전에 신청해야 유리한 것 — 신혼부부 정책 조합',
   description:
     '버팀목 신혼 전세대출 연 1.5~2.7%, 특별공급, 출산 축하금까지. 혼인신고일부터 기간이 세어지는 경우가 많아 결혼 전후 순서가 중요해요.',
@@ -43,15 +44,15 @@ export default function NewlywedGuidePage() {
         결혼 준비 중이라면, 이 정책들 꼭 확인하세요
       </h1>
       <p className="text-[13px] text-muted mb-5">
-        신혼부부 청년 정책 조합 가이드 · 2026년 8월 기준 · 작성: 김태양
+        신혼부부 청년 정책 조합 가이드 · 최종 검토 2026년 12월 23일 · 김태양
       </p>
 
       {/* 인트로 */}
       <Card>
         <p className="text-[12px] text-text leading-relaxed mb-3">
           결혼을 앞두고 주변에서 가장 많이 물어보는 게 바로 &ldquo;신혼부부용 지원 뭐 있어?&rdquo;입니다.
-          주거 대출, 아파트 청약, 출산 지원까지 종류가 많다 보니 어디서부터 시작해야 할지 막막한 분들이
-          많더라고요. 직접 경험한 건 아니지만, 주변 문의가 많아서 공식 정보를 기반으로 한번 정리해봤습니다.
+          주거 대출, 아파트 청약, 출산 지원까지 종류가 많다 보니 어디서부터 시작해야 할지 막막합니다.
+          이 글은 공식 공고와 기관 안내를 바탕으로 신혼부부가 먼저 확인할 제도를 정리한 것입니다.
         </p>
         <p className="text-[12px] text-text leading-relaxed">
           한 가지 미리 말씀드리면, 신혼부부 정책은 <strong>신청 시점</strong>이 굉장히 중요합니다.

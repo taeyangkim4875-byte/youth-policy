@@ -4,9 +4,10 @@ import { ArticleJsonLd, FaqJsonLd } from '@/components/JsonLd';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/guide/first-independence' },
   title: '자취 첫날, 전입신고 다음에 뭐 해야 할까',
   description:
-    '이사하고 14일 안에 전입신고와 확정일자, 그다음 월세 지원과 이사비 신청. 이 순서를 몰라 이사비를 한 달 놓쳤던 경험까지 같이 담았어요.',
+    '이사 후 14일 안에 전입신고와 확정일자, 그다음 월세 지원·이사비·전세대출·청년미래적금까지. 처음 자취할 때 해야 할 일을 순서대로 정리했습니다.',
   openGraph: {
     title: '자취 첫날, 전입신고 다음에 뭐 해야 할까',
     description:
@@ -20,10 +21,10 @@ export default function FirstIndependencePage() {
     <>
       <ArticleJsonLd
         title="자취 처음 시작하는 청년을 위한 정책 총정리"
-        description="이사하고 14일 안에 전입신고와 확정일자, 그다음 월세 지원과 이사비 신청. 이 순서를 몰라 이사비를 한 달 놓쳤던 경험까지 같이 담았어요."
+        description="이사 후 14일 안에 전입신고와 확정일자, 그다음 월세 지원·이사비·전세대출·청년미래적금까지. 처음 자취할 때 해야 할 일을 순서대로 정리했습니다."
         url="https://youth.moduncalc.com/guide/first-independence"
         datePublished="2026-08-13"
-        dateModified="2026-08-13"
+        dateModified="2026-12-23"
       />
       <FaqJsonLd
         items={[
@@ -33,7 +34,7 @@ export default function FirstIndependencePage() {
           },
           {
             q: '서울에서 자취하면 월세 지원을 얼마나 받을 수 있나요?',
-            a: '서울시 청년 월세 지원은 월 최대 20만 원을 최대 12개월간 지급합니다. 소득 기준(중위소득 150% 이하)과 무주택 요건을 충족하면 신청할 수 있습니다. 직장인이 아닌 취준생도 신청 가능합니다.',
+            a: '서울시 청년월세지원은 월 최대 20만 원을 최대 12개월간(총 240만 원) 지원합니다. 2026년 기준 서울 거주 19~39세 무주택 청년으로, 임차보증금 8천만 원 이하·월세 60만 원 이하 주택에 거주하고 가구 기준 중위소득 48% 초과~150% 이하에 해당해야 합니다. 취업 여부와 무관합니다.',
           },
           {
             q: '자취 첫 달에 신청할 수 있는 청년정책이 있나요?',
@@ -56,7 +57,7 @@ export default function FirstIndependencePage() {
           자취 처음 시작하는 청년을 위한 정책 총정리
         </h1>
         <p className="text-[13px] text-muted">
-          작성: 김태양 · 2026.08.13 · 읽는 데 7분
+          최종 검토: 2026년 12월 23일 · 공식 공고 기준 · 읽는 데 7분
         </p>
       </div>
 
@@ -67,7 +68,7 @@ export default function FirstIndependencePage() {
           전입신고 → 확정일자 → 월세 지원 신청. 이 순서만 기억하세요.
         </p>
         <p className="text-[12px] opacity-80 mt-1">
-          저도 처음 자취할 때 이 순서를 몰라서 이사비 지원 신청을 한 달 놓쳤습니다.
+          이사 후 14일 안에 전입신고와 확정일자를 끝내고, 월세·이사비 지원 모집 기간을 확인하세요.
         </p>
       </div>
 
@@ -76,14 +77,14 @@ export default function FirstIndependencePage() {
         <h2 className="text-base font-bold mb-3">들어가며</h2>
         <div className="space-y-3 text-[13px] text-text leading-relaxed">
           <p>
-            저는 관악구 서울대입구역 근처에서 처음 자취를 시작했습니다. 대학 졸업 후
-            서울에 혼자 살게 됐는데, 처음엔 전입신고가 뭔지도 몰랐고 월세 지원 같은 게
-            있다는 것도 까맣게 몰랐습니다.
+            처음 자취를 시작하면 전입신고·확정일자 같은 행정 절차부터 월세 지원·이사비
+            지원 같은 정책까지 챙길 것이 한꺼번에 생깁니다. 순서를 모르면 모집 기간을
+            그냥 지나치기 쉽습니다.
           </p>
           <p>
-            나중에 알고 나서 계산해보니 그냥 모르고 지나친 돈이 꽤 됐어요. 월세 지원만
-            해도 200만 원, 이사비 20만 원. 가만히 있었으면 그냥 날린 돈입니다. 그래서
-            처음 자취를 시작하는 분들이 저처럼 놓치지 않도록, 신청 순서대로 정리해봤습니다.
+            서울시 청년월세지원만 해도 최대 240만 원, 중개보수·이사비 지원은 최대 40만 원입니다.
+            조건만 맞으면 받을 수 있는데도 존재를 몰라 넘기는 경우가 많아, 처음 자취하는
+            분들이 놓치지 않도록 신청 순서대로 정리했습니다.
           </p>
           <p>
             거창하게 준비하려고 하면 오히려 못 합니다. 일단 이사하고 며칠 안에
@@ -190,27 +191,27 @@ export default function FirstIndependencePage() {
         </div>
         <div className="bg-primary-bg rounded-xl p-4 mb-3">
           <div className="text-[22px] font-extrabold text-primary-d">월 20만 원 × 최대 12개월</div>
-          <div className="text-[11px] text-muted mt-1">저는 10개월 수령 → 총 200만 원</div>
+          <div className="text-[11px] text-muted mt-1">생애 1회 · 최대 12개월 · 240만 원</div>
         </div>
         <div className="space-y-2 text-[13px] text-text leading-relaxed">
           <p>
-            제가 관악구에 살 때 직접 받은 지원입니다. 당시 취업 준비 중이었는데
-            직장인이 아니어도 신청할 수 있었습니다. 소득이 낮을수록 오히려 자격이
-            더 잘 됩니다.
+            2026년 서울시 청년월세지원은 월세 거주 무주택 청년이면 취업 여부와 관계없이
+            신청할 수 있습니다. 소득 기준은 가구 기준 중위소득 48% 초과~150% 이하이고,
+            소득이 낮을수록 유리한 것은 아닙니다(48% 이하는 주거급여·국토부 월세 대상).
           </p>
           <p>
-            &ldquo;나는 직장인도 아닌데 되겠어?&rdquo; 라고 미리 포기하지 마세요.
-            저도 그렇게 생각했다가 친구 말듣고 신청했더니 됐습니다.
+            &ldquo;나는 직장인도 아닌데 되겠어?&rdquo;라고 미리 포기할 필요가 없습니다.
+            공고문의 제외 대상(주택 소유, 청년수당 수혜 중 등)에 해당하지 않으면 신청할 수 있습니다.
           </p>
         </div>
         <div className="mt-3 space-y-1.5 text-[12px]">
           <p className="font-bold text-text mb-1">주요 신청 요건 (서울시 기준)</p>
           {[
-            '만 19세 ~ 39세 청년',
-            '서울시 거주 + 전입신고 완료',
-            '무주택 세대구성원',
-            '기준 중위소득 150% 이하 (1인 가구 약 330만 원/월)',
-            '보증금 5천만 원 이하, 월세 60만 원 이하 주택',
+            '만 19세 ~ 39세 청년 (제대군인 최대 만 42세)',
+            '서울시 거주 + 임대차계약 주소에 전입신고 완료',
+            '무주택 임차인 본인',
+            '가구 기준 중위소득 48% 초과 ~ 150% 이하 (2026년 1인 3,846,357원 이하)',
+            '임차보증금 8천만 원 이하, 월세 60만 원 이하 주택',
           ].map((req, i) => (
             <div key={i} className="flex items-start gap-2">
               <span className="text-primary shrink-0 mt-0.5">•</span>
@@ -227,23 +228,22 @@ export default function FirstIndependencePage() {
       <Card>
         <div className="flex items-center gap-2 mb-3">
           <span className="flex items-center justify-center w-6 h-6 rounded-md bg-primary text-white text-[11px] font-bold shrink-0">4</span>
-          <h3 className="text-[14px] font-bold text-text">이사비 지원 — 서울시 20~40만 원 (선착순!)</h3>
+          <h3 className="text-[14px] font-bold text-text">중개보수·이사비 지원 — 서울시 최대 40만 원</h3>
         </div>
         <div className="bg-[#FFF3E0] rounded-xl p-4 mb-3">
           <div className="text-[22px] font-extrabold text-[#E65100]">최대 40만 원 지급</div>
-          <div className="text-[11px] text-muted mt-1">저는 20만 원 수령 · 선착순이라 시기가 중요</div>
+          <div className="text-[11px] text-muted mt-1">실제 지출액 기준 · 생애 1회 · 청년몽땅정보통</div>
         </div>
         <div className="space-y-2 text-[13px] text-text leading-relaxed">
           <p>
-            이사비 20만 원이 별거 아닌 것처럼 들릴 수 있는데, 이사할 때 들어가는
-            이삿짐센터 비용, 청소비, 중개수수료를 생각하면 꽤 쏠쏠합니다. 특히
-            소형 원룸 이사는 이삿짐센터 비용이 20~30만 원 사이라서 이사비 지원으로
-            거의 커버가 됩니다.
+            2026년 사업명은 ‘청년 부동산 중개보수 및 이사비 지원’입니다. 중개보수 또는 이사비 중
+            한 항목을 골라 실제 지출액만큼 최대 40만 원을 받습니다(정액 아님). 2024년 1월 1일
+            이후 서울로 전입·이사한 만 19~39세 무주택 청년가구가 대상이고, 거래금액 2억 원 이하·
+            가구 중위소득 150% 이하 조건이 붙습니다.
           </p>
           <p>
-            <strong>선착순입니다.</strong> 신청 기간이 공지되면 가능한 빨리 신청하세요.
-            저는 접수 시작 당일 오전에 바로 했습니다. 예산 소진 후 조기 마감되는 경우가
-            있습니다.
+            <strong>신청 기간이 짧습니다.</strong> 2026년에는 상반기 4월 1~14일, 하반기 8월 18~31일에
+            모집했고, 자격 충족자가 많으면 사회적 약자·주거취약청년 우선, 소득 낮은 순으로 선정합니다.
           </p>
         </div>
         <div className="mt-3 bg-[#FFF3E0] rounded-lg p-2.5 text-[12px] text-[#E65100]">
@@ -315,24 +315,24 @@ export default function FirstIndependencePage() {
             <tbody className="text-text">
               <tr className="border-b border-line2">
                 <td className="py-2 pr-2">버팀목 전세대출</td>
-                <td className="py-2 px-2 text-primary font-semibold">연 1.5~2.9%</td>
-                <td className="py-2 pl-2">최대 8,000만 원</td>
+                <td className="py-2 px-2 text-primary font-semibold">연 2.5% 내외~</td>
+                <td className="py-2 pl-2">수도권 최대 1억 2,000만 원</td>
               </tr>
               <tr className="border-b border-line2">
                 <td className="py-2 pr-2">청년전용 버팀목</td>
-                <td className="py-2 px-2 text-primary font-semibold">연 1.5~2.7%</td>
-                <td className="py-2 pl-2">최대 1억 원</td>
+                <td className="py-2 px-2 text-primary font-semibold">연 2.2~3.3%</td>
+                <td className="py-2 pl-2">최대 1억 5,000만 원 (보증금의 80%)</td>
               </tr>
               <tr>
-                <td className="py-2 pr-2">중소기업 청년</td>
-                <td className="py-2 px-2 text-primary font-semibold">연 1.2%</td>
-                <td className="py-2 pl-2">최대 1억 원</td>
+                <td className="py-2 pr-2">중소기업 취업청년 대출</td>
+                <td className="py-2 px-2 text-primary font-semibold">1.5% (기존 차주)</td>
+                <td className="py-2 pl-2">2024년 12월 신규 접수 종료</td>
               </tr>
             </tbody>
           </table>
         </div>
         <div className="mt-3 text-[12px] text-muted">
-          * 금리는 소득·보증금 규모에 따라 달라집니다. 주택도시기금(nhuf.go.kr)에서 확인하세요.
+          * 2026년 10월 고시 기준입니다. 금리는 소득·보증금에 따라 달라지고, 주택도시기금 기금e든든·수탁은행에서 최신 조건을 확인하세요.
         </div>
       </Card>
 
@@ -358,45 +358,40 @@ export default function FirstIndependencePage() {
           </p>
         </div>
         <div className="mt-3 text-[12px] text-muted bg-[#F7F8FA] rounded-lg p-2.5">
-          <strong>신청:</strong> 시중 은행 앱에서 &ldquo;청년미래적금&rdquo; 검색해 비대면 가입(모집
-          기간에만 가능, 3차는 2027년 1분기 예정)
+          <strong>신청:</strong> 취급 은행 앱에서 비대면 가입. 2026년 2차 모집은 10월 7~16일 신청,
+          11월 16~27일 계좌 개설이었습니다. 다음 모집 일정은 금융위원회 공고를 확인하세요.
         </div>
       </Card>
 
-      {/* 실제 경험 */}
+      {/* 놓치기 쉬운 것들 */}
       <Card>
-        <h2 className="text-base font-bold mb-3">솔직히 말하면 — 처음 자취할 때 제가 놓친 것들</h2>
+        <h2 className="text-base font-bold mb-3">처음 자취할 때 놓치기 쉬운 것들</h2>
         <div className="space-y-4 text-[13px] text-text leading-relaxed">
           <p>
-            저는 관악구에서 자취를 시작하면서 전입신고는 그나마 제때 했는데,
-            그다음 단계들을 완전히 까먹었습니다. 이사비 지원은 신청 기간을
-            그냥 흘려보냈고, 월세 지원은 이사 한 달 뒤에야 존재를 알았습니다.
+            첫 자취에서 가장 흔히 놓치는 것은 행정 처리와 모집 기간입니다. 전입신고를 늦게 하면
+            월세 지원의 거주 요건 판단이 밀리고, 이사비 지원처럼 짧게 모집하는 사업은 공고를
+            지나치면 다음 회차까지 기다려야 합니다.
           </p>
           <div className="bg-red-50 rounded-xl p-3 border-l-4 border-red-300">
-            <p className="font-semibold text-red-800 mb-1">제가 놓친 것들</p>
+            <p className="font-semibold text-red-800 mb-1">놓치기 쉬운 항목</p>
             <ul className="text-red-700 space-y-1 list-disc pl-4 text-[12px]">
-              <li>이사비 지원 — 신청 기간을 몰라서 놓침</li>
-              <li>K-패스 — 자취 6개월째에야 발급 (그 전 교통비 환급 0원)</li>
-              <li>전기세 자동이체 미설정 → 연체 문자 2번 받음</li>
-              <li>확정일자는 받았지만 임차권등기는 나중에야 개념을 이해함</li>
+              <li>중개보수·이사비 지원 — 모집 기간이 2주 남짓이라 지나치기 쉬움</li>
+              <li>K-패스 — 카드만 만들고 앱 등록을 안 하면 환급 없음</li>
+              <li>전입신고 — 이사 후 14일 이내, 월세 지원은 전입신고가 필수</li>
+              <li>공과금 자동이체 — 연체 전에 신청해 두면 관리가 편함</li>
             </ul>
           </div>
           <p>
-            특히 K-패스는 진짜 아쉬웠습니다. 서울대입구역에서 매일 지하철을 탔는데
-            그 6개월치 환급을 못 받은 거잖아요. 월 2만 원이면 6개월에 12만 원입니다.
-            별것 아닌 것 같아도 쌓이면 꽤 됩니다.
-          </p>
-          <p>
-            만약 시간을 되돌린다면 이 순서대로 했을 겁니다.
+            이 순서대로 처리해 두면 놓치는 일이 줄어듭니다.
           </p>
           <div className="bg-primary-bg rounded-xl p-3">
-            <p className="text-[12px] font-bold text-primary mb-2">이상적인 순서 (이사 당일~1개월)</p>
+            <p className="text-[12px] font-bold text-primary mb-2">추천 순서 (이사 당일~1개월)</p>
             <ol className="text-[12px] text-text space-y-1 list-decimal pl-4">
               <li>이사 당일 또는 다음 날: 전입신고 + 확정일자</li>
               <li>이사 3일 이내: 공과금 자동이체 설정</li>
-              <li>이사 1주일 이내: 이사비 지원 신청</li>
-              <li>이사 2주 이내: 서울시 월세 지원 신청</li>
-              <li>이사 1개월 이내: K-패스 카드 발급, 청년미래적금 가입</li>
+              <li>이사 1주일 이내: 중개보수·이사비 지원 공고 확인</li>
+              <li>이사 2주 이내: 서울시 또는 국토부 청년월세 모집 기간 확인</li>
+              <li>이사 1개월 이내: K-패스 카드 등록, 청년미래적금 모집 일정 확인</li>
             </ol>
           </div>
         </div>
@@ -455,8 +450,9 @@ export default function FirstIndependencePage() {
               &ldquo;취준생인데 월세 지원 받을 수 있나요?&rdquo;
             </p>
             <p className="text-[12px] text-muted">
-              네, 됩니다. 저도 직장인이 아닌 취준생 신분으로 받았습니다.
-              소득이 없거나 낮으면 오히려 소득 기준을 더 쉽게 충족합니다.
+              취업 여부는 자격 요건이 아닙니다. 서울시 청년월세지원은 가구 기준 중위소득
+              48% 초과~150% 이하이면서 무주택·거주 요건을 충족하면 신청할 수 있습니다.
+              소득이 48% 이하이면 국토부 청년월세나 주거급여 쪽을 확인하세요.
             </p>
           </div>
           <div className="p-3 bg-[#F7F8FA] rounded-xl">
@@ -464,9 +460,9 @@ export default function FirstIndependencePage() {
               &ldquo;월세 지원이랑 이사비 지원 동시에 받을 수 있나요?&rdquo;
             </p>
             <p className="text-[12px] text-muted">
-              서울시 기준 두 사업이 별개라 중복 수령이 가능했습니다.
-              저도 두 가지 모두 받았습니다. 다만 사업 연도마다 규정이 바뀔 수 있으니
-              공지를 꼭 확인하세요.
+              서울시 월세 지원과 서울시 중개보수·이사비 지원은 별개 사업이라 함께 받을 수 있습니다.
+              다만 같은 목적의 다른 기관 지원(국토부 월세, 자치구 월세 등)과는 중복이 제한되므로
+              공고문의 제외 대상 확인이 필요합니다.
             </p>
           </div>
           <div className="p-3 bg-[#F7F8FA] rounded-xl">
@@ -474,8 +470,8 @@ export default function FirstIndependencePage() {
               &ldquo;원룸 보증금이 높으면 월세 지원을 못 받나요?&rdquo;
             </p>
             <p className="text-[12px] text-muted">
-              서울시 기준 보증금 5천만 원 이하, 월세 60만 원 이하 주택이어야 합니다.
-              서울 원룸 시세 기준으로 대부분 해당됩니다.
+              2026년 서울시 기준 임차보증금 8천만 원 이하, 월세 60만 원 이하 주택이어야 합니다.
+              월세가 60만 원을 넘어도 보증금 월세 환산액(4.5%)과 합산해 90만 원 이하면 신청할 수 있습니다.
             </p>
           </div>
         </div>
@@ -491,16 +487,16 @@ export default function FirstIndependencePage() {
           className="block bg-surface border border-line rounded-[var(--radius)] p-3.5 hover:border-primary/40 transition-colors no-underline"
         >
           <span className="text-[13px] font-bold text-text">
-            청년 주거정책 상세 후기 — 월세 200만 원, 이사비 20만 원 수령 과정
+            서울시 청년월세지원·이사비 2026 신청 조건과 서류
           </span>
-          <p className="text-[11px] text-muted mt-0.5">서류 준비부터 수령까지 상세히 정리</p>
+          <p className="text-[11px] text-muted mt-0.5">자격 요건·신청 기간·준비 서류 정리</p>
         </Link>
         <Link
           href="/guide/finance"
           className="block bg-surface border border-line rounded-[var(--radius)] p-3.5 hover:border-primary/40 transition-colors no-underline"
         >
           <span className="text-[13px] font-bold text-text">
-            청년도약계좌 vs 청년미래적금 — 3년 유지하다 갈아탄 이유
+            청년도약계좌 vs 청년미래적금 — 3년이면 얼마 모일까
           </span>
           <p className="text-[11px] text-muted mt-0.5">자취 첫 달부터 적금 시작을 권하는 이유</p>
         </Link>
@@ -509,9 +505,9 @@ export default function FirstIndependencePage() {
           className="block bg-surface border border-line rounded-[var(--radius)] p-3.5 hover:border-primary/40 transition-colors no-underline"
         >
           <span className="text-[13px] font-bold text-text">
-            서울 청년정책 총정리 — 지역별 추가 지원 확인
+            서울 청년 정책 총정리 — 겹쳐 받는 조합
           </span>
-          <p className="text-[11px] text-muted mt-0.5">관악구·노원구·은평구 등 자치구별 혜택</p>
+          <p className="text-[11px] text-muted mt-0.5">서울시 주요 청년 지원 정책 모아보기</p>
         </Link>
       </div>
 
@@ -527,7 +523,7 @@ export default function FirstIndependencePage() {
 
       {/* 면책 */}
       <div className="mt-4 p-3 bg-green-bg rounded-xl text-[11px] text-muted leading-relaxed">
-        본 가이드는 개인 경험을 바탕으로 작성된 참고 정보입니다. 정책의 세부 조건·금액·신청 기간은
+        본 가이드는 공식 공고를 바탕으로 작성한 참고 정보입니다. 정책의 세부 조건·금액·신청 기간은
         연도 및 지자체에 따라 달라질 수 있으므로, 최종 신청 전 반드시 공식 사이트에서 확인하세요.
         <br />
         출처:{' '}
@@ -549,7 +545,7 @@ export default function FirstIndependencePage() {
           서울주거포털
         </a>
         <br />
-        작성자: 김태양 · 관악구 서울대입구 거주, 월세 지원 200만 원·이사비 20만 원 수령
+        최종 검토 2026년 12월 23일 · 서울주거포털·복지로·청년몽땅정보통 공고 기준
       </div>
     </>
   );

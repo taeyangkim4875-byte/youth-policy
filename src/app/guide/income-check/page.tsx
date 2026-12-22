@@ -4,6 +4,7 @@ import { FaqJsonLd } from '@/components/JsonLd';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/guide/income-check' },
   title: '내 소득, 중위소득 몇 %일까 — 1분이면 계산 끝',
   description:
     '건강보험료 고지서 한 장이면 1분 만에 끝나요. 2026년 가구원수별 표와 세전·세후 헷갈리는 부분, 부모님 소득 합산 여부까지 예시로 계산해봤어요.',
@@ -358,18 +359,16 @@ export default function IncomeCheckGuidePage() {
             </p>
           </div>
 
-          {/* 예시 4 - 작가 경험 */}
+          {/* 예시 4 - 소득 0원 */}
           <div className="bg-green-bg rounded-[var(--radius)] p-3">
             <p className="text-[12px] font-bold text-text mb-1">
-              내 경험 — 취준 시절 소득 0원이었을 때
+              예시 4 — 소득이 0원인 취업준비생
             </p>
             <p className="text-[11px] text-text leading-relaxed">
-              저는 취업준비 시절에 아르바이트도 안 하고 공부에만 집중했던 기간이 있었는데,
-              그때 소득이 문자 그대로 0원이었습니다. 중위소득 0%니까 모든 소득 기준에 해당하더군요.
-              중위소득 50% 이하 정책까지 신청할 수 있었고, 덕분에 서울시 청년 수당이나
-              고용노동부 구직활동 지원금 같은 정책을 받을 수 있었습니다.
-              &ldquo;나는 소득이 없으니 지원이 안 되겠지&rdquo;라고 포기하지 마세요.
-              오히려 소득이 없을수록 더 많은 정책에 해당됩니다.
+              소득이 0원이면 중위소득 0%로 계산되어 대부분의 소득 상한을 충족합니다. 다만 정책마다
+              소득이 있어야 가입할 수 있는 제도(청년미래적금, 청년도약계좌 등)가 있고, 국민취업지원제도
+              1유형처럼 가구소득·재산·취업경험 요건을 함께 보는 제도도 있습니다. 공고문의 자격 요건과
+              제외 대상을 함께 확인하세요.
             </p>
           </div>
         </div>
@@ -423,7 +422,7 @@ export default function IncomeCheckGuidePage() {
       <div className="mt-4 p-3 bg-green-bg rounded-[var(--radius)] text-[11px] text-muted leading-relaxed">
         본 정보는 참고용입니다. 중위소득 기준은 매년 변경되며, 정책마다 적용 기준이 다를 수 있습니다.
         실제 신청 시에는 각 정책의 공식 안내문과 주관기관(복지로, 고용노동부, 지자체 등)을 반드시 확인하세요.
-        작성자: 김태양 (zxcv0888@naver.com)
+        최종 검토: 2026년 12월 23일 · 김태양 (zxcv0888@naver.com)
       </div>
     </>
   );

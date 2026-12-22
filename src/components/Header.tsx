@@ -8,8 +8,9 @@ const GUIDES = [
   { label: '서울 정책 조합', href: '/guide/seoul' },
   { label: '경기도 정책 조합', href: '/guide/gyeonggi' },
   { label: '부산 정책 조합', href: '/guide/busan' },
-  { label: '주거정책 가이드', href: '/guide/housing' },
-  { label: '전세대출 비교', href: '/guide/housing-loan' },
+  { label: '서울 월세·이사비', href: '/guide/housing' },
+  { label: '주거지원 비교표', href: '/guide/housing-compare-2026' },
+  { label: '청년 전세대출', href: '/guide/housing-loan' },
   { label: '적금 비교', href: '/guide/finance' },
   { label: '적금 총정리', href: '/guide/savings-compare' },
   { label: '취준생 지원금', href: '/guide/job-seeker' },
@@ -17,12 +18,15 @@ const GUIDES = [
   { label: '자취 시작 가이드', href: '/guide/first-independence' },
   { label: '신혼부부 정책', href: '/guide/newlywed' },
   { label: '중위소득 확인법', href: '/guide/income-check' },
+  { label: '2026·2027 중위소득 표', href: '/guide/median-income-2026' },
   { label: '용어 사전', href: '/guide/terms' },
   { label: '신청 체크리스트', href: '/guide/checklist' },
   { label: '정책 캘린더', href: '/guide/timeline' },
   { label: '흔한 실수 7가지', href: '/guide/common-mistakes' },
   { label: '탈락 사유 TOP 5', href: '/guide/rejection-reasons' },
-  { label: '5개 정책 신청 후기', href: '/guide/apply-experience' },
+  { label: '5개 정책 신청 실전', href: '/guide/apply-experience' },
+  { label: '지원금 수령 후 신고', href: '/guide/after-receipt' },
+  { label: '취·창업 지원 비교', href: '/guide/youth-startup-support' },
 ];
 
 export default function Header() {

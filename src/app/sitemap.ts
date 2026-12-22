@@ -35,6 +35,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/guide/common-mistakes`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/guide/rejection-reasons`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/guide/apply-experience`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${base}/guide/housing-compare-2026`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${base}/guide/median-income-2026`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${base}/guide/youth-startup-support`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${base}/guide/after-receipt`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/deadline`, lastModified: now, changeFrequency: 'daily', priority: 0.8 },
     { url: `${base}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${base}/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.4 },
@@ -62,7 +66,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           .from('policies')
           .select('id, updated_at, summary, benefit, how_to_apply, raw_eligibility, min_age, max_age, apply_url, apply_end')
           .eq('status', 'active')
+          // updated_at 이 같은 정책이 수백 건이라 정렬 기준을 id 로 고정해야
+          // 페이지 사이에 같은 정책이 두 번 나오거나 빠지지 않는다.
           .order('updated_at', { ascending: false })
+          .order('id', { ascending: true })
           .range(from, from + PAGE_SIZE - 1);
 
         if (error || !data || data.length === 0) break;

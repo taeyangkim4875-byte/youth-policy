@@ -4,13 +4,14 @@ import { FaqJsonLd } from '@/components/JsonLd';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: '신청했는데 왜 떨어졌을까 — 탈락 사유 TOP 5',
+  alternates: { canonical: '/guide/rejection-reasons' },
+  title: '신청했는데 왜 떨어졌을까 — 탈락 사유 5가지와 대처법',
   description:
-    '소득은 세전 기준이라 생각보다 높게 잡히고, 전입신고를 미루면 거주 요건에서 걸려요. 실제로 많이 떨어지는 이유 5가지와 다음엔 통과하는 법.',
+    '소득은 세전 기준이라 생각보다 높게 잡히고, 전입신고를 미루면 거주 요건에서 걸려요. 공고문에서 자주 걸리는 탈락 사유 5가지와 다음엔 통과하는 방법을 정리했습니다.',
   openGraph: {
-    title: '신청했는데 왜 떨어졌을까 — 탈락 사유 TOP 5',
+    title: '신청했는데 왜 떨어졌을까 — 탈락 사유 5가지와 대처법',
     description:
-      '소득은 세전 기준이라 생각보다 높게 잡히고, 전입신고를 미루면 거주 요건에서 걸려요. 실제로 많이 떨어지는 이유 5가지와 다음엔 통과하는 법.',
+      '소득은 세전 기준이라 생각보다 높게 잡히고, 전입신고를 미루면 거주 요건에서 걸려요. 공고문에서 자주 걸리는 탈락 사유 5가지와 다음엔 통과하는 방법을 정리했습니다.',
     url: 'https://youth.moduncalc.com/guide/rejection-reasons',
   },
 };
@@ -26,7 +27,7 @@ export default function RejectionReasonsPage() {
           },
           {
             q: '청년 정책 신청 후 탈락하면 이의신청을 할 수 있나요?',
-            a: '네, 가능합니다. 탈락 통보 후 보통 7~14일 이내에 담당 부서에 전화하거나 온라인 포털을 통해 이의신청을 할 수 있습니다. 탈락 사유를 정확히 파악하고, 해당 사유가 착오나 서류 오류에 의한 것이라면 소명 자료를 첨부해 신청하면 됩니다.',
+            a: '기관과 사업마다 다르지만 이의신청 기간을 두는 경우가 많습니다. 예를 들어 2026년 서울시 청년 중개보수·이사비 지원은 서류심사 결과 통보일부터 10일 이내에 청년몽땅정보통 마이페이지에서 소명·보완자료를 낼 수 있었습니다. 탈락 통보서에 적힌 기간과 방법을 먼저 확인하세요.',
           },
           {
             q: '국가 월세 지원을 받으면 지자체 월세 지원도 중복으로 받을 수 있나요?',
@@ -44,7 +45,7 @@ export default function RejectionReasonsPage() {
           청년 정책 탈락 사유 TOP 5와 대처법
         </h1>
         <p className="text-[13px] text-muted">
-          작성: 김태양 · 2026.08.13 · 읽는 데 6분
+          최종 검토: 2026년 12월 23일 · 공식 공고 기준 · 김태양 · 읽는 데 6분
         </p>
       </div>
 
@@ -52,19 +53,18 @@ export default function RejectionReasonsPage() {
       <Card>
         <h2 className="text-[13px] font-extrabold mb-3">&ldquo;왜 탈락했을까?&rdquo; — 신청했는데 떨어지는 진짜 이유들</h2>
         <p className="text-[12px] text-text leading-relaxed mb-3">
-          저는 서울시 청년 월세 지원과 이사비를 직접 받은 경험이 있습니다. 운이 좋았던 게 아니라,
-          신청 전에 조건을 꼼꼼히 따진 덕분이었습니다. 그 과정에서 주변 친구들이 탈락했다는
-          소식을 꽤 많이 들었습니다. 이유를 들어보면 &ldquo;그거 미리 알았으면 됐을 텐데&rdquo;
-          싶은 것들이 대부분이었습니다.
+          청년 지원금 신청에서 탈락하는 이유는 대부분 예측할 수 있습니다. 세전 소득을 잘못
+          계산했거나, 전입신고를 미뤘거나, 공고문의 거주 기간·서류 유효기간을 놓친 경우입니다.
+          아래는 공고문과 심사 기준을 정리하면서 반복적으로 확인된 다섯 가지 사유와 대처법입니다.
         </p>
         <p className="text-[12px] text-text leading-relaxed mb-3">
-          특히 억울한 건, 자격이 충분한데도 서류 유효기간이 하루 넘어서 탈락하거나,
-          만 나이를 세는 나이로 착각해서 신청 자체를 포기하는 경우였습니다.
-          이 글은 그런 분들을 위해 씁니다.
+          자격이 충분한데도 서류 발급일이나 거주 기간이 하루 어긋나 떨어지는 경우가 많습니다.
+          신청 전에 공고문의 자격 기준과 제출 서류의 기준일을 확인하는 데 이 글을 쓰세요.
         </p>
         <div className="bg-amber-bg rounded-[var(--radius)] p-3 text-[12px] text-text">
-          <strong className="text-amber">주의:</strong> 아래 내용은 실제 사례와 공고문 분석을 바탕으로
-          작성했습니다. 정책마다 세부 조건이 다르므로 반드시 본인이 신청하는 공고문 원문을 확인하세요.
+          <strong className="text-amber">주의:</strong> 아래 내용은 공고문과 공공기관 안내에서 공통적으로
+          확인되는 기준을 정리한 것입니다. 정책마다 세부 조건이 다르므로 반드시 본인이 신청하는 공고문
+          원문을 확인하세요.
         </div>
       </Card>
 
@@ -81,18 +81,19 @@ export default function RejectionReasonsPage() {
           훌쩍 올라가 있는 경우가 있습니다.
         </p>
         <p className="text-[12px] text-text leading-relaxed mb-3">
-          친구 중 한 명은 연봉 협상 때 인상됐는데, 그걸 감안 안 하고 전년도 소득 기준으로
-          &ldquo;괜찮겠지&rdquo; 하고 신청했다가 탈락했습니다. 알고 보니 당해 소득이 반영되어
-          기준을 초과했던 거였습니다.
+          예를 들어 연봉이 인상된 해에는 전년도 소득만 보고 신청했다가, 심사 시점에 반영된 소득이
+          기준을 넘어 탈락하는 경우가 있습니다. 정책마다 전년도 소득을 볼지, 최근 소득을 볼지,
+          건강보험료 고지액을 볼지가 다르니 공고문의 기준 연도를 확인하세요.
         </p>
         <div className="bg-green-bg rounded-[var(--radius)] p-3 text-[12px] text-text mb-3">
           <strong className="text-green">대처법:</strong> 홈택스(hometax.go.kr)에서 &lsquo;소득금액증명원&rsquo;을
           발급해 실제 반영 금액을 미리 확인하세요. 신청 전에 기준 소득과 비교해보는 것이 필수입니다.
         </div>
         <div className="bg-amber-bg rounded-[var(--radius)] p-3 text-[12px] text-text">
-          <strong className="text-amber">팁:</strong> 부모와 같은 세대에 주민등록이 되어 있으면 가구 합산
-          소득으로 계산됩니다. 1인 가구로 <strong>전입신고(세대 분리)</strong>가 되어 있으면 본인
-          소득만 반영되어 기준을 통과할 수도 있습니다. 독립 자취 중이라면 전입신고 상태를 꼭 확인하세요.
+          <strong className="text-amber">팁:</strong> 정책에 따라 부모를 포함한 ‘원가구’ 소득까지 봅니다.
+          국토부 청년월세는 청년가구 소득 60% 이하와 원가구 소득 100% 이하를 함께 봅니다. 반면
+          서울시 청년월세는 신청인이 속한 가구의 건강보험·소득금액증명 기준으로 봅니다. 어떤 가구를
+          기준으로 삼는지 공고문에서 확인하세요.
         </div>
       </Card>
 
@@ -110,8 +111,7 @@ export default function RejectionReasonsPage() {
         <p className="text-[12px] text-text leading-relaxed mb-3">
           더 빠뜨리기 쉬운 건 <strong>거주 기간 요건</strong>입니다. 일부 정책은 해당 지자체에
           &ldquo;전입일로부터 3개월 이상 거주&rdquo; 같은 조건이 있습니다. 막 이사한 직후에
-          신청하면 이 기간 요건에서 걸립니다. 제 지인은 서울로 올라온 지 2개월 됐을 때 신청했다가
-          &ldquo;3개월 이상 거주 요건 미충족&rdquo;으로 탈락했습니다.
+          신청하면 이 기간 요건에서 걸릴 수 있으므로, 공고문의 거주 기간 요건을 먼저 확인하세요.
         </p>
         <div className="bg-green-bg rounded-[var(--radius)] p-3 text-[12px] text-text mb-3">
           <strong className="text-green">대처법:</strong> 이사하면 가능한 한 빨리(14일 이내 의무) 전입신고를
@@ -294,7 +294,7 @@ export default function RejectionReasonsPage() {
             href="/guide/housing"
             className="block p-3 bg-surface border border-line2 rounded-[var(--radius)] text-[12px] text-primary font-medium no-underline hover:bg-primary-bg transition-colors"
           >
-            청년 주거정책, 직접 받아본 후기와 신청 팁 →
+            서울시 청년월세지원·이사비 2026 신청 조건과 서류 →
           </Link>
           <Link
             href="/guide/first-independence"
@@ -319,7 +319,7 @@ export default function RejectionReasonsPage() {
 
       {/* 면책 고지 */}
       <div className="mt-4 p-3 bg-amber-bg rounded-[var(--radius)] text-[11px] text-muted leading-relaxed">
-        본 가이드는 실제 경험과 공개된 정책 공고문을 바탕으로 작성된 개인 의견입니다.
+        본 가이드는 공개된 정책 공고문과 기관 안내를 바탕으로 작성한 참고 정보입니다.
         정책의 세부 조건(소득 기준, 거주 기간, 중복 수혜 여부 등)은 연도 및 지자체에 따라
         달라질 수 있습니다. 최종 판단은 반드시 해당 정책의 공식 공고문 또는 담당 기관에
         직접 문의해 확인하세요.

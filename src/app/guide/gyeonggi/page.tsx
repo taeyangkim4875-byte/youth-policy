@@ -4,6 +4,7 @@ import { FaqJsonLd } from '@/components/JsonLd';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/guide/gyeonggi' },
   title: '경기도 청년이면 연 최대 462만 원 — 기본소득부터 월세까지',
   description:
     '24세 경기도 청년 기본소득 연 100만 원, 면접 볼 때마다 5만 원, 월세 20만 원까지. 소득 기준 없이 받는 것부터 챙기는 순서대로 짚었어요.',
@@ -43,7 +44,7 @@ export default function GyeonggiGuidePage() {
         경기도 청년이면 이것도 받을 수 있습니다
       </h1>
       <p className="text-[13px] text-muted mb-5">
-        동시에 받을 수 있는 정책 조합 · 경기도 거주 청년을 위해 공식 자료 기반으로 정리
+        동시에 받을 수 있는 정책 조합 · 최종 검토 2026년 12월 23일 · 경기도 공고 기준
       </p>
 
       {/* 총액 요약 카드 */}
@@ -123,7 +124,7 @@ export default function GyeonggiGuidePage() {
             </p>
             <div className="bg-green-bg rounded-lg p-2 mt-2 text-[11px] text-green">
               <strong>포인트:</strong> 경기도 지역 정책과 중복 가능한 전국 정책입니다.
-              2026년 12월 4일 기준 모집 기간이 아니고, 3차 모집이 2027년 1분기로 예고되어
+              2026년 12월 4일 기준 모집 기간이 아니고, 3차 모집 일정은 아직 공고되지 않아
               있습니다.{' '}
               <Link href="/guide/finance" className="text-primary no-underline hover:underline">
                 적금 비교 상세 →
@@ -135,11 +136,11 @@ export default function GyeonggiGuidePage() {
           <div className="border border-line rounded-xl p-3">
             <div className="flex items-center justify-between mb-1">
               <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-green-bg text-green">고용</span>
-              <span className="text-[12px] font-extrabold text-green">월 최대 50만 원</span>
+              <span className="text-[12px] font-extrabold text-green">2026년 월 60만 원</span>
             </div>
             <h3 className="text-[14px] font-extrabold text-text">국민취업지원제도 (1유형)</h3>
             <p className="text-[12px] text-muted mt-1">
-              전국 · 구직촉진수당 월 50만 원 × 최대 6개월 (300만 원) · 소득·재산 기준
+              전국 · 2026년 구직촉진수당 월 60만 원 × 6개월 · 소득·재산 기준
             </p>
             <div className="bg-green-bg rounded-lg p-2 mt-2 text-[11px] text-green">
               <strong>포인트:</strong> 경기도 기본소득, 면접수당과 중복 수혜 가능합니다.
@@ -306,7 +307,7 @@ export default function GyeonggiGuidePage() {
           <div className="flex gap-2">
             <span className="flex items-center justify-center w-5 h-5 rounded-md bg-primary-bg text-primary text-[11px] font-bold shrink-0">1</span>
             <div>
-              <strong>청년미래적금</strong> — 모집 기간에 은행 앱에서 가입 (3차는 2027년 1분기 예정)
+              <strong>청년미래적금</strong> — 모집 기간에 은행 앱에서 가입 (3차 일정은 금융위원회 공고 확인)
             </div>
           </div>
           <div className="flex gap-2">
@@ -420,7 +421,7 @@ export default function GyeonggiGuidePage() {
       <div className="mt-4 p-3 bg-green-bg rounded-xl text-[11px] text-muted leading-relaxed">
         본 가이드는 공식 자료(경기도 일자리재단, 경기도 복지포털, 고용24) 기반으로 경기도 거주 청년을 위해 정리한 참고 정보입니다.
         정책 조건·모집 일정은 변경될 수 있으니 신청 전 공식 사이트에서 반드시 확인하세요.
-        <br />작성자: 김태양 · 경기도 거주 청년을 위해 공식 자료 기반으로 직접 정리
+        <br />최종 검토 2026년 12월 23일 · 경기도청·중앙부처 공식 자료 기준 · 김태양
       </div>
     </>
   );

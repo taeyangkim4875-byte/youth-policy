@@ -4,6 +4,7 @@ import { FaqJsonLd } from '@/components/JsonLd';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/guide/busan' },
   title: '부산 청년이면 연 최대 570만 원 — 서울보다 실속 있는 조합',
   description:
     '월세 120만 원에 면접교통비, 창업지원금 300만 원까지. 부산은 월세가 서울의 절반이라 실생활 부담이 더 줄어요. 부산에서만 되는 정책과 신청 순서.',
@@ -43,7 +44,7 @@ export default function BusanGuidePage() {
         부산 청년이면 이 정책들 놓치지 마세요
       </h1>
       <p className="text-[13px] text-muted mb-5">
-        동시에 받을 수 있는 정책 조합 · 부산 거주 청년 대상 자료 기반
+        동시에 받을 수 있는 정책 조합 · 최종 검토 2026년 12월 23일 · 부산시 공고 기준
       </p>
 
       {/* 총액 요약 */}
@@ -138,7 +139,7 @@ export default function BusanGuidePage() {
             </p>
             <div className="bg-green-bg rounded-lg p-2 mt-2 text-[11px] text-green">
               <strong>실용 팁:</strong> 부산 거주자도 전국 공통 혜택을 그대로 받습니다. 다만
-              모집 기간에만 가입할 수 있어(3차는 2027년 1분기 예정) 공고를 챙겨야 합니다.{' '}
+              모집 기간에만 가입할 수 있어(3차 일정은 금융위원회 공고 확인) 공고를 챙겨야 합니다.{' '}
               <Link href="/guide/finance" className="text-primary no-underline hover:underline">
                 적금 비교 상세 →
               </Link>
@@ -284,7 +285,7 @@ export default function BusanGuidePage() {
           <div className="flex gap-2">
             <span className="flex items-center justify-center w-5 h-5 rounded-md bg-primary-bg text-primary text-[11px] font-bold shrink-0">1</span>
             <div>
-              <strong>청년미래적금</strong> — 모집 기간에 은행 앱에서 가입 (3차는 2027년 1분기 예정).
+              <strong>청년미래적금</strong> — 모집 기간에 은행 앱에서 가입 (3차 일정은 금융위원회 공고 확인).
             </div>
           </div>
           <div className="flex gap-2">
@@ -395,7 +396,7 @@ export default function BusanGuidePage() {
       <div className="mt-4 p-3 bg-green-bg rounded-xl text-[11px] text-muted leading-relaxed">
         본 정보는 공개된 자료를 바탕으로 정리한 참고용 가이드입니다. 정책 조건·금액·일정은 변경될 수 있으므로
         최종 자격 확인 및 신청은 부산시 청년정책 공식 홈페이지 또는 관할 구청에서 반드시 확인하세요.
-        <br />작성자: 김태양 · 부산 거주 청년을 위한 공개 자료 기반 연구 가이드
+        <br />최종 검토 2026년 12월 23일 · 부산시·중앙부처 공식 자료 기준 · 김태양
       </div>
     </>
   );

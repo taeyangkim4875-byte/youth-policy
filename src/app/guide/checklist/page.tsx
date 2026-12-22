@@ -4,6 +4,7 @@ import { FaqJsonLd } from '@/components/JsonLd';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/guide/checklist' },
   title: '주민센터 세 번 간 뒤에 만든 신청 서류 체크리스트',
   description:
     '등본·소득증명·신분증·통장 사본, 이 네 가지가 미리 있으면 대부분 바로 신청돼요. 정부24와 홈택스에서 5분이면 나오는 발급 순서까지 한 장에.',
@@ -46,7 +47,7 @@ export default function ChecklistGuidePage() {
         신청할 때 필요한 서류, 한 번에 정리했습니다
       </h1>
       <p className="text-[13px] text-muted mb-5">
-        한 번에 준비하는 체크리스트 · 작성: 김태양 · 2026년 8월 기준
+        한 번에 준비하는 체크리스트 · 최종 검토 2026년 12월 23일 · 김태양
       </p>
 
       {/* 도입 */}
@@ -221,22 +222,22 @@ export default function ChecklistGuidePage() {
         </div>
       </Card>
 
-      {/* 내 경험 */}
+      {/* 서류 실수 예방 */}
       <div className="bg-green-bg border border-line rounded-[var(--radius)] p-4 mb-3">
-        <p className="text-[12px] font-bold text-text mb-2">내 경험: 주민센터를 3번 갔다 온 이유</p>
+        <p className="text-[12px] font-bold text-text mb-2">서류 하나 빠지면 그날 접수가 끝납니다</p>
         <p className="text-[12px] text-text leading-relaxed mb-2">
-          월세 지원 신청하러 주민센터에 갔을 때, 첫 번째는 임대차계약서를 안 가져가서 허탕을 쳤습니다.
-          두 번째는 계약서는 챙겼는데 통장 사본이 없었고요. 세 번째에 드디어 모든 서류를 다 가져가서
-          신청을 마쳤습니다.
+          월세 지원·이사비 지원은 서류가 빠지면 현장에서 접수가 안 되거나, 심사에서 탈락하거나,
+          이의신청 때 추가 제출이 제한되기도 합니다. 특히 확정일자 있는 임대차계약서와 최근 3개월
+          월세 이체내역은 빠뜨리는 경우가 많습니다.
         </p>
         <p className="text-[12px] text-text leading-relaxed mb-2">
-          이사비 신청 때는 그 경험을 살려서 미리 서류 목록을 종이에 적고, 하나씩 체크하면서
-          챙겼더니 한 번에 끝냈습니다. 이게 별거 아닌 것 같아도 막상 현장에서 서류 하나 빠지면
-          줄 서고 기다린 시간이 다 날아가는 게 너무 아깝더라고요.
+          신청 전에 공고문의 ‘제출서류’ 목록을 종이에 적거나 화면에 띄워 두고 하나씩 체크하세요.
+          정부24·홈택스·건강보험공단에서 발급받은 서류는 PDF로 저장해 두면 온라인 신청에 바로 쓸 수
+          있습니다.
         </p>
         <p className="text-[12px] text-muted">
-          지금 생각해보면 전부 정부24에서 미리 발급해서 PDF로 저장해두고 프린트했으면
-          주민센터 갈 필요도 없었습니다. 온라인 신청이 가능한 정책은 온라인을 적극 활용하세요.
+          온라인 신청이 가능한 정책은 온라인을 활용하고, 방문이 필요하면 출발 전에 서류 목록을 한 번 더
+          확인하세요.
         </p>
       </div>
 
@@ -333,7 +334,7 @@ export default function ChecklistGuidePage() {
           className="block bg-surface border border-line rounded-[var(--radius)] p-3.5 hover:border-primary/40 transition-colors no-underline"
         >
           <span className="text-[13px] font-bold text-text">
-            주거 정책 가이드 — 월세 200만 원, 이사비 실수령 후기
+            서울시 청년월세지원·이사비 2026 신청 조건과 서류
           </span>
         </Link>
         <Link
@@ -355,7 +356,7 @@ export default function ChecklistGuidePage() {
       </div>
 
       <div className="mt-4 p-3 bg-green-bg rounded-xl text-[11px] text-muted leading-relaxed">
-        본 가이드는 개인 경험 및 공식 정보를 바탕으로 작성되었으며, 정책 조건은 연도와
+        본 가이드는 공식 정보를 바탕으로 작성되었으며, 정책 조건은 연도와
         지자체에 따라 달라질 수 있습니다. 최종 서류 목록은 반드시 해당 정책 공지문에서
         확인하세요.
         <br />
@@ -387,7 +388,7 @@ export default function ChecklistGuidePage() {
           건강보험공단
         </a>
         <br />
-        작성자: 김태양 · 월세 지원, 이사비 신청 등 다수 정책 직접 신청 경험
+        최종 검토 2026년 12월 23일 · 김태양
       </div>
     </>
   );

@@ -4,6 +4,7 @@ import { FaqJsonLd } from '@/components/JsonLd';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/guide/seoul' },
   title: '서울 청년이면 연 300~400만 원대 — 겹쳐 받는 조합',
   description:
     '월세 최대 240만 원에 이사비, 교통비, 적금 기여금까지. 서울에 무주택으로 살면 겹쳐 받을 수 있는 조합과 신청 순서를 실제 수령 경험으로 풀었어요.',
@@ -26,7 +27,7 @@ export default function SeoulGuidePage() {
           },
           {
             q: '서울 월세 지원 경쟁률이 높나요?',
-            a: '시기에 따라 다르지만, 직접 신청해본 경험상 생각보다 경쟁이 심하지 않았습니다. 자격 요건만 맞으면 받을 확률이 높습니다.',
+            a: '2026년 서울시 청년월세지원은 적격자를 대상으로 지원 구간별 전산 추첨으로 15,000명을 선정했습니다. 자격 요건만 맞는다고 확정되는 것은 아니므로, 모집 기간과 추첨 구간을 확인하고 국토부 청년월세 등 다른 사업과도 비교하세요.',
           },
         ]}
       />
@@ -39,7 +40,7 @@ export default function SeoulGuidePage() {
         서울 청년이면 이것까지 받을 수 있습니다
       </h1>
       <p className="text-[13px] text-muted mb-5">
-        동시에 받을 수 있는 정책 조합 · 실제 수령 경험 기반
+        동시에 받을 수 있는 정책 조합 · 최종 검토 2026년 12월 23일 · 2026년 공고 기준
       </p>
 
       {/* 총액 요약 */}
@@ -67,9 +68,8 @@ export default function SeoulGuidePage() {
               최대 12개월, 총 240만 원 · 무주택 · 중위소득 150% 이하
             </p>
             <div className="bg-green-bg rounded-lg p-2 mt-2 text-[11px] text-green">
-              <strong>내 경험:</strong> 관악구 살 때 10개월간 받았어요 (총 200만 원).
-              취업 준비 중이었는데 경쟁은 생각보다 심하지 않았거든요.
-              주민센터에서 신청했어요.
+              <strong>2026년 기준:</strong> 서울 거주 19~39세 무주택, 보증금 8천만 원·월세
+              60만 원 이하, 가구 중위소득 48% 초과~150% 이하. 서울주거포털 온라인 신청.
             </div>
             <p className="text-[11px] text-muted mt-1.5">
               <a href="https://housing.seoul.go.kr" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">서울주거포털</a>에서 모집 일정 확인
@@ -87,8 +87,8 @@ export default function SeoulGuidePage() {
               1회 지원 · 무주택 · 중위소득 150% 이하
             </p>
             <div className="bg-green-bg rounded-lg p-2 mt-2 text-[11px] text-green">
-              <strong>내 경험:</strong> 20만 원 받았어요. 선착순이라 빨리 신청하는 게 좋거든요.
-              직장인 아닐 때 소득 기준이 넉넉해서 쉽게 통과했어요.
+              <strong>2026년 기준:</strong> 2024년 1월 이후 서울로 이사한 19~39세 무주택
+              청년가구, 실비 최대 40만 원. 청년몽땅정보통에서 신청.
             </div>
             <p className="text-[11px] text-muted mt-1.5">
               <a href="https://housing.seoul.go.kr" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">서울주거포털</a>에서 모집 일정 확인
@@ -106,8 +106,8 @@ export default function SeoulGuidePage() {
               3년 만기 · 기여금 6~12% (월 최대 3만~6만 원) · 전국
             </p>
             <div className="bg-green-bg rounded-lg p-2 mt-2 text-[11px] text-green">
-              <strong>내 경험:</strong> 도약계좌를 3년 유지하고 미래적금으로 갈아탔어요.
-              갈아타면 3년이 새로 시작되니 남은 기간 기여금을 꼭 계산해 보세요.{' '}
+              <strong>2026년 기준:</strong> 3년 만기, 기여금 6%(일반형)·12%(우대형), 월 최대 50만 원.
+              도약계좌에서 갈아타면 3년이 새로 시작되니 남은 기간 기여금을 계산해 보세요.{' '}
               <Link href="/guide/finance" className="text-primary no-underline hover:underline">
                 자세한 비교 →
               </Link>
@@ -295,7 +295,7 @@ export default function SeoulGuidePage() {
           <div className="flex gap-2">
             <span className="flex items-center justify-center w-5 h-5 rounded-md bg-primary-bg text-primary text-[11px] font-bold shrink-0">1</span>
             <div>
-              <strong>청년미래적금</strong> — 모집 기간에 은행 앱에서 가입 (3차는 2027년 1분기 예정)
+              <strong>청년미래적금</strong> — 모집 기간에 은행 앱에서 가입 (3차 일정은 금융위원회 공고 확인)
             </div>
           </div>
           <div className="flex gap-2">
@@ -374,7 +374,7 @@ export default function SeoulGuidePage() {
 
       <div className="mt-4 p-3 bg-green-bg rounded-xl text-[11px] text-muted leading-relaxed">
         본 정보는 참고용이며, 최종 자격·신청은 공식 사이트에서 확인하세요.
-        <br />작성자: 김태양 · 서울 거주 당시 월세 지원·이사비·도약계좌 실제 수령 경험
+        <br />최종 검토 2026년 12월 23일 · 서울주거포털·청년몽땅정보통·금융위원회 공고 기준 · 김태양
       </div>
 
       {/* 출처 */}

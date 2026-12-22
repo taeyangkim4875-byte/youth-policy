@@ -43,6 +43,23 @@ export default async function DeadlinePage() {
   const within7 = urgent.filter((x) => x.daysLeft <= 7);
   const within30 = urgent.filter((x) => x.daysLeft > 7);
 
+  // 30일 이내 마감은 같은 날짜에 수백 건이 몰리기도 한다(예: 12월 31일 마감 200여 건).
+  // 카드 한 장마다 요약·지원내용·버튼이 들어가 HTML 이 1MB 를 넘었으므로,
+  // 날짜별로 묶고 큰 묶음은 앞의 몇 건만 카드로, 나머지는 가벼운 링크 목록으로 그린다.
+  const FEATURED_PER_DATE = 3;
+  const groupsByDate: { date: string; label: string; items: typeof within30 }[] = [];
+  for (const item of within30) {
+    const date = (item.policy.apply_end ?? '').slice(0, 10);
+    const found = groupsByDate.find((g) => g.date === date);
+    if (found) found.items.push(item);
+    else
+      groupsByDate.push({
+        date,
+        label: `${Number(date.slice(5, 7))}월 ${Number(date.slice(8, 10))}일`,
+        items: [item],
+      });
+  }
+
   // 마감일이 언제 몰리는지: 다음 4개월의 접수 마감 건수
   const monthBuckets: { key: string; label: string; count: number }[] = [];
   for (let i = 0; i < 4; i++) {
@@ -135,15 +152,62 @@ export default async function DeadlinePage() {
             <span className="text-[13px] font-extrabold text-text">30일 이내 마감</span>
             <span className="text-[11px] font-bold text-white bg-muted px-1.5 py-0.5 rounded">{within30.length}건</span>
           </div>
-          <div className="space-y-2 mb-4">
-            {within30.map(({ policy, daysLeft }) => (
-              <div key={policy.id} className="relative">
-                <div className="absolute top-3 right-3 z-10 text-[10px] font-bold text-primary bg-primary-bg px-1.5 py-0.5 rounded">
-                  D-{daysLeft}
-                </div>
-                <PolicyCard policy={policy} actions="compare" />
-              </div>
-            ))}
+          <div className="space-y-4 mb-4">
+            {groupsByDate.map((group) => {
+              const featured = group.items.slice(0, FEATURED_PER_DATE);
+              const rest = group.items.slice(FEATURED_PER_DATE);
+              const daysLeft = group.items[0].daysLeft;
+              return (
+                <section key={group.date} aria-label={`${group.label} 마감`}>
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <h3 className="text-[12.5px] font-extrabold text-text">
+                      {group.label} 마감
+                    </h3>
+                    <span className="text-[10.5px] font-bold text-muted">{group.items.length}건</span>
+                    <span className="ml-auto text-[10px] font-bold text-primary bg-primary-bg px-1.5 py-0.5 rounded">
+                      D-{daysLeft}
+                    </span>
+                  </div>
+                  <div className="space-y-2">
+                    {featured.map(({ policy }) => (
+                      <PolicyCard key={policy.id} policy={policy} actions="compare" />
+                    ))}
+                  </div>
+                  {rest.length > 0 && (
+                    <details className="mt-2 rounded-xl border border-line bg-surface">
+                      <summary className="cursor-pointer px-3 py-2.5 text-[12px] font-bold text-primary">
+                        {group.label} 마감 나머지 {rest.length}건 펼치기
+                      </summary>
+                      <ul className="m-0 list-none divide-y divide-line border-t border-line p-0">
+                        {rest.map(({ policy }) => (
+                          <li key={policy.id}>
+                            <Link
+                              href={`/policy/${policy.id}`}
+                              className="flex items-center gap-2 px-3 py-2 text-[12px] text-text no-underline hover:text-primary"
+                            >
+                              <span className="min-w-0 flex-1 truncate font-semibold">{policy.name}</span>
+                              <span className="shrink-0 text-[10.5px] text-muted">
+                                {(policy.regions ?? []).includes('전국')
+                                  ? '전국'
+                                  : (policy.regions ?? [])[0] ?? ''}
+                              </span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="border-t border-line px-3 py-2">
+                        <Link
+                          href="/policies?order=deadline"
+                          className="text-[11.5px] font-semibold text-primary no-underline hover:underline"
+                        >
+                          전체 정책을 마감 임박순으로 보기 →
+                        </Link>
+                      </div>
+                    </details>
+                  )}
+                </section>
+              );
+            })}
           </div>
         </>
       )}
@@ -160,7 +224,7 @@ export default async function DeadlinePage() {
             href="/guide"
             className="inline-block px-4 py-2.5 bg-primary text-white text-[12.5px] font-bold rounded-lg no-underline hover:bg-primary-d transition-colors"
           >
-            가이드 19편 보기 →
+            가이드 전체 보기 →
           </Link>
         </div>
       )}

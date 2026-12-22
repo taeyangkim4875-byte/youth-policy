@@ -117,7 +117,7 @@ export default async function PoliciesPage() {
               href="/guide"
               className="inline-block mt-3 text-[12px] text-primary font-semibold no-underline hover:underline"
             >
-              가이드 19편 전체 보기 →
+              가이드 23편 전체 보기 →
             </Link>
           </section>
         </>

@@ -4,13 +4,14 @@ import GuideExplorer from '@/components/GuideExplorer';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: '청년정책 가이드 19편 — 뭐부터 읽어야 할까',
+  alternates: { canonical: '/guide' },
+  title: '청년정책 가이드 23편 — 뭐부터 읽어야 할까',
   description:
-    '월세 200만 원 받아본 후기부터 전세대출 3종 비교, 탈락 사유 TOP 5까지. 처음이면 기초 지식 → 주거 → 금융 → 신청 실전 순서로 읽으면 서류 준비까지 한 번에 끝나요.',
+    '월세·전세대출·중위소득·취업·창업 지원금까지. 처음이면 기초 지식 → 주거 → 금융 → 신청 실전 순서로 읽으면 자격 판단부터 서류 준비까지 한 번에 정리됩니다.',
   openGraph: {
-    title: '청년정책 가이드 19편 — 뭐부터 읽어야 할까',
+    title: '청년정책 가이드 23편 — 뭐부터 읽어야 할까',
     description:
-      '월세 200만 원 받아본 후기부터 전세대출 3종 비교, 탈락 사유 TOP 5까지. 처음이면 기초 지식 → 주거 → 금융 → 신청 실전 순서로 읽으면 서류 준비까지 한 번에 끝나요.',
+      '월세·전세대출·중위소득·취업·창업 지원금까지. 처음이면 기초 지식 → 주거 → 금융 → 신청 실전 순서로 읽으면 자격 판단부터 서류 준비까지 한 번에 정리됩니다.',
     url: 'https://youth.moduncalc.com/guide',
   },
 };
@@ -23,13 +24,18 @@ const categories: GuideCategory[] = [
     items: [
       {
         href: '/guide/housing',
-        title: '청년 주거정책 후기와 신청 팁',
-        desc: '월세 지원, 전세임대, 행복주택 등 주거정책 경험담과 실전 팁',
+        title: '서울시 청년월세지원·이사비 2026',
+        desc: '월세 지원·이사비 신청 조건, 소득 기준, 준비 서류 정리',
       },
       {
         href: '/guide/housing-loan',
-        title: '청년 전세·주거 대출 비교',
-        desc: '버팀목, 중소기업 전세대출 등 청년 대출 상품 조건과 금리 비교',
+        title: '2026 청년 전세대출 — 청년전용 버팀목',
+        desc: '청년전용 버팀목 조건·금리·한도, 중기청 신규 접수 종료와 우대금리',
+      },
+      {
+        href: '/guide/housing-compare-2026',
+        title: '2026~2027 청년 주거지원 비교표',
+        desc: '월세·중개보수·전세대출·전세임대·행복주택을 한 표로 비교',
       },
       {
         href: '/guide/first-independence',
@@ -91,6 +97,11 @@ const categories: GuideCategory[] = [
         title: '신혼부부 정책 총정리',
         desc: '신혼부부 전세대출, 주거지원, 출산 관련 정책 한눈에 보기',
       },
+      {
+        href: '/guide/youth-startup-support',
+        title: '청년 취·창업 지원 비교',
+        desc: '국민취업지원·내일배움카드·창업사관학교·예비창업패키지·청년창업자금',
+      },
     ],
   },
   {
@@ -103,13 +114,18 @@ const categories: GuideCategory[] = [
       },
       {
         href: '/guide/timeline',
-        title: '2026년 하반기 정책 신청 캘린더',
+        title: '2026년 청년 정책 신청 캘린더',
         desc: '월별 주요 정책 신청 일정과 마감 기한 정리',
       },
       {
         href: '/guide/apply-experience',
-        title: '실제 정책 신청 경험담',
-        desc: '정책 발견부터 신청, 수령까지 실제 과정을 공유합니다',
+        title: '청년 정책 5개 신청 실전 정리',
+        desc: '월세·이사비·청년미래적금·K-패스를 공식 공고 기준으로 정리',
+      },
+      {
+        href: '/guide/after-receipt',
+        title: '지원금 받은 뒤 변경 신고·환수 예방',
+        desc: '이사·취업·군입대 때 해야 할 신고와 중지 사유 체크리스트',
       },
       {
         href: '/guide/common-mistakes',
@@ -118,7 +134,7 @@ const categories: GuideCategory[] = [
       },
       {
         href: '/guide/rejection-reasons',
-        title: '정책 탈락 사유와 대처법',
+        title: '정책 탈락 사유 5가지와 대처법',
         desc: '탈락 통보를 받았을 때 확인할 사항과 이의신청 방법',
       },
       {
@@ -140,6 +156,11 @@ const categories: GuideCategory[] = [
         href: '/guide/income-check',
         title: '내 소득 기준 확인하는 법',
         desc: '건강보험료, 홈택스 등으로 내 소득분위를 확인하는 방법',
+      },
+      {
+        href: '/guide/median-income-2026',
+        title: '2026·2027 기준 중위소득 표',
+        desc: '60%·100%·120%·150%·200% 금액과 가구원수·세전 소득 계산법',
       },
     ],
   },
@@ -166,7 +187,7 @@ export default function GuidePage() {
         <p className="text-[12.5px] text-text leading-relaxed mb-2.5">
           청년 지원금은 주거·금융·취업·지역 사업이 서로 다른 기관에서 운영되기 때문에, 한 곳만
           보면 받을 수 있는 제도를 절반도 못 찾는 경우가 많습니다. 이 가이드는 처음 신청하시는
-          분이 어디서부터 확인해야 하는지를 기준으로 19편을 나눠 정리했습니다.
+          분이 어디서부터 확인해야 하는지를 기준으로 23편을 나눠 정리했습니다.
         </p>
         <p className="text-[12px] text-muted leading-relaxed mb-3">
           처음이라면 <strong className="text-text">기초 지식 → 주거 → 금융·자산 → 신청 실전</strong>{' '}
@@ -189,7 +210,7 @@ export default function GuidePage() {
       <Card className="mb-4">
         <h2 className="text-[15px] font-extrabold text-text mb-1">2026년 청년 지원금 신청 전략</h2>
         <p className="text-[12px] text-muted mb-3">
-          가이드 19편을 한 번에 다 읽기 어렵다면, 아래 다섯 가지만 기억하시면 됩니다.
+          가이드 23편을 한 번에 다 읽기 어렵다면, 아래 다섯 가지만 기억하시면 됩니다.
         </p>
         <ol className="space-y-3">
           {[

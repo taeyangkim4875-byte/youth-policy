@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: '문의',
   description:
     '정책 정보가 틀렸다거나, 이 기능이 있으면 좋겠다 싶으시면 메일 주세요. 운영자 김태양이 직접 읽고 2~3일 안에 답장드려요.',
+  alternates: { canonical: '/contact' },
   openGraph: {
     title: '문의 — 모든 지원금',
     description:
@@ -35,8 +36,9 @@ export default function ContactPage() {
           </a>
         </div>
         <p className="text-[12px] text-muted leading-relaxed mt-3">
-          보통 2~3일 안에 답변드립니다. 정책 정보 오류 제보는 사실 확인 후
-          반영하며, 반영된 내용은 해당 가이드 페이지에 바로 업데이트됩니다.
+          영업일 기준 보통 2~3일 안에 답변드립니다. 정책 정보 오류 제보는
+          온통청년 원문과 해당 기관 공고문을 대조해 확인한 뒤 반영하며, 수정한
+          내용은 해당 정책·가이드 페이지에 바로 반영하고 검토일을 갱신합니다.
         </p>
       </Card>
 
@@ -44,8 +46,9 @@ export default function ContactPage() {
         <h2 className="text-lg font-bold mb-3">이런 내용을 보내주시면 됩니다</h2>
         <ul className="text-sm text-text leading-relaxed space-y-2 list-disc pl-4">
           <li>
-            <strong>정책 정보 오류 제보</strong> — 정책명과 함께 잘못된 부분(금액,
-            자격 요건, 신청 기간 등)을 알려주시면 공식 공고를 확인해 수정하겠습니다.
+            <strong>정책 정보 오류 제보</strong> — 정책명, 잘못된 부분(금액·자격
+            요건·신청 기간 등), 확인하신 공식 공고 링크를 함께 보내주시면 대조 후
+            수정하겠습니다. 공고 원문이 맞으면 그 근거를 함께 답신드립니다.
           </li>
           <li>
             <strong>다루었으면 하는 정책 제안</strong> — 거주 지역과 상황(취준생,

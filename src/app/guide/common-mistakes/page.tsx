@@ -4,6 +4,7 @@ import { FaqJsonLd } from '@/components/JsonLd';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/guide/common-mistakes' },
   title: '몰라서 못 받는 지원금 — 신청할 때 많이 하는 실수 7가지',
   description:
     '직장인은 안 된다는 착각, 서류 하나 빠뜨려 두 번 방문, 선착순이라 첫날 놓친 이사비. 자격이 되는데도 못 받는 이유 7가지와 피하는 법.',
@@ -46,7 +47,7 @@ export default function CommonMistakesPage() {
         청년 정책 신청할 때 진짜 많이 하는 실수 7가지
       </h1>
       <p className="text-[13px] text-muted mb-5">
-        나도 이거 몰라서 놓쳤다 · 작성: 김태양 · 2026년 8월 기준
+        공식 공고 기준 체크리스트 · 최종 검토 2026년 12월 23일 · 김태양
       </p>
 
       {/* 도입 */}
@@ -89,10 +90,8 @@ export default function CommonMistakesPage() {
           라는 문구를 직접 확인하기 전까지는 포기하지 마세요. 대부분은 가능합니다.
         </div>
         <div className="bg-green-bg rounded-[var(--radius)] p-3 text-[12px] text-text">
-          <strong>내 이야기:</strong> 취업 준비하던 시절 같이 학원 다니던 직장인 친구가
-          있었는데, 월세 지원 얘기를 꺼냈더니 &ldquo;나 직장인인데 돼?&rdquo;라고 묻더라고요.
-          같이 확인해봤더니 소득 기준만 맞으면 됐고, 결국 그 친구도 신청해서 받았습니다.
-          본인이 자격이 되는지 아닌지는 공고문을 직접 봐야 알 수 있어요.
+          <strong>확인 방법:</strong> 월세 지원은 취업 여부를 요건으로 두지 않는 경우가 많습니다.
+          본인이 자격이 되는지는 공고문의 ‘신청 자격’과 ‘제외 대상’을 직접 확인해야 알 수 있습니다.
         </div>
       </Card>
 
@@ -121,10 +120,9 @@ export default function CommonMistakesPage() {
           확인하는 게 제일 확실합니다.
         </div>
         <div className="bg-green-bg rounded-[var(--radius)] p-3 text-[12px] text-text">
-          <strong>내 이야기:</strong> 저도 월세 지원 신청 때 임대차계약서를 안 가져가서
-          주민센터를 두 번 방문했습니다. 첫 번째 갔을 때 이미 번호표 뽑고 한참 기다린
-          뒤였는데 담당자분이 &ldquo;계약서가 없으면 접수가 안 된다&rdquo;고 하시더라고요.
-          그 이후로는 가기 전에 무조건 공고문 서류 목록 다시 확인합니다.
+          <strong>확인 방법:</strong> 서울시 청년월세지원은 확정일자 있는 임대차계약서 전체 사본과
+          최근 3개월 월세 이체확인증이 필수입니다. 필수서류를 빠뜨리면 자격요건 심사에서 탈락하고
+          이의신청 때 추가 제출도 어렵습니다.
         </div>
       </Card>
 
@@ -153,10 +151,9 @@ export default function CommonMistakesPage() {
           바로 신청하세요. 늦어도 당일 내로는 해두는 게 좋습니다.
         </div>
         <div className="bg-green-bg rounded-[var(--radius)] p-3 text-[12px] text-text">
-          <strong>내 이야기:</strong> 이사비 지원은 선착순이라는 걸 미리 알았기 때문에,
-          모집 시작 당일 오전에 바로 서류 챙겨서 주민센터에 갔습니다. 덕분에 받을 수
-          있었는데, 그 뒤에 알아본 친구는 3일 뒤에 갔다가 이미 마감됐다는 말을
-          들었습니다. 공고문에 선착순 여부가 꼭 나와 있으니 확인하세요.
+          <strong>확인 방법:</strong> 공고문에 ‘선착순’이나 ‘예산 소진 시 조기 마감’이 적혀 있으면
+          모집 시작일에 바로 신청하세요. 접수 마감일이 정해져 있어도 예산이 먼저 소진되면 기간 내라도
+          마감됩니다.
         </div>
       </Card>
 
@@ -263,11 +260,9 @@ export default function CommonMistakesPage() {
           좋습니다.
         </div>
         <div className="bg-green-bg rounded-[var(--radius)] p-3 text-[12px] text-text">
-          <strong>내 이야기:</strong> 저도 처음에는 정책이 있는지 자체를 몰랐고, 우연히
-          커뮤니티 글에서 서울시 월세 지원을 알게 됐습니다. 그때가 모집 마감 사흘
-          전이라 겨우 신청할 수 있었는데, 만약 일주일만 늦게 알았으면 그 회차는
-          그냥 날렸을 거예요. 그 이후로 온통청년 앱 알림 켜두고 지자체 카카오 채널도
-          몇 개 구독해뒀습니다.
+          <strong>확인 방법:</strong> 모집 기간이 2주 안팎으로 짧은 사업이 많습니다(2026년 서울시
+          청년월세는 5월 6~19일, 중개보수·이사비는 8월 18~31일). 온통청년 앱 알림이나 거주 지자체
+          공식 채널을 구독해 두고, 관심 정책의 전년도 모집 시기를 달력에 표시해 두세요.
         </div>
       </Card>
 
@@ -307,7 +302,7 @@ export default function CommonMistakesPage() {
           className="block bg-surface border border-line rounded-[var(--radius)] p-3.5 hover:border-primary/40 transition-colors no-underline"
         >
           <span className="text-[13px] font-bold text-text">
-            청년 주거정책 — 월세 200만 원 받은 후기와 신청 팁
+            서울시 청년월세지원·이사비 2026 신청 조건과 서류
           </span>
         </Link>
         <Link
@@ -338,7 +333,7 @@ export default function CommonMistakesPage() {
 
       {/* 면책 고지 */}
       <div className="mt-4 p-3 bg-green-bg rounded-[var(--radius)] text-[11px] text-muted leading-relaxed">
-        본 가이드는 개인 경험과 공개된 정책 정보를 바탕으로 작성되었습니다. 정책의
+        본 가이드는 공개된 정책 정보와 공고문을 바탕으로 작성되었습니다. 정책의
         세부 조건과 신청 방법은 연도·지자체·회차에 따라 달라질 수 있으니, 실제 신청
         전에는 반드시 해당 정책의 공식 공고문을 직접 확인하세요.
         <br />
@@ -351,7 +346,7 @@ export default function CommonMistakesPage() {
         >
           한국고용정보원 온통청년
         </a>{' '}
-        · 작성자: 김태양
+        · 최종 검토 2026년 12월 23일 · 김태양
       </div>
     </>
   );

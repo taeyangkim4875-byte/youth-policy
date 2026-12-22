@@ -113,6 +113,7 @@ export async function fetchLightPolicies(): Promise<PolicyLight[]> {
         .select(POLICY_LIGHT_COLUMNS)
         .eq('status', 'active')
         .order('updated_at', { ascending: false })
+        .order('id', { ascending: true })
         .range(from, from + PAGE_SIZE - 1);
     })
   );

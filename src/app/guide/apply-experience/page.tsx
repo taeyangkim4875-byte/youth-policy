@@ -4,29 +4,103 @@ import { FaqJsonLd } from '@/components/JsonLd';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: '5개 직접 신청해봤습니다 — 실수령액·난이도 솔직 후기',
+  title: '청년 정책 5개 신청 실전 정리 — 월세·이사비·적금·교통비',
   description:
-    '월세 200만 원, 이사비 20만 원, 적금 기여금까지 실제로 들어온 금액과 걸린 시간. 어디가 제일 쉬웠고 어디서 헤맸는지 솔직하게 적었어요.',
+    '서울시 청년월세지원, 국토부 청년월세, 이사비·중개보수, 청년도약계좌·청년미래적금, K-패스를 공식 공고 기준으로 정리했습니다. 자격·서류·신청 창구·헷갈리는 순서를 한 번에 확인하세요.',
+  alternates: { canonical: '/guide/apply-experience' },
   openGraph: {
-    title: '5개 직접 신청해봤습니다 — 실수령액·난이도 후기',
+    title: '청년 정책 5개 신청 실전 정리 — 월세·이사비·적금·교통비',
     description:
-      '월세 200만 원, 이사비 20만 원, 적금 기여금까지 실제로 들어온 금액과 걸린 시간. 어디가 제일 쉬웠고 어디서 헤맸는지 솔직하게 적었어요.',
+      '서울시 청년월세지원, 국토부 청년월세, 이사비·중개보수, 청년도약계좌·청년미래적금, K-패스를 공식 공고 기준으로 정리했습니다.',
     url: 'https://youth.moduncalc.com/guide/apply-experience',
   },
 };
 
 const faqs = [
   {
-    q: '청년월세 특별지원 신청이 정말 어렵지 않나요?',
-    a: '생각보다 훨씬 쉬웠습니다. 주민센터에 서류 챙겨서 방문하면 담당자가 대부분 안내해줍니다. 서류 준비 2시간, 방문 1시간 정도면 충분합니다. 오전에 방문하면 대기도 짧아요.',
+    q: '서울시 청년월세지원과 국토부 청년월세를 둘 다 받을 수 있나요?',
+    a: '아니요. 두 사업은 같은 기간에 함께 받을 수 없습니다. 서울시 청년월세지원에 선정된 뒤 국토부 청년월세에 최종 선정되면 서울시 지원금이 환수될 수 있으니, 신청 전에 내 소득·가구 조건이 어느 쪽에 맞는지 먼저 확인하세요.',
   },
   {
-    q: '청년도약계좌에서 청년미래적금으로 갈아타도 되나요?',
-    a: '갈아탈 수 있습니다. 2026년 2차 모집에서도 갈아타기가 허용돼 청년도약계좌 가입자 약 6만 1천 명이 청년미래적금으로 옮겼습니다. 다만 지금은 모집 기간이 아니고(3차는 2027년 1분기 예정) 3차에서 갈아타기를 허용할지는 아직 공지되지 않았습니다.',
+    q: '청년도약계좌에서 청년미래적금으로 갈아탈 수 있나요?',
+    a: '2026년 2차 모집(10월 신청, 11월 계좌 개설)에서도 갈아타기가 허용됐습니다. 갈아타면 만기 3년이 새로 시작되고, 도약계좌는 2025년 12월을 끝으로 신규 가입이 종료됐습니다. 3차 모집 일정과 갈아타기 허용 여부는 금융위원회·서민금융진흥원 공고를 확인하세요.',
   },
   {
     q: 'K-패스는 어떻게 신청하나요?',
-    a: 'K-패스 제휴 카드사(신한, 현대, KB 등)에서 카드를 발급받은 후 K-패스 앱이나 홈페이지에서 교통카드로 등록하면 됩니다. 이후 대중교통 이용 시 자동으로 환급이 적용되어 별도 신청이 필요 없습니다.',
+    a: 'K-패스 제휴 카드(신용·체크)를 발급받은 뒤 K-패스 앱이나 홈페이지에서 회원가입하고 카드를 등록하면 됩니다. 월 15회 이상 대중교통을 이용하면 다음 달에 환급됩니다. 만 19~34세 청년은 이용 금액의 30%가 기본 환급률입니다.',
+  },
+  {
+    q: '신청 순서를 바꾸면 불이익이 있나요?',
+    a: '정책마다 다릅니다. 다만 청년도약계좌에서 청년미래적금으로 갈아타는 경우에는 미래적금 가입·심사·계좌 개설을 먼저 마친 뒤 기존 계좌를 특별중도해지해야 합니다. 월세 지원은 이사 후 전입신고와 임대차계약 변경 신고가 기준이므로, 이사를 먼저 끝내고 신청하는 편이 안전합니다.',
+  },
+];
+
+const policies = [
+  {
+    no: '1',
+    name: '서울시 청년월세지원',
+    badge: '월 최대 20만 원 × 12개월',
+    rows: [
+      ['대상', '신청일 기준 서울 거주 19~39세(1986~2007년생, 제대군인 최대 42세) 무주택 청년. 1인 가구·한부모·신혼부부·전세사기피해자·청년안심주택 거주자 유형'],
+      ['주택', '임차보증금 8천만 원 이하, 월세 60만 원 이하 (월세가 더 높으면 보증금 월세 환산액 4.5%를 합산해 90만 원 이하)'],
+      ['소득', '가구 기준 중위소득 48% 초과 ~ 150% 이하 (2026년 1인 가구 123만 834원 초과 ~ 384만 6,357원 이하)'],
+      ['지원', '월 최대 20만 원, 최대 12개월(총 240만 원), 생애 1회'],
+      ['신청', '서울주거포털(housing.seoul.go.kr) 온라인만 접수. 2026년은 5월 6일~19일, 15,000명 전산 추첨'],
+      ['서류', '확정일자 있는 임대차계약서, 최근 3개월 월세 이체확인증, 가족관계증명서(상세), 행정정보 공동이용 동의서'],
+    ],
+    tip: '2026년 공고 기준입니다. 매년 4~5월에 모집하고 선착순이 아니라 적격자 대상 추첨입니다.',
+  },
+  {
+    no: '2',
+    name: '국토교통부 청년월세 지원',
+    badge: '월 최대 20만 원 × 24개월',
+    rows: [
+      ['대상', '만 19~34세(2026년 1991~2007년생)로 부모와 따로 거주하는 무주택 청년'],
+      ['소득·재산', '청년가구 중위소득 60% 이하·재산 1억 2,200만 원 이하, 원가구 중위소득 100% 이하·재산 4억 7,000만 원 이하 (만 30세 이상 등은 원가구 미적용)'],
+      ['지원', '실제 납부 월세 범위에서 월 최대 20만 원, 최대 24개월(총 480만 원), 생애 1회'],
+      ['신청', '복지로 온라인 또는 주소지 행정복지센터 방문. 2026년은 3월 30일~5월 29일, 전국 6만 명'],
+      ['서류', '월세지원 신청서, 소득·재산 신고서, 임대차계약서, 최근 3개월 월세 이체내역, 통장 사본, 가족관계증명서, 주민등록등본'],
+    ],
+    tip: '2026년부터 계속사업으로 전환됐습니다. 선정자는 9월에 발표되고 5월분부터 소급 지급됩니다.',
+  },
+  {
+    no: '3',
+    name: '서울시 청년 부동산 중개보수 및 이사비 지원',
+    badge: '최대 40만 원 실비',
+    rows: [
+      ['대상', '2024년 1월 1일 이후 서울로 전입했거나 서울 안에서 이사한 뒤 전입신고를 마친 만 19~39세 무주택 청년가구'],
+      ['주택·소득', '거래금액(보증금 + 월세 × 100) 2억 원 이하, 가구 중위소득 150% 이하'],
+      ['지원', '실제 지출한 중개보수 또는 이사비를 합산해 최대 40만 원, 생애 1회 (중개보수·이사비 중 한 항목만 신청)'],
+      ['신청', '청년몽땅정보통(youth.seoul.go.kr) 온라인. 2026년 상반기 4월 1~14일, 하반기 8월 18~31일'],
+      ['서류', '임대차계약서, 지출 증빙(카드영수증·계좌이체내역 등), 본인 명의 통장 사본'],
+    ],
+    tip: '정액 40만 원이 아니라 실제 지출액만큼 지원합니다. 다른 기관에서 같은 항목 지원을 받았다면 중복 신청이 제한됩니다.',
+  },
+  {
+    no: '4',
+    name: '청년도약계좌 · 청년미래적금',
+    badge: '기여금 6~12% + 비과세',
+    rows: [
+      ['청년도약계좌', '5년 만기, 월 최대 70만 원, 소득구간별 기여금 3~6%. 2025년 12월 신규 가입 종료(기존 가입자는 유지)'],
+      ['청년미래적금', '3년 만기, 월 최소 1천 원~최대 50만 원. 만 19~34세(병역 최대 6년 차감), 총급여 7,500만 원 이하 + 가구 중위소득 200% 이하'],
+      ['기여금', '일반형 납입액의 6%, 우대형(중소기업 재직·신규 취업자, 연매출 1억 원 이하 소상공인 등) 12%. 총급여 6,000만 원 초과~7,500만 원은 비과세만'],
+      ['신청', '취급 은행 앱 비대면. 2026년 2차 모집은 10월 7~16일 신청, 11월 16~27일 계좌 개설'],
+      ['갈아타기', '도약계좌 가입자는 미래적금 가입·계좌 개설 후 도약계좌를 특별중도해지. 기존 기여금·비과세 유지, 만기 3년 새로 시작'],
+    ],
+    tip: '월 50만 원을 3년 넣으면 기여금은 일반형 108만 원, 우대형 216만 원입니다. 가구 중위소득은 2026년 기준 1인 200% 512만 8,476원, 150% 384만 6,357원입니다.',
+  },
+  {
+    no: '5',
+    name: 'K-패스 (모두의 카드)',
+    badge: '청년 30% 환급',
+    rows: [
+      ['대상', '참여 지자체에 주민등록이 있는 만 19세 이상 국민. 청년은 만 19~34세'],
+      ['환급률', '기본형 정률제: 일반 20%, 청년 30%, 저소득 53%. 2026년부터 정액제인 ‘모두의 카드’(일반형·플러스형) 중 가장 유리한 방식 자동 적용'],
+      ['조건', '월 1일~말일 대중교통 15회 이상 이용 (1일 최대 2회, 월 최대 60회)'],
+      ['신청', 'K-패스 제휴 카드 발급 → K-패스 앱·홈페이지 회원가입 및 카드 등록. 별도 승인 없이 매월 자동 환급'],
+      ['참고', '시외·고속버스, KTX·SRT는 제외. 시차출퇴근 시간대 이용 시 환급률이 올라가는 한시 확대(2026년 4~12월)가 운영 중입니다.'],
+    ],
+    tip: '카드를 재발급받으면 앱에 다시 등록해야 환급이 끊기지 않습니다.',
   },
 ];
 
@@ -35,506 +109,191 @@ export default function ApplyExperiencePage() {
     <>
       <FaqJsonLd items={faqs} />
 
-      <main className="max-w-2xl mx-auto px-4 py-8">
-        {/* 홈으로 링크 */}
-        <div className="mb-6">
-          <Link
-            href="/"
-            className="text-[12px] text-primary hover:underline"
-          >
-            ← 홈으로
+      <div className="mb-4">
+        <Link href="/" className="text-[12px] text-primary no-underline hover:underline">
+          ← 홈으로
+        </Link>
+      </div>
+
+      <section className="mb-5">
+        <p className="text-[12px] text-primary font-semibold mb-1">신청 실전 가이드</p>
+        <h1 className="text-[22px] font-extrabold text-text leading-tight mb-2">
+          청년 정책 5개, 공식 공고 기준으로 신청 순서 정리
+        </h1>
+        <p className="text-[12.5px] text-muted leading-relaxed">
+          2026년 공고를 기준으로 자주 신청하는 청년 정책 5개의 자격·지원 금액·신청 창구·서류를
+          한곳에 모았습니다. 개인의 신청 후기가 아니라 각 기관이 공개한 공고 내용을 정리한
+          것이므로, 최종 조건은 반드시 공식 공고문을 확인하세요.
+        </p>
+        <p className="text-[11.5px] text-muted mt-2">최종 검토 2026년 12월 23일 · 작성 모든 지원금 편집팀</p>
+      </section>
+
+      <section className="mb-6">
+        <div className="bg-primary-bg border border-line rounded-[var(--radius)] p-4 grid grid-cols-3 gap-3 text-center">
+          <div>
+            <p className="text-[11px] text-muted mb-1">정리한 정책</p>
+            <p className="text-[18px] font-extrabold text-primary">5개</p>
+          </div>
+          <div>
+            <p className="text-[11px] text-muted mb-1">주거 현금 지원 최대</p>
+            <p className="text-[18px] font-extrabold text-primary">480만 원</p>
+          </div>
+          <div>
+            <p className="text-[11px] text-muted mb-1">적금 기여금 최대</p>
+            <p className="text-[18px] font-extrabold text-primary">216만 원</p>
+          </div>
+        </div>
+        <p className="text-[11px] text-muted mt-2 leading-relaxed">
+          * 주거 지원은 국토부 청년월세 24개월(월 20만 원) 기준 최대치이며, 서울시 월세·이사비 등과
+          중복 가능 여부는 각 공고의 중복 수혜 제한을 확인해야 합니다. 적금 기여금은 청년미래적금
+          우대형(12%)으로 월 50만 원을 36개월 납입한 경우입니다.
+        </p>
+      </section>
+
+      <section className="mb-6">
+        <h2 className="text-[15px] font-bold text-text mb-3">2026년 신청 일정 한눈에 보기</h2>
+        <div className="overflow-x-auto bg-surface border border-line rounded-[var(--radius)] p-3">
+          <table className="w-full border-collapse text-[12px] text-text">
+            <thead>
+              <tr className="border-b border-line text-left text-muted">
+                <th className="py-2 pr-3 font-semibold">정책</th>
+                <th className="py-2 pr-3 font-semibold">2026년 모집</th>
+                <th className="py-2 font-semibold">결과·지급</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line2">
+              <tr>
+                <td className="py-2 pr-3 font-semibold">국토부 청년월세</td>
+                <td className="py-2 pr-3">3.30~5.29</td>
+                <td className="py-2">9월 선정, 5월분부터 소급 지급</td>
+              </tr>
+              <tr>
+                <td className="py-2 pr-3 font-semibold">서울시 청년월세</td>
+                <td className="py-2 pr-3">5.6~5.19</td>
+                <td className="py-2">적격자 추첨, 8월부터 격월 지급</td>
+              </tr>
+              <tr>
+                <td className="py-2 pr-3 font-semibold">서울시 이사비·중개보수</td>
+                <td className="py-2 pr-3">상반기 4.1~4.14 · 하반기 8.18~8.31</td>
+                <td className="py-2">심사 후 12월 지급</td>
+              </tr>
+              <tr>
+                <td className="py-2 pr-3 font-semibold">청년미래적금</td>
+                <td className="py-2 pr-3">1차 6월 · 2차 10.7~10.16</td>
+                <td className="py-2">2차는 11.16~11.27 계좌 개설</td>
+              </tr>
+              <tr>
+                <td className="py-2 pr-3 font-semibold">K-패스</td>
+                <td className="py-2 pr-3">상시(카드 발급 후 등록)</td>
+                <td className="py-2">이용 다음 달 환급</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-[11px] text-muted mt-2">
+          모집 일정은 매년·회차마다 달라집니다. 2027년 일정은 각 기관 공고가 나오면 이 글도 갱신합니다.
+        </p>
+      </section>
+
+      <section className="mb-6 space-y-4">
+        <h2 className="text-[15px] font-bold text-text">정책별 자격·신청 방법</h2>
+        {policies.map((item) => (
+          <Card key={item.no}>
+            <div className="flex items-start justify-between gap-2 mb-3">
+              <h3 className="text-[14px] font-extrabold text-text">
+                {item.no}. {item.name}
+              </h3>
+              <span className="shrink-0 text-[10.5px] bg-green-bg text-green px-2 py-0.5 rounded-full font-semibold">
+                {item.badge}
+              </span>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-[12px] text-text">
+                <tbody className="divide-y divide-line2">
+                  {item.rows.map(([k, v]) => (
+                    <tr key={k}>
+                      <td className="w-20 py-2 pr-2 align-top font-semibold text-muted">{k}</td>
+                      <td className="py-2 leading-relaxed">{v}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="mt-3 bg-amber-bg rounded-lg p-3 text-[11.5px] text-text leading-relaxed">
+              <span className="font-bold text-amber">확인하세요:</span> {item.tip}
+            </div>
+          </Card>
+        ))}
+      </section>
+
+      <section className="mb-6">
+        <Card>
+          <h2 className="text-[15px] font-bold text-text mb-3">신청 전에 헷갈리는 4가지</h2>
+          <ol className="text-[12.5px] text-text leading-relaxed space-y-3 list-decimal pl-4">
+            <li>
+              <strong>월세 지원은 두 곳에 동시에 신청할 수 없습니다.</strong> 국토부 청년월세와
+              서울시 청년월세는 서로 중복 수혜가 제한됩니다. 소득 기준도 국토부는 청년가구 60%·
+              원가구 100%, 서울시는 가구 48% 초과~150%로 다릅니다.
+            </li>
+            <li>
+              <strong>이사비는 ‘이사 후’에 신청합니다.</strong> 2024년 1월 1일 이후 서울로 전입한
+              사람이 대상이고, 전입신고와 지출 증빙이 필요합니다. 공고에 적힌 신청 기간을 넘기면
+              다음 회차를 기다려야 합니다.
+            </li>
+            <li>
+              <strong>도약계좌는 신규 가입이 끝났습니다.</strong> 2026년에 새로 시작한다면 청년미래적금
+              모집 공고를 확인하세요. 기존 도약계좌 가입자는 갈아타기 전에 남은 기간 기여금과
+              새로 시작되는 3년을 함께 계산해야 합니다.
+            </li>
+            <li>
+              <strong>K-패스는 카드 등록이 신청입니다.</strong> 카드만 만들고 앱에 등록하지 않으면
+              환급되지 않습니다. 월 15회 미만이면 그 달은 환급 대상이 아닙니다.
+            </li>
+          </ol>
+        </Card>
+      </section>
+
+      <section className="mb-6">
+        <h2 className="text-[15px] font-bold text-text mb-3">자주 묻는 질문</h2>
+        <div className="space-y-3">
+          {faqs.map((f) => (
+            <Card key={f.q}>
+              <p className="text-[12.5px] font-bold text-text mb-1.5">Q. {f.q}</p>
+              <p className="text-[12px] text-muted leading-relaxed">A. {f.a}</p>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <section className="mb-6">
+        <h2 className="text-[15px] font-bold text-text mb-3">관련 글</h2>
+        <div className="space-y-2">
+          <Link href="/guide/housing" className="block text-[12.5px] text-primary hover:underline">
+            → 서울시 청년월세지원·이사비 신청 조건 정리
+          </Link>
+          <Link href="/guide/housing-compare-2026" className="block text-[12.5px] text-primary hover:underline">
+            → 2026~2027 청년 주거지원 비교표 (월세·전세대출·공공임대)
+          </Link>
+          <Link href="/guide/finance" className="block text-[12.5px] text-primary hover:underline">
+            → 청년도약계좌 vs 청년미래적금 비교
+          </Link>
+          <Link href="/guide/checklist" className="block text-[12.5px] text-primary hover:underline">
+            → 신청 서류 준비 체크리스트
+          </Link>
+          <Link href="/" className="block text-[12.5px] text-primary hover:underline">
+            → 내 조건에 맞는 정책 찾아보기
           </Link>
         </div>
+      </section>
 
-        {/* 히어로 */}
-        <section className="mb-8">
-          <p className="text-[13px] text-muted mb-2">2026년 실제 경험 · 김태양</p>
-          <h1 className="text-[22px] font-extrabold text-text leading-tight mb-3">
-            5개 청년정책에 직접 신청해봤습니다
-          </h1>
-          <p className="text-[12px] text-muted leading-relaxed">
-            &ldquo;청년 지원금? 나는 해당 안 되겠지&rdquo;라고 생각하던 시절이 있었습니다. 근데 막상
-            알아보니 조건이 생각보다 넓고, 신청도 어렵지 않더라고요. 직접 5개 정책에
-            신청해보고 실제로 돈을 받아본 경험을 솔직하게 정리했습니다.
-          </p>
-
-          {/* 요약 박스 */}
-          <div className="mt-5 bg-primary-bg border border-line rounded-[var(--radius)] p-4 grid grid-cols-3 gap-3 text-center">
-            <div>
-              <p className="text-[11px] text-muted mb-1">신청 정책 수</p>
-              <p className="text-[18px] font-extrabold text-primary">5개</p>
-            </div>
-            <div>
-              <p className="text-[11px] text-muted mb-1">총 실수령 (현금)</p>
-              <p className="text-[18px] font-extrabold text-primary">220만원+</p>
-            </div>
-            <div>
-              <p className="text-[11px] text-muted mb-1">평균 신청 난이도</p>
-              <p className="text-[18px] font-extrabold text-primary">★★☆☆☆</p>
-            </div>
-          </div>
-        </section>
-
-        {/* 타임라인 */}
-        <section className="mb-8">
-          <h2 className="text-[15px] font-bold text-text mb-3">신청 타임라인</h2>
-          <div className="bg-surface border border-line rounded-[var(--radius)] p-4">
-            <ol className="text-[12px] text-text space-y-3">
-              <li className="flex gap-3">
-                <span className="text-muted shrink-0 w-20">2023년 8월</span>
-                <span>서울시 청년월세 특별지원 신청 → 선정, 10개월 수령 시작</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="text-muted shrink-0 w-20">2023년 9월</span>
-                <span>서울시 이사비 지원 신청 → 바로 선정, 20만원 입금</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="text-muted shrink-0 w-20">2023년 10월</span>
-                <span>청년도약계좌 가입 → 매월 70만원 납입 시작</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="text-muted shrink-0 w-20">2024년 초</span>
-                <span>K-패스 카드 발급 → 대중교통 환급 적용</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="text-muted shrink-0 w-20">2026년 11월</span>
-                <span>청년미래적금 2차 모집 계좌 개설 → 도약계좌 특별중도해지 후 갈아탐</span>
-              </li>
-            </ol>
-          </div>
-        </section>
-
-        {/* 정책별 후기 */}
-        <section className="mb-8">
-          <h2 className="text-[15px] font-bold text-text mb-4">정책별 솔직 후기</h2>
-          <div className="space-y-5">
-
-            {/* 정책 1: 청년월세 */}
-            <Card>
-              <div className="p-4">
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-[13px] font-bold text-text">
-                    1. 서울시 청년월세 특별지원
-                  </h3>
-                  <span className="text-[11px] bg-green-bg text-green px-2 py-0.5 rounded-full font-medium">
-                    실수령 200만원
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2 mb-3 text-[11px]">
-                  <div className="bg-surface rounded p-2">
-                    <p className="text-muted mb-0.5">난이도</p>
-                    <p className="font-bold text-text">★★☆☆☆ 보통</p>
-                  </div>
-                  <div className="bg-surface rounded p-2">
-                    <p className="text-muted mb-0.5">소요 시간</p>
-                    <p className="font-bold text-text">약 3시간</p>
-                  </div>
-                  <div className="bg-surface rounded p-2">
-                    <p className="text-muted mb-0.5">신청 방법</p>
-                    <p className="font-bold text-text">주민센터 방문</p>
-                  </div>
-                  <div className="bg-surface rounded p-2">
-                    <p className="text-muted mb-0.5">수령액</p>
-                    <p className="font-bold text-text">월 20만원 × 10개월</p>
-                  </div>
-                </div>
-
-                <div className="text-[12px] text-text leading-relaxed space-y-2">
-                  <p>
-                    관악구 서울대입구역 근처에 혼자 살면서 학원에서 취업 준비를 하던
-                    시절이었습니다. 월세 부담이 꽤 컸는데, 지인이 청년월세 지원 받고
-                    있다는 말을 듣고 알아보기 시작했습니다.
-                  </p>
-                  <p>
-                    서류 준비가 좀 번거롭긴 했어요. 임대차계약서, 가족관계증명서,
-                    건강보험료 납부확인서 등을 챙겨야 하는데, 뭐가 필요한지 몰라서
-                    주민센터 홈페이지 공지문 프린트해서 하나씩 체크했습니다. 준비하는 데
-                    2시간 정도 걸렸고요.
-                  </p>
-                  <p>
-                    주민센터는 오전 10시쯤 방문했는데, 대기번호 뽑고 30분 정도 기다렸습니다.
-                    담당 아주머니가 꼼꼼하게 서류 확인해주시면서 부족한 게 있으면 그 자리에서
-                    알려주셨어요. 친절해서 생각보다 수월했습니다.
-                  </p>
-                  <p>
-                    경쟁이 엄청 심할 것 같았는데, 생각보다 안 심했습니다. 3주쯤 후에 선정
-                    문자 왔고, 그달부터 20만원씩 계좌로 들어오기 시작했습니다. 10개월 동안
-                    총 200만원 받았어요. 서류 준비가 귀찮을 뿐이지, 난이도 자체는 높지
-                    않습니다.
-                  </p>
-                </div>
-
-                <div className="mt-3 bg-green-bg rounded p-3 text-[11px] text-green">
-                  <span className="font-bold">팁:</span> 주민센터는 오전에 가면 대기가 짧습니다. 점심 시간 직후(13:30~14:00)도 비교적 한산해요. 서류 목록은 서울주거포털에서 사전에 꼭 확인하세요.
-                </div>
-              </div>
-            </Card>
-
-            {/* 정책 2: 이사비 */}
-            <Card>
-              <div className="p-4">
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-[13px] font-bold text-text">
-                    2. 서울시 청년 이사비 지원
-                  </h3>
-                  <span className="text-[11px] bg-green-bg text-green px-2 py-0.5 rounded-full font-medium">
-                    실수령 20만원
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2 mb-3 text-[11px]">
-                  <div className="bg-surface rounded p-2">
-                    <p className="text-muted mb-0.5">난이도</p>
-                    <p className="font-bold text-text">★☆☆☆☆ 매우 쉬움</p>
-                  </div>
-                  <div className="bg-surface rounded p-2">
-                    <p className="text-muted mb-0.5">소요 시간</p>
-                    <p className="font-bold text-text">30분</p>
-                  </div>
-                  <div className="bg-surface rounded p-2">
-                    <p className="text-muted mb-0.5">신청 방법</p>
-                    <p className="font-bold text-text">온라인 신청</p>
-                  </div>
-                  <div className="bg-surface rounded p-2">
-                    <p className="text-muted mb-0.5">수령액</p>
-                    <p className="font-bold text-text">20만원 (1회)</p>
-                  </div>
-                </div>
-
-                <div className="text-[12px] text-text leading-relaxed space-y-2">
-                  <p>
-                    월세 지원 받은 거 알려준 지인이 이사비 지원도 있다고 해서 바로 알아봤습니다.
-                    이건 진짜 쉬웠어요. 온라인으로 신청서 작성하고 이사 관련 서류 올리면
-                    끝이었습니다.
-                  </p>
-                  <p>
-                    당시 직장인이 아니었고 소득이 거의 없었는데, 소득 기준이 꽤 넉넉해서
-                    문제없이 통과됐습니다. 취업 준비생이나 프리랜서도 조건 맞으면 충분히
-                    받을 수 있어요.
-                  </p>
-                  <p>
-                    제일 중요한 게 선착순이라는 점입니다. 공고 올라오는 날 바로 신청 안 하면
-                    금방 마감돼요. 저는 공고 뜬 날 오전에 접수했고 무사히 선정됐습니다.
-                    신청하고 한 달도 안 돼서 20만원이 계좌로 들어왔어요.
-                  </p>
-                </div>
-
-                <div className="mt-3 bg-amber-bg rounded p-3 text-[11px] text-amber">
-                  <span className="font-bold">주의:</span> 선착순 마감입니다. 공고 뜨는 날 바로 신청하지 않으면 탈락할 가능성이 높아요. 서울주거포털 알림 설정해두는 걸 추천합니다.
-                </div>
-              </div>
-            </Card>
-
-            {/* 정책 3: 청년도약계좌 */}
-            <Card>
-              <div className="p-4">
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-[13px] font-bold text-text">
-                    3. 청년도약계좌
-                  </h3>
-                  <span className="text-[11px] bg-green-bg text-green px-2 py-0.5 rounded-full font-medium">
-                    기여금 월 ~2.5만원
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2 mb-3 text-[11px]">
-                  <div className="bg-surface rounded p-2">
-                    <p className="text-muted mb-0.5">난이도</p>
-                    <p className="font-bold text-text">★☆☆☆☆ 매우 쉬움</p>
-                  </div>
-                  <div className="bg-surface rounded p-2">
-                    <p className="text-muted mb-0.5">소요 시간</p>
-                    <p className="font-bold text-text">5분</p>
-                  </div>
-                  <div className="bg-surface rounded p-2">
-                    <p className="text-muted mb-0.5">납입 방식</p>
-                    <p className="font-bold text-text">월 70만원</p>
-                  </div>
-                  <div className="bg-surface rounded p-2">
-                    <p className="text-muted mb-0.5">3년 기여금 예상</p>
-                    <p className="font-bold text-text">약 90만원</p>
-                  </div>
-                </div>
-
-                <div className="text-[12px] text-text leading-relaxed space-y-2">
-                  <p>
-                    은행 앱에서 가입 신청하면 며칠 후 심사 결과가 옵니다. 5분이면 신청 끝나요.
-                    가입 자체는 역대 가장 쉬운 정책이었습니다.
-                  </p>
-                  <p>
-                    저는 매월 70만원씩 납입했고, 정부 기여금이 월 약 2.5만원 붙었습니다.
-                    5년 만기 기준 최대 기여금이 꽤 되는데, 저는 3년 정도 유지하다가 청년미래적금이
-                    출시되면서 갈아탔습니다.
-                  </p>
-                  <p>
-                    도약계좌 자체가 나쁜 건 아닌데, 미래적금이 나온 후로는 조건이 미래적금이
-                    더 유리하더라고요. 아직 도약계좌 유지 중이라면 한 번 비교해보시길 추천합니다.
-                  </p>
-                </div>
-
-                <div className="mt-3 bg-green-bg rounded p-3 text-[11px] text-green">
-                  <span className="font-bold">참고:</span> 소득 구간에 따라 기여금이 달라집니다. 소득이 낮을수록 기여금 비율이 높아요. 가입 전 본인 소득 구간을 먼저 확인해보세요.
-                </div>
-              </div>
-            </Card>
-
-            {/* 정책 4: 청년미래적금 */}
-            <Card>
-              <div className="p-4">
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-[13px] font-bold text-text">
-                    4. 청년미래적금
-                  </h3>
-                  <span className="text-[11px] bg-green-bg text-green px-2 py-0.5 rounded-full font-medium">
-                    기여금 월 3만~6만원
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2 mb-3 text-[11px]">
-                  <div className="bg-surface rounded p-2">
-                    <p className="text-muted mb-0.5">난이도</p>
-                    <p className="font-bold text-text">★☆☆☆☆ 매우 쉬움</p>
-                  </div>
-                  <div className="bg-surface rounded p-2">
-                    <p className="text-muted mb-0.5">소요 시간</p>
-                    <p className="font-bold text-text">10분</p>
-                  </div>
-                  <div className="bg-surface rounded p-2">
-                    <p className="text-muted mb-0.5">기여금</p>
-                    <p className="font-bold text-text">납입액의 6~12%</p>
-                  </div>
-                  <div className="bg-surface rounded p-2">
-                    <p className="text-muted mb-0.5">3년 기여금</p>
-                    <p className="font-bold text-text">108만~216만원</p>
-                  </div>
-                </div>
-
-                <div className="text-[12px] text-text leading-relaxed space-y-2">
-                  <p>
-                    청년도약계좌를 유지하던 중에 청년미래적금이 출시됐습니다. 납입 한도는 월
-                    50만원으로 도약계좌(70만원)보다 낮지만, 기여금이 납입액의 6~12%라
-                    도약계좌(소득구간별 3~6%)보다 높고 금리도 유리했습니다. 다만 갈아타면
-                    만기 3년이 새로 시작되므로, 남은 기간 기여금과 1년 더 묶이는 점을 함께
-                    따져야 했습니다.
-                  </p>
-                  <p>
-                    순서는 미래적금 가입신청 → 심사 통과 안내 → 계좌 개설 → 도약계좌
-                    특별중도해지였습니다. 도약계좌 해지는 은행 앱에서 바로 됐고, 해지 다음
-                    영업일부터 미래적금에 납입할 수 있었습니다. 순서를 바꿔 도약계좌를 먼저
-                    해지하면 연계 가입이 되지 않으니 주의하세요.
-                  </p>
-                  <p>
-                    갈아타면 도약계좌에 넣은 돈의 기여금과 비과세가 그대로 인정됩니다.
-                    기존 기여금을 환수당한다는 말은 사실이 아니었습니다. 2026년 2차 모집
-                    (10월 신청, 11월 계좌개설)에서도 갈아타기가 허용됐고, 3차 모집에서의
-                    허용 여부는 아직 공지되지 않았습니다.
-                  </p>
-                </div>
-
-                <div className="mt-3 bg-amber-bg rounded p-3 text-[11px] text-amber">
-                  <span className="font-bold">참고:</span> 갈아타기는 특별중도해지 방식이라 기존
-                  도약계좌 기여금이 환수되지 않습니다. 다만 갈아타면 만기 3년이 새로 시작되고,
-                  도약계좌를 만기까지 유지하면 청년미래적금에는 가입할 수 없습니다.
-                </div>
-              </div>
-            </Card>
-
-            {/* 정책 5: K-패스 */}
-            <Card>
-              <div className="p-4">
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-[13px] font-bold text-text">
-                    5. K-패스
-                  </h3>
-                  <span className="text-[11px] bg-green-bg text-green px-2 py-0.5 rounded-full font-medium">
-                    월 3~5만원 환급
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2 mb-3 text-[11px]">
-                  <div className="bg-surface rounded p-2">
-                    <p className="text-muted mb-0.5">난이도</p>
-                    <p className="font-bold text-text">★☆☆☆☆ 매우 쉬움</p>
-                  </div>
-                  <div className="bg-surface rounded p-2">
-                    <p className="text-muted mb-0.5">소요 시간</p>
-                    <p className="font-bold text-text">5분</p>
-                  </div>
-                  <div className="bg-surface rounded p-2">
-                    <p className="text-muted mb-0.5">신청 방법</p>
-                    <p className="font-bold text-text">카드 발급 후 등록</p>
-                  </div>
-                  <div className="bg-surface rounded p-2">
-                    <p className="text-muted mb-0.5">월 환급 (출퇴근 기준)</p>
-                    <p className="font-bold text-text">3~5만원</p>
-                  </div>
-                </div>
-
-                <div className="text-[12px] text-text leading-relaxed space-y-2">
-                  <p>
-                    K-패스는 솔직히 &ldquo;이게 정책 혜택이라고?&rdquo; 싶을 만큼 신청이 간단합니다.
-                    제휴 카드사에서 K-패스 카드 발급받고, 앱이나 홈페이지에서 교통카드로
-                    등록하면 끝이에요.
-                  </p>
-                  <p>
-                    이후 버스, 지하철 탈 때 자동으로 환급이 적용됩니다. 별도로 뭔가 눌러야
-                    하는 것도 없고, 월말에 환급 내역 확인만 하면 됩니다. 매일 출퇴근하는
-                    분이라면 월 3~5만원은 쉽게 환급받습니다.
-                  </p>
-                  <p>
-                    대중교통을 자주 이용하는데 K-패스 아직 안 쓰고 있다면, 지금 당장 발급
-                    받는 게 맞습니다. 안 받는 게 손해예요.
-                  </p>
-                </div>
-
-                <div className="mt-3 bg-green-bg rounded p-3 text-[11px] text-green">
-                  <span className="font-bold">팁:</span> 월 15회 이상 대중교통 이용 시 환급률이 올라갑니다. 이미 쓰던 교통카드를 K-패스로 바꾸는 것만으로도 매달 수만원이 환급돼요.
-                </div>
-              </div>
-            </Card>
-
-          </div>
-        </section>
-
-        {/* 총 수령액 */}
-        <section className="mb-8">
-          <h2 className="text-[15px] font-bold text-text mb-3">총 실수령액 합산</h2>
-          <div className="bg-surface border border-line rounded-[var(--radius)] p-4">
-            <table className="w-full text-[12px]">
-              <thead>
-                <tr className="border-b border-line2">
-                  <th className="text-left text-muted font-medium py-2">정책명</th>
-                  <th className="text-right text-muted font-medium py-2">수령액</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-line2">
-                <tr>
-                  <td className="py-2 text-text">서울시 청년월세 특별지원</td>
-                  <td className="py-2 text-right font-bold text-text">200만원</td>
-                </tr>
-                <tr>
-                  <td className="py-2 text-text">서울시 이사비 지원</td>
-                  <td className="py-2 text-right font-bold text-text">20만원</td>
-                </tr>
-                <tr>
-                  <td className="py-2 text-text">청년도약계좌 기여금 (3년)</td>
-                  <td className="py-2 text-right font-bold text-text">~90만원</td>
-                </tr>
-                <tr>
-                  <td className="py-2 text-text">청년미래적금 기여금 (3년)</td>
-                  <td className="py-2 text-right font-bold text-text">108만~216만원</td>
-                </tr>
-                <tr>
-                  <td className="py-2 text-text">K-패스 교통 환급 (연간)</td>
-                  <td className="py-2 text-right font-bold text-text">36~60만원</td>
-                </tr>
-              </tbody>
-              <tfoot>
-                <tr className="border-t-2 border-line">
-                  <td className="pt-3 font-bold text-text">합계 (최소 추산)</td>
-                  <td className="pt-3 text-right text-[15px] font-extrabold text-primary">약 454만원+</td>
-                </tr>
-              </tfoot>
-            </table>
-            <p className="text-[11px] text-muted mt-3">
-              * 도약계좌·미래적금 기여금은 월 50만 원 납입·만기 수령 기준이며 납입액에 따라 달라집니다. K-패스는 연 기준 추산값입니다.
-            </p>
-          </div>
-        </section>
-
-        {/* 느낀 점 */}
-        <section className="mb-8">
-          <h2 className="text-[15px] font-bold text-text mb-3">직접 해보고 느낀 점</h2>
-          <div className="text-[12px] text-text leading-relaxed space-y-3">
-            <p>
-              5개 정책을 다 신청하고 나서 든 생각은 딱 하나입니다. <strong>&ldquo;왜 진작 안 했지?&rdquo;</strong>
-            </p>
-            <p>
-              솔직히 처음엔 겁이 났어요. 서류도 복잡할 것 같고, 나는 해당이 안 될 것 같고,
-              신청해봤자 안 될 것 같다는 막연한 걱정이 있었거든요. 근데 막상 해보니까 거의 다
-              생각보다 훨씬 간단했습니다.
-            </p>
-            <p>
-              청년 정책을 못 받는 이유의 99%는 &ldquo;몰라서&rdquo;입니다. 조건이 안 돼서가 아니라요.
-              조건표 보면 생각보다 범위가 넓어요. 나이 기준도 넉넉하고, 소득 기준도 취업 준비생이면
-              대부분 통과가 됩니다.
-            </p>
-            <p>
-              서류 준비가 귀찮다는 것도 사실인데, 월세 지원처럼 200만원이 들어오는 걸 생각하면
-              서류 준비 2시간은 시간당 100만원짜리 알바보다 효율적입니다. 관점 바꾸면 이것만큼
-              효율 좋은 일이 없어요.
-            </p>
-          </div>
-        </section>
-
-        {/* 다음에 신청할 정책 */}
-        <section className="mb-8">
-          <h2 className="text-[15px] font-bold text-text mb-3">다음에 신청해볼 정책들</h2>
-          <div className="bg-primary-bg border border-line rounded-[var(--radius)] p-4">
-            <ul className="text-[12px] text-text space-y-2">
-              <li className="flex gap-2">
-                <span className="text-primary font-bold shrink-0">→</span>
-                <span><strong>청년 전세대출 (버팀목 전세자금대출)</strong> — 저금리로 전세 보증금 마련 가능, 조건 맞으면 꼭 써야 함</span>
-              </li>
-              <li className="flex gap-2">
-                <span className="text-primary font-bold shrink-0">→</span>
-                <span><strong>내일채움공제 (청년형)</strong> — 중소기업 재직 중이라면 2년 만기 시 목돈 마련 가능</span>
-              </li>
-              <li className="flex gap-2">
-                <span className="text-primary font-bold shrink-0">→</span>
-                <span><strong>국민취업지원제도</strong> — 구직 활동 중이라면 구직촉진수당 지원</span>
-              </li>
-              <li className="flex gap-2">
-                <span className="text-primary font-bold shrink-0">→</span>
-                <span><strong>청년내일저축계좌</strong> — 기초생활수급자·차상위계층 청년 대상, 기여금 높음</span>
-              </li>
-            </ul>
-          </div>
-          <p className="text-[11px] text-muted mt-2">
-            이 정책들도 신청해보고 경험담을 추가로 올릴 예정입니다.
-          </p>
-        </section>
-
-        {/* 관련 링크 */}
-        <section className="mb-8">
-          <h2 className="text-[15px] font-bold text-text mb-3">관련 글</h2>
-          <div className="space-y-2">
-            <Link
-              href="/guide/checklist"
-              className="block text-[12px] text-primary hover:underline"
-            >
-              → 내 조건에 맞는 청년정책 찾는 법 (체크리스트)
-            </Link>
-            <Link
-              href="/guide/checklist"
-              className="block text-[12px] text-primary hover:underline"
-            >
-              → 청년정책 신청 시 자주 쓰이는 서류 총정리
-            </Link>
-            <Link
-              href="/"
-              className="block text-[12px] text-primary hover:underline"
-            >
-              → 모든 지원금에서 내 정책 찾아보기
-            </Link>
-          </div>
-        </section>
-
-        {/* 면책 조항 */}
-        <footer className="border-t border-line2 pt-5">
-          <p className="text-[11px] text-muted leading-relaxed">
-            본 글은 작성자(김태양)의 개인적인 신청 경험을 바탕으로 작성된 후기입니다.
-            정책 내용, 지원 금액, 신청 기간 등은 변경될 수 있으므로 신청 전 반드시
-            공식 사이트(온라인청년센터, 서울주거포털, 금융위원회 등)에서 최신 정보를
-            확인하시기 바랍니다. 본 글의 내용은 법적·재정적 조언이 아니며, 개인 상황에
-            따라 결과가 다를 수 있습니다.
-          </p>
-          <p className="text-[11px] text-muted mt-2">
-            최종 업데이트: 2026년 · 작성자: 김태양
-          </p>
-        </footer>
-      </main>
+      <footer className="border-t border-line2 pt-4">
+        <p className="text-[11px] text-muted leading-relaxed">
+          이 글은 2026년 12월 23일 기준으로 공개된 공식 공고(서울주거포털, 복지로·국토교통부,
+          청년몽땅정보통, 금융위원회·서민금융진흥원, 한국교통안전공단)를 정리한 것입니다. 정책
+          내용과 일정은 변경될 수 있으므로 신청 전 반드시 공식 사이트에서 최신 공고를 확인하세요.
+          이 글은 법적·재정적 조언이 아니며, 개인 상황에 따라 결과가 다를 수 있습니다.
+        </p>
+      </footer>
     </>
   );
 }

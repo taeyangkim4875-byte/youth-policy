@@ -4,6 +4,7 @@ import { FaqJsonLd } from '@/components/JsonLd';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/guide/terms' },
   title: '중위소득 150%가 얼마길래 — 청년정책 용어 사전',
   description:
     '2026년 1인 가구 중위소득 100%는 월 256만 원, 150%는 385만 원. 무주택자·전입신고·확정일자처럼 자격 판단을 막는 말부터 쉽게 풀었어요.',
@@ -99,7 +100,7 @@ export default function TermsGuidePage() {
         청년정책 용어 사전
       </h1>
       <p className="text-[13px] text-muted mb-5">
-        헷갈리는 용어, 쉽게 풀어드립니다
+        헷갈리는 용어, 쉽게 풀어드립니다 · 최종 검토 2026년 12월 23일
       </p>
 
       {/* 2026 중위소득 빠른 참조표 */}
@@ -210,7 +211,7 @@ export default function TermsGuidePage() {
               청년도약계좌 신규 가입은 2025년 12월 31일로 끝났고, 후속 상품인 청년미래적금은
               3년 만기에 기여금 6~12%로 운영됩니다. 기존 도약계좌 가입자는 청년미래적금 모집
               기간에 특별중도해지로 갈아탈 수 있고(2026년 1·2차 모집에서 허용), 3차 모집은
-              2027년 1분기로 예고되어 있습니다.
+              추후 공고로 예고되어 있습니다.
             </p>
           </div>
         </div>
