@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "verify": "node --experimental-strip-types scripts/verify-logic.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.112.0",
