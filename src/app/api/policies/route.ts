@@ -43,6 +43,8 @@ export async function GET(request: NextRequest) {
   const cat = sp.get('cat') ?? '전체';
   const region = sp.get('region') ?? '전체';
   const q = sp.get('q') ?? '';
+  const deadlineRaw = sp.get('deadline') ?? '';
+  const deadline = deadlineRaw === '7' || deadlineRaw === '30' || deadlineRaw === 'none' ? deadlineRaw : '';
   const page = Math.max(1, Math.min(200, Number(sp.get('page')) || 1));
   const order = sp.get('order') === 'deadline' ? 'deadline' : 'default';
 
@@ -54,7 +56,7 @@ export async function GET(request: NextRequest) {
     base = policies.filter((p) => matched.has(p.id));
   }
 
-  const filtered = filterListPolicies(base, { cat, region, q });
+  const filtered = filterListPolicies(base, { cat, region, q, deadline });
   if (order === 'deadline') {
     filtered.sort((a, b) => (a.apply_end ?? '9999-12-31').localeCompare(b.apply_end ?? '9999-12-31'));
   }

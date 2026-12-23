@@ -9,6 +9,7 @@ const CATEGORY_COLORS: Record<string, string> = {
   '금융·자산': 'bg-green-bg text-green',
   '교육': 'bg-[#f3e8ff] text-[#7c3aed]',
   '복지·문화': 'bg-[#fce7f3] text-[#be185d]',
+  '기타': 'bg-[#f3f5f9] text-[#4e5968]',
 };
 
 /**

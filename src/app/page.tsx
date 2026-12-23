@@ -171,14 +171,22 @@ export default async function HomePage() {
   const hasPolicies = policies.length > 0;
 
   // 마감 배너에 필요한 8건만 골라 넘긴다(나머지 목록은 브라우저로 보내지 않는다).
+  // 남은 일수는 KST 달력 기준 — 마감일 당일은 0(D-day)으로 잡힌다.
   const reference = nowMs();
-  const urgentPolicies = policies
+  const urgentItems = policies
     .filter((p) => p.status === 'active' && p.apply_end)
     .map((p) => ({ policy: p, days: daysUntil(p.apply_end, reference) }))
     .filter((x) => x.days !== null && x.days >= 0 && x.days <= 7)
-    .sort((a, b) => (a.days ?? 0) - (b.days ?? 0))
+    .sort((a, b) => {
+      if ((a.days ?? 0) !== (b.days ?? 0)) return (a.days ?? 0) - (b.days ?? 0);
+      return (a.policy.apply_end ?? '').localeCompare(b.policy.apply_end ?? '');
+    })
     .slice(0, 8)
-    .map((x) => x.policy);
+    .map((x) => ({
+      id: x.policy.id,
+      name: x.policy.name,
+      dday: (x.days ?? 0) <= 0 ? 'D-day' : `D-${x.days}`,
+    }));
 
   return (
     <>
@@ -210,7 +218,7 @@ export default async function HomePage() {
             <div className="flex-1 h-px bg-line" />
           </div>
 
-          <DeadlineBanner policies={urgentPolicies} />
+          <DeadlineBanner items={urgentItems} />
 
           <QuickMatch />
 

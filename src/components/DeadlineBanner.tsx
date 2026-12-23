@@ -2,41 +2,37 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import type { PolicyLight } from '@/lib/types';
-import { daysUntil, nowMs } from '@/lib/time';
 
-export default function DeadlineBanner({ policies }: { policies: PolicyLight[] }) {
-  const now = new Date();
-  const sevenDaysLater = new Date(now);
-  sevenDaysLater.setDate(now.getDate() + 7);
+export interface DeadlineBannerItem {
+  id: string;
+  name: string;
+  /** 'D-3' | 'D-day' — 서버에서 KST 기준으로 계산해 넘긴다. */
+  dday: string;
+}
 
-  const urgent = policies
-    .filter((p) => {
-      if (p.status !== 'active' || !p.apply_end) return false;
-      const end = new Date(p.apply_end);
-      return end >= now && end <= sevenDaysLater;
-    })
-    .sort((a, b) => new Date(a.apply_end!).getTime() - new Date(b.apply_end!).getTime())
-    .slice(0, 8);
-
+/**
+ * 홈 상단 마감 임박 배너.
+ *
+ * 예전에는 이 컴포넌트가 브라우저 현재 시각으로 정책을 다시 걸러서, 서버가 그린
+ * HTML 과 클라이언트 첫 렌더가 달라질 수 있었다(하이드레이션 불일치). 게다가
+ * 날짜만 있는 마감일을 UTC 자정으로 해석해 마감일 오전 9시 이후에는 그 정책이
+ * 목록에서 사라지기도 했다. 이제는 서버가 KST 기준으로 고른 목록을 그대로 받아
+ * 회전만 담당한다.
+ */
+export default function DeadlineBanner({ items }: { items: DeadlineBannerItem[] }) {
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
-    if (urgent.length <= 1) return;
+    if (items.length <= 1) return;
     const timer = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % urgent.length);
+      setCurrent((prev) => (prev + 1) % items.length);
     }, 3000);
     return () => clearInterval(timer);
-  }, [urgent.length]);
+  }, [items.length]);
 
-  if (urgent.length === 0) return null;
+  if (items.length === 0) return null;
 
-  const reference = nowMs();
-  const items = urgent.map((p) => {
-    const diff = daysUntil(p.apply_end, reference) ?? 0;
-    const dday = diff <= 0 ? 'D-day' : `D-${diff}`;
-    return { id: p.id, name: p.name, dday };
-  });
+  const activeIndex = current % items.length;
 
   return (
     <div className="mb-4 rounded-[var(--radius-sm)] bg-surface border border-line overflow-hidden">
@@ -50,9 +46,9 @@ export default function DeadlineBanner({ policies }: { policies: PolicyLight[] }
               key={it.id}
               href={`/policy/${it.id}`}
               className={`absolute inset-0 flex items-center gap-1.5 px-3 no-underline transition-all duration-500 ${
-                i === current
+                i === activeIndex
                   ? 'translate-y-0 opacity-100'
-                  : i === (current - 1 + items.length) % items.length
+                  : i === (activeIndex - 1 + items.length) % items.length
                     ? '-translate-y-full opacity-0'
                     : 'translate-y-full opacity-0'
               }`}

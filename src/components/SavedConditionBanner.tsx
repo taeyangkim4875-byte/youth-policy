@@ -33,18 +33,25 @@ export default function SavedConditionBanner({
     () => EMPTY_CONDITION_SNAPSHOT
   );
   const condition = useMemo(() => readBannerState(snapshot), [snapshot]);
-  const [counts, setCounts] = useState<Counts | null>(null);
+  // 조건(savedAt)마다 마지막 요청 결과를 따로 가진다. 조건이 바뀌면 예전 건수는 쓰지 않고,
+  // 요청이 실패해도 '세는 중'에서 멈추지 않고 실패 문구를 보여 준다.
+  const [result, setResult] = useState<{ key: string; counts: Counts | null; failed: boolean } | null>(null);
+  const conditionKey = condition?.savedAt ?? '';
+  const currentResult = result && result.key === conditionKey ? result : null;
+  const counts = currentResult?.counts ?? null;
+  const countFailed = currentResult?.failed ?? false;
 
   useEffect(() => {
     if (!condition) return;
+    const key = condition.savedAt;
     let alive = true;
     fetch(`/api/my-condition?${conditionToQuery(condition)}`)
-      .then((res) => (res.ok ? (res.json() as Promise<Counts>) : null))
+      .then((res) => (res.ok ? (res.json() as Promise<Counts>) : Promise.reject(new Error(String(res.status)))))
       .then((data) => {
-        if (alive && data) setCounts({ total: data.total, week: data.week });
+        if (alive) setResult({ key, counts: { total: data.total, week: data.week }, failed: false });
       })
       .catch(() => {
-        // 숫자를 못 받아 와도 조건 요약은 보여 준다.
+        if (alive) setResult({ key, counts: null, failed: true });
       });
     return () => {
       alive = false;
@@ -74,7 +81,9 @@ export default function SavedConditionBanner({
           </p>
           <p className="text-[11.5px] text-muted mt-1 leading-relaxed">
             {counts === null
-              ? '맞는 지원금을 세는 중입니다…'
+              ? countFailed
+                ? '맞는 지원금 건수를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.'
+                : '맞는 지원금을 세는 중입니다…'
               : counts.total === 0
                 ? '지금 조건에 맞는 지원금이 없습니다. 조건을 조금 넓혀 보세요.'
                 : counts.week > 0

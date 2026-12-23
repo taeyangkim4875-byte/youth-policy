@@ -4,6 +4,7 @@ import PolicyCard from '@/components/PolicyCard';
 import SavedConditionBanner from '@/components/SavedConditionBanner';
 import Card from '@/components/Card';
 import Link from 'next/link';
+import { daysUntil, nowMs } from '@/lib/time';
 
 // 배치가 하루 한 번 갱신되므로 1시간마다 ISR로 다시 만든다.
 export const revalidate = 3600;
@@ -25,19 +26,17 @@ const MONTH_LABEL = ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8�
 
 export default async function DeadlinePage() {
   const policies = await fetchLightPolicies();
-  const now = new Date();
+  const now = nowMs();
 
+  // 남은 일수는 KST 달력 날짜 기준(마감일 당일 = 0, 다음 날부터 음수).
   const upcoming = policies
-    .filter((p) => {
-      if (p.status !== 'active' || !p.apply_end) return false;
-      const end = new Date(p.apply_end.slice(0, 10) + 'T23:59:59+09:00');
-      return end >= now;
-    })
-    .map((p) => {
-      const end = new Date(p.apply_end!.slice(0, 10) + 'T23:59:59+09:00');
-      return { policy: p, daysLeft: Math.ceil((end.getTime() - now.getTime()) / 86400000) };
-    })
-    .sort((a, b) => a.daysLeft - b.daysLeft);
+    .filter((p) => p.status === 'active' && p.apply_end && daysUntil(p.apply_end, now) !== null)
+    .map((p) => ({ policy: p, daysLeft: daysUntil(p.apply_end, now) as number }))
+    .filter((x) => x.daysLeft >= 0)
+    .sort((a, b) => {
+      if (a.daysLeft !== b.daysLeft) return a.daysLeft - b.daysLeft;
+      return (a.policy.apply_end ?? '').localeCompare(b.policy.apply_end ?? '');
+    });
 
   const urgent = upcoming.filter((x) => x.daysLeft <= 30);
   const within7 = urgent.filter((x) => x.daysLeft <= 7);
@@ -60,14 +59,17 @@ export default async function DeadlinePage() {
       });
   }
 
-  // 마감일이 언제 몰리는지: 다음 4개월의 접수 마감 건수
+  // 마감일이 언제 몰리는지: 다음 4개월의 접수 마감 건수 (KST 기준 달력)
+  const kstNow = new Date(now + 9 * 60 * 60 * 1000);
+  const kstYear = kstNow.getUTCFullYear();
+  const kstMonth = kstNow.getUTCMonth(); // 0~11
   const monthBuckets: { key: string; label: string; count: number }[] = [];
   for (let i = 0; i < 4; i++) {
-    const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
-    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    const d = new Date(Date.UTC(kstYear, kstMonth + i, 1));
+    const key = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
     monthBuckets.push({
       key,
-      label: `${d.getMonth() + 1 === now.getMonth() + 1 && i === 0 ? '이번 달' : `${MONTH_LABEL[d.getMonth()]}`}`,
+      label: i === 0 ? '이번 달' : MONTH_LABEL[d.getUTCMonth()],
       count: upcoming.filter((x) => (x.policy.apply_end ?? '').startsWith(key)).length,
     });
   }
@@ -165,7 +167,7 @@ export default async function DeadlinePage() {
                     </h3>
                     <span className="text-[10.5px] font-bold text-muted">{group.items.length}건</span>
                     <span className="ml-auto text-[10px] font-bold text-primary bg-primary-bg px-1.5 py-0.5 rounded">
-                      D-{daysLeft}
+                      {daysLeft <= 0 ? 'D-day' : `D-${daysLeft}`}
                     </span>
                   </div>
                   <div className="space-y-2">

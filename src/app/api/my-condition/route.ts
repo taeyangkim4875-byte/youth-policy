@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { fetchLightPolicies } from '@/lib/supabase';
 import { matchPolicies } from '@/lib/matching';
 import { parseConditionFromSearchParams } from '@/lib/matchApi';
+import { daysUntil } from '@/lib/time';
 
 /**
  * GET /api/my-condition?birthYear=&sido=&sigungu=&employment=&incomePct=…
@@ -21,11 +22,9 @@ export async function GET(request: NextRequest) {
   let week = 0;
   let month = 0;
   for (const p of matched) {
-    if (!p.apply_end) continue;
-    const end = new Date(`${p.apply_end.slice(0, 10)}T23:59:59+09:00`).getTime();
-    if (Number.isNaN(end)) continue;
-    const days = Math.ceil((end - now) / 86_400_000);
-    if (days < 0) continue;
+    // KST 달력 날짜 기준 남은 일수 (마감일 당일 = 0)
+    const days = daysUntil(p.apply_end, now);
+    if (days === null || days < 0) continue;
     if (days <= 7) week += 1;
     if (days <= 30) month += 1;
   }

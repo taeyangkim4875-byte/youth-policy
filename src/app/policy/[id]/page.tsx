@@ -11,6 +11,7 @@ import { fetchLightPolicies, fetchSimilarPolicies, getSupabase } from '@/lib/sup
 import type { Policy } from '@/lib/types';
 import { policyNextSteps } from '@/lib/nextSteps';
 import { faq, policyQuality, serverNow } from '@/lib/editorial';
+import { daysUntil } from '@/lib/time';
 import { policyDescription } from '@/lib/policyDescription';
 
 // 정책 목록(배치)은 하루 한 번 갱신되고, 상세 페이지는 정책 2,000여 건의 페이지를
@@ -91,6 +92,7 @@ const CATEGORY_COLORS: Record<string, string> = {
   '금융·자산': 'bg-green-bg text-[#2E7D32]',
   '교육': 'bg-violet-weak text-violet',
   '복지·문화': 'bg-[#FCE4EC] text-[#C62828]',
+  '기타': 'bg-[#f3f5f9] text-[#4e5968]',
 };
 
 export default async function PolicyDetailPage({
@@ -108,8 +110,7 @@ export default async function PolicyDetailPage({
   const similar = await fetchSimilarPolicies(p);
   const questions = faq(p, now);
 
-  const endTs = p.apply_end ? new Date(`${p.apply_end.slice(0, 10)}T23:59:59+09:00`).getTime() : null;
-  const left = endTs == null || Number.isNaN(endTs) ? null : Math.ceil((endTs - now) / 86_400_000);
+  const left = daysUntil(p.apply_end, now);
 
   const pageUrl = `https://youth.moduncalc.com/policy/${id}`;
 

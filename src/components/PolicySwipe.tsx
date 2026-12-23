@@ -11,6 +11,7 @@ const CAT_COLORS: Record<string, string> = {
   '금융·자산': 'bg-green-bg text-green',
   '교육': 'bg-[#f3e8ff] text-[#7c3aed]',
   '복지·문화': 'bg-[#fce7f3] text-[#be185d]',
+  '기타': 'bg-[#f3f5f9] text-[#4e5968]',
 };
 
 export default function PolicySwipe({ policies }: { policies: PolicyLight[] }) {
@@ -172,7 +173,7 @@ export default function PolicySwipe({ policies }: { policies: PolicyLight[] }) {
             )}
             {dd !== null && dd >= 0 && dd <= 30 && (
               <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-amber-bg text-amber ml-auto">
-                D-{dd}
+                {dd === 0 ? 'D-day' : `D-${dd}`}
               </span>
             )}
           </div>

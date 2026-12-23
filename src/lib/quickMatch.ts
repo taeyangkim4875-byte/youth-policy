@@ -1,4 +1,6 @@
 import type { PolicyLight } from './types';
+import { kstToday } from './time';
+import { regionMatchesSido, textMentionsSido } from './regionNames';
 
 /**
  * 홈의 "지금 어떤 상황이신가요?" 퀵매치 로직.
@@ -60,40 +62,24 @@ export const SITUATIONS: Situation[] = [
   },
 ];
 
-const SIDO_NAMES = [
-  '서울', '부산', '대구', '인천', '대전', '울산', '세종',
-  '경기', '강원', '충북', '충남', '전북', '전남광주', '경북', '경남', '제주',
-];
-
 /** 퀵매치 결과로 내려보내는 최대 건수 */
 export const QUICK_MATCH_LIMIT = 30;
-
-function sidoShort(sido: string): string {
-  if (sido.includes('전남광주')) return '전남광주';
-  return sido.replace(/특별시|광역시|특별자치시|특별자치도|도$/g, '').slice(0, 2);
-}
 
 /** 정책이 사용자 지역과 관련 있는지 확인 */
 function isRegionMatch(p: PolicyLight, sido: string): boolean {
   if (!sido) return true; // 지역 미선택이면 전부 보여줌
   const regions = p.regions || [];
-  if (regions.includes('전국')) return true;
+  if (regions.length === 0 || regions.includes('전국')) return true;
 
-  const myShort = sidoShort(sido);
   const combined = `${p.org_name || ''} ${p.name}`;
 
-  // 내 지역 매칭
-  if (combined.includes(myShort)) return true;
-  if (regions.some((r) => r.includes(myShort))) return true;
+  // 내 지역 매칭 (정식 이름·약칭 모두)
+  if (regions.some((r) => regionMatchesSido(r, sido))) return true;
+  if (textMentionsSido(combined, sido)) return true;
 
-  // 다른 지역이 명시된 경우 제외
-  for (const name of SIDO_NAMES) {
-    if (name === myShort) continue;
-    if (combined.includes(name)) return false;
-  }
-
-  // 지역 특정 안 된 전국 정책
-  return true;
+  // regions 에 다른 시도만 있으면 내 지역 대상이 아니다.
+  // (예전에는 글자에 다른 시도가 없으면 통과시켜서 충북 이용자에게 충남 정책이 섞였다.)
+  return false;
 }
 
 export function findSituation(id: string): Situation | undefined {
@@ -105,10 +91,8 @@ export function filterBySituation(
   policies: PolicyLight[],
   sit: Situation,
   sido: string,
-  today: string = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10)
+  today: string = kstToday()
 ): PolicyLight[] {
-  const myShort = sidoShort(sido);
-
   return policies
     .filter((p) => {
       if (p.status !== 'active') return false;
@@ -130,7 +114,7 @@ export function filterBySituation(
 
       // 내 지역 정책이면 가산점
       const combined = `${p.org_name || ''} ${p.name}`;
-      if (sido && combined.includes(myShort)) score += 5;
+      if (sido && textMentionsSido(combined, sido)) score += 5;
 
       return { policy: p, score };
     })

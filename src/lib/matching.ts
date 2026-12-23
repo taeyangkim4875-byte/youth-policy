@@ -1,12 +1,11 @@
 import type { MatchSummary, PolicyLight, UserCondition } from './types';
+import { daysUntil, kstToday } from './time';
+import { regionMatchesSido } from './regionNames';
 
-/** 신청 마감일이 지났는지 확인 */
+/** 신청 마감일이 지났는지 확인 (KST 달력 날짜 기준: 마감일 당일은 아직 열려 있음) */
 function isExpired(p: PolicyLight): boolean {
   if (!p.apply_end) return false;
-  const end = new Date(p.apply_end);
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  return end < today;
+  return p.apply_end.slice(0, 10) < kstToday();
 }
 
 /**
@@ -45,15 +44,8 @@ function matchesRegion(
   // 전국 정책
   if (regions.includes('전국')) return 'national';
 
-  // 시도 매칭
-  const sidoShort = sido.includes('전남광주')
-    ? '전남광주'
-    : sido.replace(/특별시|광역시|특별자치시|특별자치도|도$/g, '').slice(0, 2);
-  const sidoMatched = regions.some(r => {
-    if (r === sido) return true;
-    if (r.startsWith(sidoShort)) return true;
-    return false;
-  });
+  // 시도 매칭 (충북/충남, 경북/경남처럼 앞 두 글자가 같은 시도를 구분한다)
+  const sidoMatched = regions.some((r) => regionMatchesSido(r, sido));
 
   if (!sidoMatched) return false;
 
@@ -111,8 +103,9 @@ export function matchPolicies(policies: PolicyLight[], cond: UserCondition): Pol
       }
     }
 
-    // Income check
-    if (p.income_pct != null && cond.incomePct > p.income_pct) {
+    // Income check — '해당 없음'(999)은 소득 조건 없음으로 본다.
+    // 예전에는 999 > income_pct 로 걸려서 소득 조건이 있는 정책을 전부 제외했다.
+    if (p.income_pct != null && cond.incomePct > 0 && cond.incomePct < 999 && cond.incomePct > p.income_pct) {
       continue;
     }
 
@@ -152,7 +145,6 @@ export function matchPolicies(policies: PolicyLight[], cond: UserCondition): Pol
   }
 
   // 정렬: 지역 근접도 → 실질 혜택 금액 → 마감 임박
-  const now = Date.now();
   results.sort((a, b) => {
     // 1) 지역 근접도 (내 시군구 > 내 시도 > 전국)
     if (b.regionScore !== a.regionScore) return b.regionScore - a.regionScore;
@@ -162,10 +154,10 @@ export function matchPolicies(policies: PolicyLight[], cond: UserCondition): Pol
     const bAmt = annualBenefit(b.policy);
     if (bAmt !== aAmt) return bAmt - aAmt;
 
-    // 3) 마감 임박 우선
-    const aEnd = a.policy.apply_end ? new Date(a.policy.apply_end).getTime() - now : Infinity;
-    const bEnd = b.policy.apply_end ? new Date(b.policy.apply_end).getTime() - now : Infinity;
-    return aEnd - bEnd;
+    // 3) 마감 임박 우선 (마감일 없는 사업은 맨 뒤, 날짜는 문자열 비교)
+    const aEnd = a.policy.apply_end?.slice(0, 10) ?? '9999-12-31';
+    const bEnd = b.policy.apply_end?.slice(0, 10) ?? '9999-12-31';
+    return aEnd.localeCompare(bEnd);
   });
 
   return results.map(r => r.policy);
@@ -196,16 +188,13 @@ export function annualBenefit(p: PolicyLight): number {
 /** 매칭 결과 요약: 카테고리 상위 3개와 30일 내 마감 건수. */
 export function summarizeMatches(policies: PolicyLight[]): MatchSummary {
   const now = Date.now();
-  const thirtyDays = 30 * 86400000;
   const catCounts: Record<string, number> = {};
   let deadlineSoonCount = 0;
 
   for (const p of policies) {
     catCounts[p.category] = (catCounts[p.category] || 0) + 1;
-    if (p.apply_end) {
-      const diff = new Date(p.apply_end).getTime() - now;
-      if (diff >= 0 && diff <= thirtyDays) deadlineSoonCount++;
-    }
+    const days = daysUntil(p.apply_end, now);
+    if (days !== null && days >= 0 && days <= 30) deadlineSoonCount++;
   }
 
   const topCats = Object.entries(catCounts)

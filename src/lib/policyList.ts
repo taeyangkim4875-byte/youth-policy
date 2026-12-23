@@ -1,4 +1,5 @@
 import type { PolicyLight } from './types';
+import { daysUntil } from './time';
 
 /**
  * 정책 목록(/policies)의 필터 로직.
@@ -7,7 +8,7 @@ import type { PolicyLight } from './types';
 
 export const LIST_PAGE_SIZE = 30;
 
-export const LIST_CATEGORIES = ['전체', '주거', '취업', '금융·자산', '교육', '복지·문화'];
+export const LIST_CATEGORIES = ['전체', '주거', '취업', '금융·자산', '교육', '복지·문화', '기타'];
 
 export const LIST_REGIONS = [
   '전체', '서울특별시', '경기도', '인천광역시', '부산광역시', '대구광역시',
@@ -63,24 +64,38 @@ export interface ListFilter {
   cat?: string;
   region?: string;
   q?: string;
+  /** 마감 필터: '7' = 7일 내, '30' = 30일 내, 'none' = 마감일 없는 상시·수시 모집 */
+  deadline?: string;
 }
 
-/** 목록에 보일 정책만 골라낸다: 신청 가능 + 카테고리 + 지역 + 검색어. */
+/** 목록에 보일 정책만 골라낸다: 신청 가능 + 카테고리 + 지역 + 마감 + 검색어. */
 export function filterListPolicies(items: PolicyLight[], filter: ListFilter): PolicyLight[] {
   const cat = filter.cat ?? '전체';
   const region = filter.region ?? '전체';
   const q = (filter.q ?? '').trim().toLowerCase();
+  const deadline = filter.deadline ?? '';
   const today = kstToday();
+  const now = Date.now();
 
   let result = items.filter((p) => isOpenPolicy(p, today));
   if (cat !== '전체') result = result.filter((p) => p.category === cat);
   if (region !== '전체') result = result.filter((p) => matchesRegion(p, region));
+  if (deadline === 'none') {
+    result = result.filter((p) => !p.apply_end);
+  } else if (deadline === '7' || deadline === '30') {
+    const limit = deadline === '7' ? 7 : 30;
+    result = result.filter((p) => {
+      const days = daysUntil(p.apply_end, now);
+      return days !== null && days >= 0 && days <= limit;
+    });
+  }
   if (q) {
     result = result.filter(
       (p) =>
         (p.name ?? '').toLowerCase().includes(q) ||
         (p.summary ?? '').toLowerCase().includes(q) ||
-        (p.benefit ?? '').toLowerCase().includes(q)
+        (p.benefit ?? '').toLowerCase().includes(q) ||
+        (p.org_name ?? '').toLowerCase().includes(q)
     );
   }
   return result;

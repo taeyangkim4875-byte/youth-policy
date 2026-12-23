@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Policy, PolicyLight } from './types';
 import { POLICY_LIGHT_COLUMNS } from './policyLight';
+import { kstToday } from './time';
 
 export function getSupabase() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -56,7 +57,8 @@ export async function fetchSimilarPolicies(policy: Policy, limit = 4): Promise<P
     return true;
   });
 
-  const today = new Date().toISOString().slice(0, 10);
+  // 날짜 비교는 모두 KST 달력 기준. 서버가 UTC 로 돌아도 자정 근처에 하루씩 밀리지 않는다.
+  const today = kstToday();
   const mine = new Set(regions);
 
   const scored = unique.map((candidate) => {

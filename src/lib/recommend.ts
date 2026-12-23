@@ -1,5 +1,7 @@
 import type { PolicyLight, UserCondition } from './types';
 import { annualBenefit } from './matching';
+import { daysUntil } from './time';
+import { otherSidoMentioned, regionMatchesSido, shortSidoName, textMentionsSido } from './regionNames';
 
 interface Pick {
   idx: number;
@@ -12,15 +14,9 @@ export interface SmartResult {
   tip: string;
 }
 
-const SIDO_NAMES = [
-  '서울', '부산', '대구', '인천', '대전', '울산', '세종',
-  '경기', '강원', '충북', '충남', '전북', '전남광주', '경북', '경남', '제주',
-];
-
-/** 사용자 시도의 짧은 이름 (경기도→경기, 서울특별시→서울) */
+/** 사용자 시도의 짧은 이름 (경기도→경기, 충청북도→충북) */
 function sidoShort(sido: string): string {
-  if (sido.includes('전남광주')) return '전남광주';
-  return sido.replace(/특별시|광역시|특별자치시|특별자치도|도$/g, '').slice(0, 2);
+  return shortSidoName(sido);
 }
 
 /** 정책이 사용자 지역과 얼마나 관련 있는지 판별 */
@@ -29,19 +25,14 @@ function regionRelevance(p: PolicyLight, cond: UserCondition): 'my_city' | 'my_s
   const pName = p.name || '';
   const combined = orgName + ' ' + pName;
   const regions = p.regions || [];
-  const userSido = sidoShort(cond.sido);
 
   // 1) org_name/정책명에 다른 시도가 명시되어 있으면 other_region
-  for (const s of SIDO_NAMES) {
-    if (s === userSido) continue;
-    if (combined.includes(s)) {
-      // 해당 시도가 regions에도 있으면 확실히 다른 지역
-      // 또는 org_name에 포함되면 다른 지역
-      if (orgName.includes(s)) return 'other_region';
-      // 정책명에만 있는 경우 (예: "부산형 ~~") 도 다른 지역
-      if (pName.startsWith(s) || pName.includes(s + ' ') || pName.includes(s + '시') || pName.includes(s + '도')) {
-        return 'other_region';
-      }
+  const other = otherSidoMentioned(combined, cond.sido);
+  if (other) {
+    if (textMentionsSido(orgName, other)) return 'other_region';
+    // 정책명에만 있는 경우 (예: "부산형 ~~") 도 다른 지역
+    if (pName.startsWith(other) || pName.includes(other + ' ') || pName.includes(other + '시') || pName.includes(other + '도')) {
+      return 'other_region';
     }
   }
 
@@ -63,7 +54,7 @@ function regionRelevance(p: PolicyLight, cond: UserCondition): 'my_city' | 'my_s
 
   // 3) regions 체크
   if (regions.length === 0 || regions.includes('전국')) return 'national';
-  const sidoMatched = regions.some(r => r === cond.sido || r.startsWith(userSido));
+  const sidoMatched = regions.some((r) => regionMatchesSido(r, cond.sido));
   if (sidoMatched) return 'my_sido';
 
   return 'other_region';
@@ -73,6 +64,7 @@ function regionRelevance(p: PolicyLight, cond: UserCondition): 'my_city' | 'my_s
 export function smartRecommend(policies: PolicyLight[], cond: UserCondition): SmartResult {
   if (policies.length === 0) return { picks: [], tip: '' };
 
+  const now = Date.now();
   const scored = policies.map((p, idx) => {
     let score = 0;
     const reasons: string[] = [];
@@ -112,11 +104,11 @@ export function smartRecommend(policies: PolicyLight[], cond: UserCondition): Sm
 
     // 마감 임박
     if (p.apply_end) {
-      const daysLeft = Math.ceil((new Date(p.apply_end).getTime() - Date.now()) / 86400000);
-      if (daysLeft >= 0 && daysLeft <= 30) {
+      const daysLeft = daysUntil(p.apply_end, now);
+      if (daysLeft !== null && daysLeft >= 0 && daysLeft <= 30) {
         score += 15;
         reasons.push(`마감 ${daysLeft}일 남음`);
-      } else if (daysLeft >= 0 && daysLeft <= 60) {
+      } else if (daysLeft !== null && daysLeft >= 0 && daysLeft <= 60) {
         score += 5;
       }
     }
@@ -159,9 +151,8 @@ export function smartRecommend(policies: PolicyLight[], cond: UserCondition): Sm
   }
   const deadlineSoon = top.filter(t => {
     const p = policies[t.idx];
-    if (!p.apply_end) return false;
-    const d = Math.ceil((new Date(p.apply_end).getTime() - Date.now()) / 86400000);
-    return d >= 0 && d <= 30;
+    const d = daysUntil(p.apply_end, now);
+    return d !== null && d >= 0 && d <= 30;
   });
   if (deadlineSoon.length > 0) {
     tips.push(`${deadlineSoon.length}건은 곧 마감이니 서둘러 신청하세요`);

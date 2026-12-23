@@ -17,6 +17,7 @@
  */
 
 import type { Policy } from './types';
+import { daysUntil } from './time';
 
 /* ── 기준값 ─────────────────────────────────────────────── */
 
@@ -168,12 +169,9 @@ function employmentText(p: Policy): string | null {
   return list.length > 0 ? list.join('·') : null;
 }
 
-/** 마감까지 남은 일수. 서버에서만 호출한다. */
+/** 마감까지 남은 일수 (KST 달력 날짜 기준). 서버에서만 호출한다. */
 export function daysLeft(end: string | null, now: number): number | null {
-  if (!end) return null;
-  const target = new Date(`${end.slice(0, 10)}T23:59:59+09:00`).getTime();
-  if (Number.isNaN(target)) return null;
-  return Math.ceil((target - now) / 86_400_000);
+  return daysUntil(end, now);
 }
 
 /* ── 기준 시각 ─────────────────────────────────────────── */
@@ -910,7 +908,32 @@ export function intro(p: Policy): string[] {
   return paragraphs;
 }
 
-/* ── 관련 링크 (정적) ──────────────────────────────────── */
+/* ── 관련 링크 ────────────────────────────────────────── */
+
+/**
+ * 정책 이름·내용에 나오는 낱말로 더 깊이 읽을 심층 가이드를 고른다.
+ * 분야가 같아도 '신혼'·'창업'·'전세대출'처럼 준비 내용이 달라지기 때문에,
+ * 분야별 기본 가이드 하나에 정책에 맞는 가이드를 2개까지 덧붙인다.
+ * 여기의 주소는 모두 사이트에 실제로 있는 가이드입니다.
+ */
+const GUIDE_RULES: { match: RegExp; href: string; label: string }[] = [
+  { match: /신혼|혼인|결혼|출산|육아/, href: '/guide/newlywed', label: '신혼부부 정책 조합 가이드' },
+  { match: /창업|사관학교|예비창업|스타트업/, href: '/guide/youth-startup-support', label: '청년 취·창업 지원 비교' },
+  { match: /전세대출|버팀목|중기청|전세자금/, href: '/guide/housing-loan', label: '청년 전세대출 3종 비교' },
+  { match: /도약|미래적금|적금|자산형성|기여금/, href: '/guide/savings-compare', label: '청년 적금 상품 비교' },
+  { match: /도약|미래적금|기여금|비과세|만기/, href: '/guide/finance', label: '청년도약계좌 vs 청년미래적금' },
+  { match: /월세|이사비|임대|보증금|전세|행복주택|주거/, href: '/guide/housing-compare-2026', label: '2026~2027 청년 주거지원 비교표' },
+  { match: /이사|독립|전입/, href: '/guide/first-independence', label: '처음 독립하는 청년 가이드' },
+  { match: /서울/, href: '/guide/seoul', label: '서울 청년 정책 총정리' },
+  { match: /경기/, href: '/guide/gyeonggi', label: '경기도 청년 정책 총정리' },
+  { match: /부산/, href: '/guide/busan', label: '부산 청년 정책 총정리' },
+  { match: /국민취업|구직촉진|구직활동|취업준비|취준|일경험|인턴/, href: '/guide/job-seeker', label: '취준생이 챙겨야 할 정책' },
+  { match: /사회초년생|첫 직장|재직|근로자|중소기업|내일채움/, href: '/guide/first-job', label: '사회초년생 정책 체크리스트' },
+  { match: /중위소득|소득기준|건강보험료|소득구간/, href: '/guide/median-income-2026', label: '2026·2027 기준 중위소득 표' },
+  { match: /환수|변경|신고|중지|전출/, href: '/guide/after-receipt', label: '지원금 받은 뒤 변경 신고·환수 예방' },
+  { match: /중복|동시|함께 받/, href: '/guide/overlap', label: '2026 중복 수혜 기준표' },
+  { match: /접수|마감|모집|신청 기간|일정/, href: '/guide/timeline', label: '2026년 청년 정책 신청 캘린더' },
+];
 
 export function relatedGuides(p: Policy): { href: string; label: string }[] {
   const k = knowledgeFor(p);
@@ -919,5 +942,17 @@ export function relatedGuides(p: Policy): { href: string; label: string }[] {
     { href: '/guide/income-check', label: '내 소득 기준 확인하는 법' },
     { href: '/guide/rejection-reasons', label: '탈락 사유와 대처법' },
   ];
-  return [k.guide, ...base.filter((b) => b.href !== k.guide.href)].slice(0, 3);
+
+  const text = `${p.name ?? ''} ${p.subcategory ?? ''} ${p.summary ?? ''} ${p.benefit ?? ''}`;
+  const seen = new Set<string>([k.guide.href]);
+  const matched: { href: string; label: string }[] = [];
+  for (const rule of GUIDE_RULES) {
+    if (matched.length >= 2) break;
+    if (seen.has(rule.href) || !rule.match.test(text)) continue;
+    seen.add(rule.href);
+    matched.push({ href: rule.href, label: rule.label });
+  }
+
+  const rest = base.filter((b) => !seen.has(b.href));
+  return [k.guide, ...matched, ...rest].slice(0, 4);
 }
